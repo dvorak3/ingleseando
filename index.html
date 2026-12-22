@@ -14,6 +14,51 @@
   <link rel="stylesheet" href="css/componentes.css?v=21">
   <link rel="stylesheet" href="css/index.css?v=47">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
+  <style>
+    .rastreador-semanal {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rastreador-dia {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--texto-secundario);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+    }
+
+    .rastreador-circulo {
+      width: 25px;
+      height: 25px;
+      border: 2px solid var(--borde-fuerte);
+      border-radius: var(--radius-circulo);
+      background: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .rastreador-circulo.is-completed {
+      border-color: var(--exito);
+      background: var(--exito);
+    }
+
+    @media (max-width: 380px) {
+      .rastreador-semanal {
+        gap: 4px;
+      }
+
+      .rastreador-circulo {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -66,25 +111,86 @@
       </section>
 
       <aside class="sidebar-widgets" aria-label="Progreso de estudio">
-        <section class="card widget-card widget-card-racha" aria-labelledby="tituloRacha">
-          <div class="widget-top">
-            <div class="widget-title-group">
-              <div class="widget-icon-fire optical-left-soft" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 2c.5 3.2-1.2 5.3-2.9 7.2C7.4 11.1 6 12.8 6 15.3 6 18.9 8.8 22 12.5 22c3.5 0 6.5-2.8 6.5-6.6 0-3.4-2.1-6.2-4.4-8.4-.2 1.7-1.1 2.9-2.2 3.4.3-2.5-.2-5.4-.4-8.4z"/>
-                </svg>
-              </div>
-              <h2 class="widget-label-resumen" id="tituloRacha">Racha de estudio</h2>
-            </div>
-          </div>
-          <div class="racha-main" id="rachaContexto">
-            <span class="racha-num" id="rachaDiasTexto">0</span>
-            <span class="racha-unidad" id="rachaUnidad">días</span>
-          </div>
-          <span class="badge badge--acento badge--sm racha-badge-hoy optical-left" id="rachaBadge">Pendiente hoy</span>
+        <section aria-labelledby="tituloRacha" style="padding: 20px; border-radius: var(--radius-xl); background: var(--bg-suave);">
+          <h2 class="widget-label-resumen" id="tituloRacha">Tu semana de estudio</h2>
+          <ul class="rastreador-semanal" aria-label="Días de actividad de esta semana">
+            <li class="rastreador-dia"><span>L</span><span class="rastreador-circulo" data-actividad-dia="0" role="img" aria-label="Lunes: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>M</span><span class="rastreador-circulo" data-actividad-dia="1" role="img" aria-label="Martes: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>X</span><span class="rastreador-circulo" data-actividad-dia="2" role="img" aria-label="Miércoles: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>J</span><span class="rastreador-circulo" data-actividad-dia="3" role="img" aria-label="Jueves: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>V</span><span class="rastreador-circulo" data-actividad-dia="4" role="img" aria-label="Viernes: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>S</span><span class="rastreador-circulo" data-actividad-dia="5" role="img" aria-label="Sábado: sin actividad"></span></li>
+            <li class="rastreador-dia"><span>D</span><span class="rastreador-circulo" data-actividad-dia="6" role="img" aria-label="Domingo: sin actividad"></span></li>
+          </ul>
         </section>
       </aside>
     </main>
   </div>
+
+  <script>
+    const diasRastreador = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+    function convertirFechaActividad(fecha) {
+      if (typeof fecha !== 'string' || !/^\d{2}\/\d{2}\/\d{4}$/.test(fecha)) return null;
+      const [dia, mes, anio] = fecha.split('/').map(Number);
+      const fechaLocal = new Date(anio, mes - 1, dia);
+      if (fechaLocal.getFullYear() !== anio || fechaLocal.getMonth() !== mes - 1 || fechaLocal.getDate() !== dia) return null;
+      return `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+    }
+
+    function actualizarRastreadorSemanal() {
+      const progresoGuardado = localStorage.getItem('progreso_tests');
+      const progreso = progresoGuardado ? JSON.parse(progresoGuardado) : {};
+      if (!progreso || typeof progreso !== 'object' || Array.isArray(progreso)) {
+        throw new TypeError('El progreso guardado no tiene el formato esperado.');
+      }
+
+      const fechasActividad = new Set();
+      Object.entries(progreso).forEach(([clave, item]) => {
+        if (!clave.startsWith('test_') || !item || typeof item !== 'object') return;
+        const ultimaFecha = convertirFechaActividad(item.ultimo);
+        if (ultimaFecha) fechasActividad.add(ultimaFecha);
+        if (Array.isArray(item.historial)) {
+          item.historial.forEach((registro) => {
+            const fecha = convertirFechaActividad(registro && registro.fecha);
+            if (fecha) fechasActividad.add(fecha);
+          });
+        }
+      });
+
+      const diasRepaso = progreso._meta && Array.isArray(progreso._meta.diasRepasoInteligente)
+        ? progreso._meta.diasRepasoInteligente
+        : [];
+      diasRepaso.forEach((fecha) => {
+        const fechaValida = convertirFechaActividad(fecha);
+        if (fechaValida) fechasActividad.add(fechaValida);
+      });
+
+      const hoy = new Date();
+      const fechaLunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - ((hoy.getDay() + 6) % 7));
+      document.querySelectorAll('[data-actividad-dia]').forEach((indicador) => {
+        const indiceDia = Number(indicador.dataset.actividadDia);
+        const fechaDia = new Date(fechaLunes.getFullYear(), fechaLunes.getMonth(), fechaLunes.getDate() + indiceDia);
+        const claveFecha = `${fechaDia.getFullYear()}-${String(fechaDia.getMonth() + 1).padStart(2, '0')}-${String(fechaDia.getDate()).padStart(2, '0')}`;
+        const completado = fechasActividad.has(claveFecha);
+        indicador.classList.toggle('is-completed', completado);
+        indicador.setAttribute('aria-label', `${diasRastreador[indiceDia]}: ${completado ? 'actividad completada' : 'sin actividad'}`);
+      });
+    }
+
+    try {
+      actualizarRastreadorSemanal();
+      window.addEventListener('storage', (evento) => {
+        if (evento.key !== 'progreso_tests') return;
+        try {
+          actualizarRastreadorSemanal();
+        } catch (error) {
+          console.error('No se pudo actualizar el rastreador semanal:', error);
+        }
+      });
+    } catch (error) {
+      console.error('No se pudo cargar el progreso semanal:', error);
+    }
+  </script>
 </body>
 </html>
