@@ -1,0 +1,312 @@
+{
+  "test_id": 19,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "¿Que le indica la flecha verde del semáforo?",
+      "opciones": [
+        "Que puedo tomar la dirección que indica la flecha, con precaución y dejando pasar a los vehículos que circulen por el carril al que me incorporo.",
+        "Que puedo girar a la derecha cuando se encienda la luz verde del semáforo principal.",
+        "Que puedo girar a la derecha con prioridad."
+      ],
+      "imagen": "../img/test_019_p01.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "Si se ve obligado a circular con una rueda de repuesto de uso temporal o de emergencia, debe tener en cuenta...",
+      "opciones": [
+        "que la presión debe ser más alta que las que lleva normalmente el vehículo.",
+        "las indicaciones de los fabricantes de este tipo de repuestos.",
+        "que si esta homologada no es necesario sustituirla por una rueda normal."
+      ],
+      "imagen": "../img/test_019_p02.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "Un vehículo le está adelantando y no puede terminar la maniobra con seguridad, ¿qué debe hacer?",
+      "opciones": [
+        "Aumentar la velocidad, para evitar el adelantamiento.",
+        "Seguir la trayectoria con normalidad, ya que no es problema del vehículo que adelanta.",
+        "Facilitar la finalización de la maniobra de adelantamiento."
+      ],
+      "imagen": "../img/test_019_p03.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Un conjunto de vehículos, cuya longitud es de 7,30 metros, circula por una vía con tres carriles por sentido de la circulación, ¿que carriles puede utilizar?",
+      "opciones": [
+        "Cualquiera de ellos indistintamente.",
+        "El de la derecha y el inmediato únicamente cuando las circunstancias del trafico o de la vía lo aconsejen.",
+        "Solamente el de la derecha."
+      ],
+      "imagen": "../img/test_019_p04.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "¿Cuándo debe pasar una motocicleta la primera inspección técnica periódica?",
+      "opciones": [
+        "A los cuatro años de antigüedad para cilindradas superiores a 125 centímetros cúbicos.",
+        "A los seis años de antigüedad.",
+        "A los cuatro años de antigüedad"
+      ],
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Las distracciones suelen estar relacionadas con...",
+      "opciones": [
+        "el estado y el comportamiento del propio conductor.",
+        "factores externos al conductor, únicamente.",
+        "el comportamiento del conductor, únicamente."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Para saber la fecha en que se debe pasar la primera ITV, la antigüedad de un vehículo empieza a contar a partir de...",
+      "opciones": [
+        "la fecha en que paso la inspección de fábrica.",
+        "el dia de la compra del vehículo.",
+        "la fecha de la primera matriculación."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Tiene permitido una motocicleta estacionar en una zona delimitada por marcas viales azules?",
+      "opciones": [
+        "Sí.",
+        "No, el estacionamiento solo está permitido a turismos.",
+        "Sí, pero solo si la motocicleta es de dos ruedas."
+      ],
+      "imagen": "../img/test_019_p08.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "Debido a una avería circula por una autopista a 50 Km/h y dificulta la circulación. ¿Qué debe hacer?",
+      "opciones": [
+        "Inmovilizar siempre el vehículo en el arcén.",
+        "Circular por el carril derecho.",
+        "Circular por el arcén y salir por la primera salida."
+      ],
+      "imagen": "../img/test_019_p09.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "A partir de esta señal está obligado a llevar encendido, al menos, el alumbrado de...",
+      "opciones": [
+        "largo alcance.",
+        "corto alcance.",
+        "posición."
+      ],
+      "imagen": "../img/test_019_p10.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "¿Los efectos de los tratamientos farmacológicos generan las mismas reacciones en todos los consumidores?",
+      "opciones": [
+        "Sí, puesto que el efecto es el mismo.",
+        "No, depende del peso y la corpulencia de la persona.",
+        "No, depende de la edad, el hábito de consumo y el estado físico."
+      ],
+      "imagen": "../img/test_019_p11.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "La línea longitudinal discontinua ancha, ¿que indica?",
+      "opciones": [
+        "La existencia de un carril especial.",
+        "La proximidad de una línea continua.",
+        "La existencia de un carril reversible."
+      ],
+      "imagen": "../img/test_019_p12.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "Si circula por un carril de aceleración, ¿debe ceder el paso a los vehículos que circulan por la vía a la que pretende incorporarse?",
+      "opciones": [
+        "No, si me incorporo por la derecha.",
+        "Sí.",
+        "No, porque tengo prioridad."
+      ],
+      "imagen": "../img/test_019_p13.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Se considera que un estacionamiento obstaculiza gravemente la circulación cuando se realiza en...",
+      "opciones": [
+        "una zona señalizada para uso exclusivo de minusválidos.",
+        "doble fila.",
+        "medio de la calzada."
+      ],
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Esta señal prohíbe...",
+      "opciones": [
+        "el paso a los vehículos de menos de 4,5 metros de ancho, incluida la carga.",
+        "el paso a los vehículos de más de 4,5 metros de ancho, incluida la carga.",
+        "el paso a todos los vehículos cuando su carga sobresale por los lados."
+      ],
+      "imagen": "../img/test_019_p15.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "En una vía con esta señalización se encuentra con un rebaño, ¿debe ceder el paso a los animales?",
+      "opciones": [
+        "No, los animales en la calzada no tienen prioridad de paso nunca.",
+        "Sí, es un paso de animales domesticos y se debe ceder el paso.",
+        "Solo cuando ya estén cruzando."
+      ],
+      "imagen": "../img/test_019_p16.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "Los asientos de un camión tienen cinturones de seguridad, ¿está obligado el conductor a utilizarlo?",
+      "opciones": [
+        "No, en vías fuera de poblado.",
+        "No, en ningún tipo de vía.",
+        "Sí, en todas las vías."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Si circula de noche y la carga sobresale por delante y por detrás del vehículo deberá:",
+      "opciones": [
+        "Colocar la luz sólo en la parte trasera, pues en la delantera no es obligatoria.",
+        "Señalizar la carga con una luz roja en la parte posterior y una luz blanca en la anterior.",
+        "Colocar un trapo rojo a cada lado de la carga."
+      ],
+      "imagen": "../img/test_019_p18.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "En caso de activarse el sistema avanzado de ayuda a la conducción\"AEBS\", ¿de que forma actuara?",
+      "opciones": [
+        "Actuara tomando el control de la dirección del vehículo y realizando una maniobra evasiva.",
+        "Emitira un rápido parpadeo de las luces de frenado cuando se apliquen los frenos de manera potente ante una situación de emergencia.",
+        "Alertando al conductor de una posible colisión y, si este no reacciona, frenando automáticamente el vehículo."
+      ],
+      "imagen": "../img/test_019_p19.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "Gran parte de los accidentes son debidos principalmente al factor...",
+      "opciones": [
+        "humano.",
+        "vía y entorno.",
+        "vehículo."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En esta vía urbana, ¿está permitido ade lantar por la derecha?",
+      "opciones": [
+        "No, se debe ade lantar por la izquierda.",
+        "Sí, porque la vía cuenta con dos carriles delimitados en el mismo sentido de la marcha.",
+        "No, porque se puede entorpecer la marcha de otros vehículos."
+      ],
+      "imagen": "../img/test_019_p21.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Para conducir con hielo en la calzada de una forma preventiva debe...",
+      "opciones": [
+        "tener especial cuidado durante el dia.",
+        "disminuir la velocidad y utilizar marchas cortas.",
+        "disminuir la velocidad y utilizar marchas largas."
+      ],
+      "imagen": "../img/test_019_p22.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Si es necesario avisar a un ciclista con señales acuisticas, ¿como deben realizarse?",
+      "opciones": [
+        "Es indiferente.",
+        "Cerca del ciclista.",
+        "A cierta distancia del ciclista, para evitar que se asuste."
+      ],
+      "imagen": "../img/test_019_p23.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "Respetar la prioridad de paso por parte de los conductores de motocicletas, ¿puede evitar accidentes?",
+      "opciones": [
+        "Sí.",
+        "No, porque estos conductores no dificultan la visibilidad.",
+        "No, porque ocupan poco lugar en la calzada."
+      ],
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "En la vía de la fotografia, que carril debe utilizar para circular, ¿como norma general?",
+      "opciones": [
+        "El carril situado más a la derecha.",
+        "Cualquiera de los carriles de mi sentido de la marcha.",
+        "El carril central, siempre que mi velocidad sea igual o superior a la indicada en la señal."
+      ],
+      "imagen": "../img/test_019_p25.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cómo afecta el cannabis a la conducción?",
+      "opciones": [
+        "Disminuye el tiempo de reacción.",
+        "Disminuye la somnolencia y la concentración.",
+        "Aumenta la somnolencia."
+      ],
+      "imagen": "../img/test_019_p26.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "El calor, ¿influye en el desgaste de los neumáticos?",
+      "opciones": [
+        "Sí, aumenta el desgaste.",
+        "Sí, reduce el desgaste.",
+        "No."
+      ],
+      "imagen": "../img/test_019_p27.jpg",
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "Con niebla densa, ¿que luces antiniebla está obligado a utilizar un turismo?",
+      "opciones": [
+        "La luz antiniebla trasera solamente.",
+        "La luz antiniebla trasera y la de lantera si la tiene instalada.",
+        "La luz antiniebla delantera y la luz de largo alcance."
+      ],
+      "imagen": "../img/test_019_p28.jpg",
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "Si la temperatura en el interior del vehículo es muy alta, ¿puede influir en el tiempo de reacción del conductor?",
+      "opciones": [
+        "No, no influye.",
+        "Sí, aumentándolo.",
+        "Sí, disminuyéndolo."
+      ],
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Si utiliza un casco sin pantalla o visera, ¿es aconsejable utilizar gafas de seguridad?",
+      "opciones": [
+        "No, no es necesario.",
+        "Sí, para proteger los ojos.",
+        "No, porque es obligatorio que todos los cascos lleven pantalla."
+      ],
+      "imagen": "../img/test_019_p30.jpg",
+      "correcta": 1,
+      "corregida": true
+    }
+  ]
+}

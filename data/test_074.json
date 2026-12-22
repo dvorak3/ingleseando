@@ -1,0 +1,299 @@
+{
+  "test_id": 74,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Además de llevar la placa L, ¿qué otras condiciones deben cumplir los conductores noveles?",
+      "opciones": [
+        "Circular como máximo a 80 km/h.",
+        "La placa L se llevará colocada en el vehículo durante los 2 primeros años desde la expedición del permiso.",
+        "La placa L deberá llevarse en la parte posterior izquierda del vehículo y visible para los demás conductores."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p01.jpg"
+    },
+    {
+      "texto": "En esta situación, ¿cuál es la distancia de seguridad entre vehículos?",
+      "opciones": [
+        "60 metros.",
+        "Aquella que me permita detenerme sin colisionar con él.",
+        "90 metros."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_074_p02.jpg"
+    },
+    {
+      "texto": "Al llegar a este punto de peaje, ¿por qué carriles podremos pasar?",
+      "opciones": [
+        "Por cualquiera de los tres carriles.",
+        "Solo por el central.",
+        "Por el de la derecha."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_074_p03.jpg"
+    },
+    {
+      "texto": "En las técnicas de conducción preventiva, ¿es suficiente con conducir cumpliendo las normas?",
+      "opciones": [
+        "No, hay que tener también en cuenta que otro conductor puede cometer una infracción.",
+        "Sí, porque cumpliendo la normativa de tráfico el riesgo es nulo.",
+        "Sí, porque cumplir las normas es obligatorio."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En caso de congestión del tráfico en una autopista, ¿se podrá circular por el arcén?",
+      "opciones": [
+        "Sí.",
+        "Sí, abandonándola por la primera salida.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p05.jpg"
+    },
+    {
+      "texto": "¿Se podrá sustituir el espejo retrovisor exterior por uno interior panorámico?",
+      "opciones": [
+        "Sí, por el exterior derecho.",
+        "Sí, por el exterior izquierdo.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p06.jpg"
+    },
+    {
+      "texto": "El sistema antibloqueo de frenos ABS...",
+      "opciones": [
+        "permite mantener el control sobre la dirección.",
+        "reduce la distancia de frenado en todos los casos.",
+        "hace que el vehículo mantenga su trayectoria."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Un turismo con cortinillas contra el sol en las ventanillas traseras, ¿puede circular?",
+      "opciones": [
+        "Sí, siempre.",
+        "No.",
+        "Solo cuando el vehículo lleva dos espejos retrovisores exteriores."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Entre los costes humanos derivados de los accidentes de tráfico se encuentran...",
+      "opciones": [
+        "el aumento de la capacidad productiva.",
+        "la alta capacidad de rehabilitaciones.",
+        "la pérdida de capacidad productiva."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué le indica la señal?",
+      "opciones": [
+        "La velocidad máxima a la que puedo circular en un tramo de obras.",
+        "La velocidad máxima a la que debo circular en esa vía.",
+        "La velocidad máxima para los vehículos de obras."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p10.jpg"
+    },
+    {
+      "texto": "¿Dónde está permitido parar en una vía interurbana?",
+      "opciones": [
+        "En el lado derecho, fuera de la calzada y de la parte transitable del arcén.",
+        "En cualquier lado, siempre fuera de la calzada y de la parte transitable del arcén.",
+        "Si es por necesidades del tráfico, en el arcén si es transitable."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p11.jpg"
+    },
+    {
+      "texto": "Cuando aparezcan los primeros síntomas de desgaste de las pastillas de freno, ¿qué deberemos hacer?",
+      "opciones": [
+        "Esperar a notar chirridos anormales en el momento de frenar.",
+        "Detectar mediante observación directa si hay desgaste de las pastillas de freno.",
+        "Sustituir las pastillas por otras nuevas en cuanto aparezcan los primeros síntomas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p12.jpg"
+    },
+    {
+      "texto": "Esta señal indica que ha finalizado...",
+      "opciones": [
+        "Una obligación anterior.",
+        "Una prohibición anterior.",
+        "Una recomendación anterior."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_074_p13.jpg"
+    },
+    {
+      "texto": "Al circular bajo condiciones de visibilidad especialmente desfavorables, ¿es obligatorio encender la luz antiniebla trasera?",
+      "opciones": [
+        "No, es solo opcional.",
+        "Sí, siendo también obligatorio encender la luz de largo alcance.",
+        "Sí, para indicar su posición al resto de los usuarios."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p14.jpg"
+    },
+    {
+      "texto": "Estas señales, sobre una carretera convencional, indican salida inmediata hacia...",
+      "opciones": [
+        "otra carretera convencional.",
+        "una autovía.",
+        "una autopista."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p15.jpg"
+    },
+    {
+      "texto": "El enorme impacto económico de los accidentes de tráfico...",
+      "opciones": [
+        "nos afecta a todos.",
+        "afecta solo a los conductores.",
+        "afecta solo a los propietarios de vehículos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p16.jpg"
+    },
+    {
+      "texto": "Una correcta suspensión del vehículo sirve para:",
+      "opciones": [
+        "Mantener el vehículo siempre en contacto con el suelo.",
+        "Mantener inmovilizado el vehículo.",
+        "Transmitir el giro del motor a las ruedas."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Al elegir un casco para conducir una motocicleta, ¿qué debe tener en cuenta?",
+      "opciones": [
+        "Que se pueda sujetar sin tener que llevarlo abrochado.",
+        "Que proteja convenientemente de los ruidos.",
+        "Que tenga buena ventilación para que no se empañe."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p18.jpg"
+    },
+    {
+      "texto": "La circulación de peatones está prohibida...",
+      "opciones": [
+        "en autopistas, pero no en autovías.",
+        "en autovías, pero no en autopistas.",
+        "en autopistas y en autovías."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p19.jpg"
+    },
+    {
+      "texto": "Los conos de la fotografía...",
+      "opciones": [
+        "sirven solo para señalizar un nuevo carril.",
+        "tienen prioridad sobre el resto de señales.",
+        "tienen prioridad sobre el resto de señales, salvo las de los agentes de la autoridad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p20.jpg"
+    },
+    {
+      "texto": "El estrés, ¿qué efectos puede tener sobre el conductor?",
+      "opciones": [
+        "Que tome decisiones más lentas y cometa menos errores.",
+        "Que tome decisiones más rápidas y cometa menos errores.",
+        "Que aparezcan más distracciones al volante."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Un ciclomotor, ¿tiene motor?",
+      "opciones": [
+        "No.",
+        "Sí.",
+        "Sí, pero no se considera vehículo de motor."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p22.jpg"
+    },
+    {
+      "texto": "¿Qué debe tener en cuenta sobre el sistema RCTA de alerta de tráfico cruzado trasero?",
+      "opciones": [
+        "Alerta de vehículos que se aproximan transversalmente; algunos modelos incorporan frenado automático.",
+        "Todos los modelos frenan automáticamente a cualquier velocidad.",
+        "Sustituye la observación del conductor al salir marcha atrás."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p23.jpg"
+    },
+    {
+      "texto": "¿Cuándo debe aumentarse la distancia de seguridad?",
+      "opciones": [
+        "Cuando aumenta la velocidad de los vehículos.",
+        "Cuando quiero adelantar.",
+        "Cuando disminuye la velocidad de los vehículos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Una de las técnicas de visión en la conducción preventiva consiste en...",
+      "opciones": [
+        "mirar a lo lejos, a los lados y por los retrovisores.",
+        "instalar espejos panorámicos.",
+        "acostumbrarse a los deslumbramientos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p25.jpg"
+    },
+    {
+      "texto": "¿Puede rebasar la velocidad máxima indicada en la señal?",
+      "opciones": [
+        "Sí, en 20 km/h para adelantar.",
+        "No.",
+        "Sí, mientras lo permitan las circunstancias."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_074_p26.jpg"
+    },
+    {
+      "texto": "Mirarse en el espejo retrovisor mientras se conduce, ¿puede aumentar el riesgo de accidente?",
+      "opciones": [
+        "Sí, porque el tiempo que se mira al espejo no se presta atención a la conducción.",
+        "Sí, pero solamente de noche.",
+        "No, porque es posible mirarse al espejo y conducir a la vez."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p27.jpg"
+    },
+    {
+      "texto": "Los conductores de vehículos especiales que están obligados a utilizar la señal V-2, ¿cuándo la utilizarán?",
+      "opciones": [
+        "Tanto de día como de noche.",
+        "Solo de día.",
+        "Solo de noche."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_074_p28.jpg"
+    },
+    {
+      "texto": "Al rebasar un vehículo inmovilizado por una avería que ocupa parte de la calzada, ¿debe reducirse la velocidad?",
+      "opciones": [
+        "No, si se mantiene la trayectoria.",
+        "Solo si hay una señal que lo indique.",
+        "Sí, al menos 20 km/h respecto al límite existente en la vía."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_074_p29.jpg"
+    },
+    {
+      "texto": "En esta intersección, ¿qué vehículo pasará en último lugar si el vehículo rojo gira hacia la izquierda?",
+      "opciones": [
+        "El vehículo verde.",
+        "El vehículo rojo.",
+        "El vehículo azul."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_074_p30.jpg"
+    }
+  ]
+}

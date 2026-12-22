@@ -1,0 +1,299 @@
+{
+  "test_id": 55,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Si en vía interurbana un ciclomotor de dos ruedas quiere girar a la izquierda y no hay carril acondicionado para ello:",
+      "opciones": [
+        "No puede realizar el giro.",
+        "Debe situarse a la derecha, e iniciarlo siempre desde el centro de la calzada.",
+        "Debe situarse a la derecha, e iniciarlo fuera de la calzada siempre que sea posible."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p01.jpg"
+    },
+    {
+      "texto": "¿Está permitido que un menor viaje en el asiento delantero de un turismo?",
+      "opciones": [
+        "No.",
+        "Sí, pero debe utilizar siempre un dispositivo de retención orientado hacia atrás.",
+        "Sí, si mide más de 135 centímetros."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En un casco, ¿es importante la ventilación?",
+      "opciones": [
+        "Sí.",
+        "No.",
+        "Es importante en verano, el resto del año es indiferente."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p03.jpg"
+    },
+    {
+      "texto": "¿Se puede atravesar la línea de conos para cambiar de carril?",
+      "opciones": [
+        "Sí, para realizar una parada.",
+        "Sí, para adelantar.",
+        "No, porque está prohibido."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p04.jpg"
+    },
+    {
+      "texto": "En una autopista, ¿cuándo se puede circular por el arcén?",
+      "opciones": [
+        "Cuando hay muchos vehículos circulando.",
+        "Nunca.",
+        "Cuando por emergencia o avería se circule a velocidad anormalmente reducida."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p05.jpg"
+    },
+    {
+      "texto": "Por esta carretera convencional, ¿cuál es la velocidad máxima a la que puede adelantar un vehículo turismo?",
+      "opciones": [
+        "A 90 km/h.",
+        "A 100 km/h.",
+        "A 110 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p06.jpg"
+    },
+    {
+      "texto": "La señalización vertical prevalece sobre...",
+      "opciones": [
+        "los semáforos.",
+        "las señales horizontales.",
+        "las señales de balizamiento."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_055_p07.jpg"
+    },
+    {
+      "texto": "Las señales horizontales o marcas viales de color blanco, ¿tienen el mismo significado que las señales verticales?",
+      "opciones": [
+        "Sí.",
+        "No, en ningún caso.",
+        "No, salvo las señales de «ceda el paso» y «stop»."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p08.jpg"
+    },
+    {
+      "texto": "El alumbrado, ¿se considera un sistema de seguridad del vehículo?",
+      "opciones": [
+        "Sí, de seguridad activa.",
+        "Sí, de seguridad pasiva.",
+        "No, únicamente sirve para ver y ser visto."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p09.jpg"
+    },
+    {
+      "texto": "En una vía interurbana que no dispone de zona peatonal, ¿por qué lado deben circular los peatones?",
+      "opciones": [
+        "Por su derecha.",
+        "Indistintamente, por cualquiera de los dos lados.",
+        "Por su izquierda."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p10.jpg"
+    },
+    {
+      "texto": "Para conseguir una conducción eficiente se debe circular...",
+      "opciones": [
+        "variando continuamente la velocidad, para que no se fatigue el motor.",
+        "a una velocidad uniforme, evitando los frenazos y los acelerones.",
+        "utilizando, en la medida de lo posible, las marchas más cortas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "La señal circular con borde rojo, ¿qué indica?",
+      "opciones": [
+        "Prohíbe circular a todos los vehículos y por todos los carriles.",
+        "Prohíbe circular por el carril.",
+        "Obliga a detener el vehículo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p12.jpg"
+    },
+    {
+      "texto": "Para realizar una parada, ¿está permitido circular marcha atrás?",
+      "opciones": [
+        "Sí, con ciertas condiciones.",
+        "No.",
+        "Sí, siempre."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p13.jpg"
+    },
+    {
+      "texto": "¿Cuándo debe apagar el indicador de dirección un vehículo que se desplaza para adelantar?",
+      "opciones": [
+        "Cuando haya rebasado al vehículo y antes de volver a la derecha.",
+        "Cuando vuelva al carril derecho.",
+        "Cuando haya terminado el desplazamiento."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Los resaltos en los pasos para peatones, ¿se consideran obstáculos en la calzada?",
+      "opciones": [
+        "No, siempre que se garantice la seguridad vial de los usuarios y especialmente de los ciclistas.",
+        "Sí, cuando son metálicos.",
+        "Sí, puesto que dificultan el cruce de los pasos de peatones."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p15.jpg"
+    },
+    {
+      "texto": "Bajo los efectos del calor es posible que...",
+      "opciones": [
+        "aumente el tiempo de reacción y disminuya la agresividad.",
+        "aumente el tiempo de reacción y la agresividad.",
+        "disminuya el tiempo de reacción y aumente la agresividad."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "El consumo de alcohol, ¿altera la posibilidad de deslumbramiento de un conductor?",
+      "opciones": [
+        "Sí, la disminuye.",
+        "No, en ningún caso.",
+        "Sí, la aumenta."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Este panel, colocado bajo una señal de prohibición, indica...",
+      "opciones": [
+        "la distancia en que se aplica la prohibición a ambos lados de la calzada.",
+        "la distancia al comienzo de la prohibición.",
+        "la distancia en que se aplica la prohibición en el sentido de la flecha."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p18.jpg"
+    },
+    {
+      "texto": "La señal que se observa en la fotografía prohíbe...",
+      "opciones": [
+        "cambiar el sentido de la marcha y girar a la izquierda.",
+        "girar a la izquierda.",
+        "cambiar el sentido de la marcha."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p19.jpg"
+    },
+    {
+      "texto": "¿Qué debe hacer si sufre una avería en un túnel?",
+      "opciones": [
+        "Encender las luces de largo alcance para que se vea mejor y que todos los ocupantes desciendan del vehículo.",
+        "Si la avería permite la marcha del vehículo, debe continuar hasta salir del túnel o hasta una zona reservada para emergencias.",
+        "Detener el vehículo en cualquier lugar del túnel para evitar el peligro, aunque la averia permita la marcha del vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_055_p20.jpg"
+    },
+    {
+      "texto": "Esta señal, ¿qué indica?",
+      "opciones": [
+        "La velocidad máxima a la que podemos circular.",
+        "La velocidad mínima a la que debemos circular.",
+        "La velocidad máxima que se aconseja no sobrepasar, aunque las circunstancias meteorológicas sean favorables."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p21.jpg"
+    },
+    {
+      "texto": "En una frenada de emergencia con ABS, si el pedal de freno vibra debe...",
+      "opciones": [
+        "soltar el pedal para no bloquear las ruedas.",
+        "seguir frenando a fondo.",
+        "pisar el pedal de forma intermitente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Un turismo con cortinillas contra el sol en las ventanillas traseras, ¿puede circular?",
+      "opciones": [
+        "Sí, siempre.",
+        "No.",
+        "Solo cuando el vehículo lleva dos espejos retrovisores exteriores."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La velocidad máxima para un vehículo mixto adaptable en autopista es...",
+      "opciones": [
+        "100 km/h.",
+        "120 km/h.",
+        "90 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p24.jpg"
+    },
+    {
+      "texto": "Un agente balancea una luz roja o amarilla, ¿a qué obliga?",
+      "opciones": [
+        "A pasar por el lado correspondiente al brazo con el que realiza la señal.",
+        "A detenerse a los vehículos hacia los que dirige la luz.",
+        "A disminuir la velocidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_055_p25.jpg"
+    },
+    {
+      "texto": "Los peatones deberán cruzar las plazas y glorietas...",
+      "opciones": [
+        "rodeándolas.",
+        "por el centro de la calzada.",
+        "por el recorrido más corto."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p26.jpg"
+    },
+    {
+      "texto": "¿Qué es el reposacabezas?",
+      "opciones": [
+        "Es un elemento de confort.",
+        "Es un elemento de seguridad importante para evitar lesiones cervicales.",
+        "Es un elemento decorativo del vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_055_p27.jpg"
+    },
+    {
+      "texto": "En el caso de que el camión no pueda ceñirse al borde derecho de la calzada, ¿cómo indicará su conductor que puede ser adelantado con seguridad?",
+      "opciones": [
+        "Moviendo el brazo extendido de atrás hacia adelante.",
+        "Con el intermitente izquierdo.",
+        "Reduciendo bruscamente la marcha."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_055_p28.jpg"
+    },
+    {
+      "texto": "En una carretera, ¿está permitido cambiar el sentido de la marcha?",
+      "opciones": [
+        "Sí, en cualquier lugar.",
+        "No, está siempre prohibido.",
+        "Sí, en los lugares adecuados."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p29.jpg"
+    },
+    {
+      "texto": "¿Qué debe hacer si por circunstancias del tráfico tiene que disminuir considerablemente la velocidad?",
+      "opciones": [
+        "Frenar bruscamente.",
+        "Señalizarlo con el alumbrado de posición.",
+        "Asegurarse de que puede hacerlo sin peligro y señalizarlo con las luces de frenado."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_055_p30.jpg"
+    }
+  ]
+}

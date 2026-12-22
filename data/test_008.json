@@ -1,0 +1,301 @@
+{
+  "test_id": 8,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "En una motocicleta, ¿quiénes deberán utilizar guantes de protección en vías interurbanas?",
+      "opciones": [
+        "Solo el conductor.",
+        "Solo el pasajero si no dispone de asidero.",
+        "El conductor y el pasajero."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p01.jpg"
+    },
+    {
+      "texto": "Los vehículos no podrán circular por las vías emitiendo...",
+      "opciones": [
+        "ruidos, de cualquier clase.",
+        "niveles de ruido superiores a los límites establecidos.",
+        "gases por el tubo de escape, porque contamina."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Qué significa esta señal?",
+      "opciones": [
+        "Avisa de que puede haber hielo en la calzada.",
+        "Que en caso de nieve no puede superar la velocidad indicada.",
+        "Que se aproxima a una zona con nieve en la calzada."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p03.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "A la vista de esta señal, ¿debe facilitar la incorporación de los vehículos que se incorporen por la derecha?",
+      "opciones": [
+        "No, nunca, ya que le otorga la prioridad.",
+        "Sí, en la medida de lo posible.",
+        "Solo si se trata de vehículos de transporte colectivo de viajeros."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p04.jpg"
+    },
+    {
+      "texto": "Los accidentes de tráfico, ¿son una de las principales causas de mortalidad juvenil en España?",
+      "opciones": [
+        "Sí, son una de las principales causas de mortalidad y lesiones de los jóvenes.",
+        "No, pero sí es la principal causa de lesiones.",
+        "No, pero sí en otros países."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cuál de las siguientes situaciones favorece la distracción al conducir?",
+      "opciones": [
+        "Una carretera muy conocida.",
+        "Una situación de tráfico no compleja.",
+        "Conducir de día."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Un conductor que es requerido por los agentes para una prueba de alcoholemia, ¿está obligado a someterse a ella?",
+      "opciones": [
+        "Solo si está implicado en un accidente.",
+        "Solo si está implicado en un accidente o ha cometido alguna infracción.",
+        "Sí."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p07.jpg"
+    },
+    {
+      "texto": "La velocidad máxima a la que puede circular un automóvil derivado de turismo en una carretera convencional es de...",
+      "opciones": [
+        "80 km/h.",
+        "90 km/h.",
+        "100 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p08.jpg"
+    },
+    {
+      "texto": "En esta calzada de sentido único y tres carriles, ¿está bien situado el vehículo para realizar un cambio de dirección a la izquierda?",
+      "opciones": [
+        "Sí, si no circulan otros vehículos.",
+        "No, porque debe colocarse en el carril izquierdo.",
+        "Sí, porque no hay flechas en el pavimento."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p09.jpg"
+    },
+    {
+      "texto": "Una de las funciones del sistema «Advertencia de Colisión Frontal o FCW» instalado en el vehículo es:",
+      "opciones": [
+        "Advertir al conductor con una señal óptica y/o acústica cuando no guarda una distancia de seguridad adecuada con el vehículo que circula delante.",
+        "Activar los pretensores de los cinturones para minimizar el daño a los ocupantes en caso de accidente.",
+        "Emitir un aviso acústico a los peatones para evitar atropellos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cuál de las siguientes opciones describe mejor por qué los avances tecnológicos no han podido eliminar por completo los accidentes?",
+      "opciones": [
+        "La tecnología no está lo suficientemente avanzada para abordar todos los aspectos de seguridad vial.",
+        "A pesar de los avances, los comportamientos humanos imprudentes continúan siendo un factor principal en los accidentes.",
+        "Los avances tecnológicos han sido limitados en el ámbito de la seguridad vial."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p11.jpg"
+    },
+    {
+      "texto": "El uso adecuado del casco implica que la correa de sujeción...",
+      "opciones": [
+        "no debe abrocharse.",
+        "debe llevarse correctamente abrochada para que el casco cumpla eficazmente su función.",
+        "puede llevarse desabrochada en vía urbana."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Ha quedado detenido en una intersección regulada por semáforos y obstaculiza la circulación, ¿qué debe hacer?",
+      "opciones": [
+        "Esperar a que el semáforo se ponga verde.",
+        "Salir del cruce lo antes posible, en condiciones de seguridad, sin esperar a que el semáforo se ponga verde.",
+        "Dar marcha atrás para dejar libre la intersección."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p13.jpg"
+    },
+    {
+      "texto": "¿Está permitido efectuar un adelantamiento si al realizarlo entorpece la circulación de ciclistas?",
+      "opciones": [
+        "Sí, siempre y cuando se haga con precaución y se advierta a los ciclistas con anticipación.",
+        "Sí, siempre aunque se ponga en peligro a los ciclistas.",
+        "No, está prohibido."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p14.jpg"
+    },
+    {
+      "texto": "Si a la entrada de un túnel hay un semáforo en rojo, ¿qué debe hacer?",
+      "opciones": [
+        "Continuar la marcha con precaución.",
+        "No entrar en el túnel.",
+        "Pasar circulando a 50 kilómetros por hora como máximo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p15.jpg"
+    },
+    {
+      "texto": "Al rebasar un vehículo inmovilizado por una avería que ocupa parte de la calzada, ¿debe reducirse la velocidad?",
+      "opciones": [
+        "No, si se mantiene la trayectoria.",
+        "Solo si hay una señal que lo indique.",
+        "Sí, al menos 20 km/h respecto al límite existente en la vía."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p16.jpg"
+    },
+    {
+      "texto": "En las autovías, se permite circular...",
+      "opciones": [
+        "a peatones.",
+        "a vehículos de tracción animal.",
+        "por los arcenes, a conductores de bicicletas mayores de 14 años, salvo que se prohíba por señal."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Estas marcas viales indican que...",
+      "opciones": [
+        "es una vía de servicio.",
+        "es una vía de atención preferente.",
+        "es una zona que está en obras."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p18.jpg"
+    },
+    {
+      "texto": "Esta señal indica fin de...",
+      "opciones": [
+        "todas las prohibiciones indicadas por anteriores señales.",
+        "la limitación de velocidad.",
+        "la prohibición de adelantar."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_008_p19.jpg"
+    },
+    {
+      "texto": "Un vehículo de motor que circula de noche por una travesía suficientemente iluminada...",
+      "opciones": [
+        "únicamente debe utilizar el alumbrado de posición.",
+        "no es necesario que utilice ningún alumbrado.",
+        "debe utilizar el alumbrado de corto alcance y el de posición."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Los turismos que arrastren un remolque ligero, ¿están obligados a llevar entre sus accesorios un equipo homologado de extinción de incendios?",
+      "opciones": [
+        "No.",
+        "Sí.",
+        "Solo cuando circulen por vías interurbanas."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p21.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Si lleva a un pasajero en la motocicleta, al frenar...",
+      "opciones": [
+        "aumenta el desequilibrio.",
+        "es más difícil que se bloquee la rueda trasera.",
+        "el peso se desplaza hacia la parte trasera."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p22.jpg"
+    },
+    {
+      "texto": "El semáforo cuadrado tiene la flecha verde encendida y el semáforo circular está rojo. ¿Qué debe hacer?",
+      "opciones": [
+        "Circular sin detenerme.",
+        "Detener el vehículo antes del semáforo circular en rojo.",
+        "Detener el vehículo antes del semáforo cuadrado con flecha verde."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_008_p23.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "La cinta abdominal del cinturón de seguridad debe colocarse...",
+      "opciones": [
+        "sobre los huesos de la cadera o sobre el abdomen.",
+        "sobre el abdomen, únicamente.",
+        "sobre los huesos de la cadera, siempre por debajo del abdomen."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p24.jpg"
+    },
+    {
+      "texto": "Si el resultado de las pruebas de alcoholemia es positivo, el agente podrá inmovilizar el vehículo, a no ser...",
+      "opciones": [
+        "que el conductor haga efectiva en el acto la sanción económica impuesta.",
+        "que en el vehículo viajen niños o ancianos.",
+        "que pueda hacerse cargo de su conducción otra persona debidamente habilitada."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_008_p25.jpg"
+    },
+    {
+      "texto": "De noche, ¿cómo se debe señalizar la carga que sobresale por delante y por detrás?",
+      "opciones": [
+        "Solamente con el panel de franjas oblicuas rojas y blancas.",
+        "Con una luz blanca por delante, una luz roja por detrás y el panel de franjas oblicuas rojas y blancas.",
+        "Con un catadióptrico blanco por delante y uno rojo por detrás."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Como norma general, ¿está permitido adelantar en los pasos a nivel?",
+      "opciones": [
+        "No.",
+        "Sí, cuando se haga a una velocidad que permita detener el vehículo a tiempo.",
+        "Sí."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_008_p27.jpg"
+    },
+    {
+      "texto": "Esta carretera tiene más de 6 m de ancho. ¿Es correcto circular por encima de las líneas que separan los carriles?",
+      "opciones": [
+        "No, porque debo circular dentro de mi carril.",
+        "Sí, porque hay dos carriles.",
+        "Sí, cuando no vienen vehículos en sentido contrario."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_008_p28.jpg"
+    },
+    {
+      "texto": "¿Qué características tienen que cumplir los vehículos provistos del distintivo medioambiental 0 emisiones?",
+      "opciones": [
+        "Ser eléctricos puros de batería, incluidos con autonomía extendida, o eléctricos híbridos enchufables con autonomía mínima de 40 km o pila de combustible.",
+        "Ser eléctricos enchufables con menos de 40 km de autonomía, híbridos no enchufables, gas natural y GLP.",
+        "Tener motores de gasolina matriculados a partir del 2006 o diésel a partir de 2015."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_008_p29.jpg"
+    },
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "prohíbe el estacionamiento en el lado de la calzada en que esté situada la señal.",
+        "prohíbe el estacionamiento los días pares.",
+        "prohíbe la parada y el estacionamiento."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_008_p30.jpg"
+    }
+  ]
+}

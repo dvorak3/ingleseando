@@ -1,0 +1,304 @@
+{
+  "test_id": 65,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "La señal de velocidad máxima pintada sobre un carril, ¿qué indica?",
+      "opciones": [
+        "Prohibido circular a más de 60 kilómetros por hora en todos los carriles.",
+        "Prohibido circular a más de 60 kilómetros por hora en ese carril.",
+        "Prohibido circular a más de 60 kilómetros por hora para los vehículos que van a girar a la derecha."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p01.jpg"
+    },
+    {
+      "texto": "Si un vehículo estacionado se incorpora a la circulación, ¿tiene prioridad para realizar la maniobra?",
+      "opciones": [
+        "Sí, en cualquier caso.",
+        "Sí, si lo ha señalizado previamente.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p02.jpg"
+    },
+    {
+      "texto": "Esta señal indica la situación de un lugar donde se puede...",
+      "opciones": [
+        "estacionar el vehículo cuando está averiado.",
+        "realizar una parada para descansar.",
+        "apartar el vehículo en un túnel para dejar libre el paso."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p03.jpg"
+    },
+    {
+      "texto": "¿Cómo se llama la distancia que recorre un vehículo desde que el conductor percibe un estímulo hasta que se responde al mismo?",
+      "opciones": [
+        "Distancia de frenado.",
+        "Distancia de reacción.",
+        "Distancia de detención."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p04.jpg"
+    },
+    {
+      "texto": "Dos vehículos del mismo tipo se encuentran en un estrechamiento, en el que la prioridad no está señalizada. ¿Cuál de ellos tendrá preferencia de paso?",
+      "opciones": [
+        "El vehículo que tenga que dar marcha atrás una menor distancia.",
+        "El vehículo que tenga que dar marcha atrás mayor distancia.",
+        "El vehículo que tenga mayor anchura, longitud o masa máxima autorizada."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Si ha instalado en su vehículo neumáticos de invierno, ¿es conveniente sustituirlos cuando las temperaturas comiencen a ser más cálidas?",
+      "opciones": [
+        "Sí, porque cuando la temperatura es más cálida se desgastan con más rapidez.",
+        "No, porque se adaptan progresivamente a los cambios de temperatura.",
+        "Sí, porque en tiempo cálido disminuye considerablemente la distancia de frenado."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p06.jpg"
+    },
+    {
+      "texto": "En una travésía, ¿está permitido circular con la luz de largo alcance encendida?",
+      "opciones": [
+        "No.",
+        "Sí, en travésías insuficientemente iluminadas.",
+        "Solo si se circula a una velocidad superior a los 40 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p07.jpg"
+    },
+    {
+      "texto": "¿Está permitido que las motocicletas circulen por un carril reservado para vehículos con alta ocupación (VAO)?",
+      "opciones": [
+        "No.",
+        "Solo si lleva algún ocupante, además del conductor.",
+        "Sí."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p08.jpg"
+    },
+    {
+      "texto": "El alcohol desaparece de la sangre...",
+      "opciones": [
+        "rápidamente, eliminándose por completo una hora después de su consumo.",
+        "inmedíatamente después de su consumo a través del sudor y de la orina.",
+        "muy lentamente, eliminándose por completo varias horas después de su consumo."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p09.jpg"
+    },
+    {
+      "texto": "¿Es seguro conducir después de haber consumido anfetaminas?",
+      "opciones": [
+        "No.",
+        "Sí, porque son relajantes y retrasan la aparición del sueño.",
+        "Solo si se consumen acompañadas de alguna bebida alcohólica."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p10.jpg"
+    },
+    {
+      "texto": "¿Qué debe hacer para que el vehículo tenga un mejor agarre sobre la calzada?",
+      "opciones": [
+        "Inflar los neumáticos por encima de la presión recomendada por el fabricante.",
+        "Cuidar que la profundidad del dibujo del neumático nunca sea inferior a 1,6 mm.",
+        "Utilizar neumáticos radíales en las ruedas delanteras y díagonales en las traseras."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p11.jpg"
+    },
+    {
+      "texto": "Durante el día y con tiempo soleado, deberá llevar encendida la luz de corto alcance cuando...",
+      "opciones": [
+        "Circule a una velocidad inferior a 40 km/h.",
+        "Circule en tramos de vías estrechas con muchas curvas.",
+        "Circule por un carril reversible."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p12.jpg"
+    },
+    {
+      "texto": "En una carretera convencional, ¿se puede parar o estacionar fuera de la calzada y de la parte transitable del arcén?",
+      "opciones": [
+        "Sí, se puede parar y estacionar en el lado derecho de la calzada.",
+        "Se puede parar, pero no estacionar.",
+        "Se puede estacionar, pero no parar."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En esta vía, la separación entre los trazos de la línea discontinua es sensiblemente más corta que en el caso general; ¿qué puede anunciar?",
+      "opciones": [
+        "La proximidad de una travésía.",
+        "La proximidad de un tramo de vía que presenta un riesgo especial.",
+        "La proximidad de un carril especial."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p14.jpg"
+    },
+    {
+      "texto": "Si presencia un accidente en el que ni está implicado, ni, de forma manifiesta, es necesaria su colaboración, ¿debe detenerse?",
+      "opciones": [
+        "Sí, hay que detenerse y colaborar siempre.",
+        "No, se debe continuar.",
+        "Solo si se produce fuera de poblado y no hay cerca ningún poste sos."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p15.jpg"
+    },
+    {
+      "texto": "¿Es aconsejable regular los reposacabezas de los asientos traseros?",
+      "opciones": [
+        "Sí.",
+        "Solo si en ellos viajan menores.",
+        "No."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p16.jpg"
+    },
+    {
+      "texto": "¿A que velocidad máxima puede circular por una autopista un turismo que arrastra un remolque ligero?",
+      "opciones": [
+        "120 km/h.",
+        "100 km/h.",
+        "90 km/h."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p17.jpg"
+    },
+    {
+      "texto": "Si por motivos de la circulación un vehículo queda detenido en el interior de un túnel por un tiempo superior a dos minutos, su conductor deberá...",
+      "opciones": [
+        "Dejar el motor arrancado y encender las luces de emergencia",
+        "Apagar el motor y las luces de posición.",
+        "Apagar el motor y mantener encendidas las luces de posición."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p18.jpg"
+    },
+    {
+      "texto": "En un turismo, ¿es obligatorio llevar algún chaleco reflectante de alta visibilidad?",
+      "opciones": [
+        "Sí, es obligatorio llevar un chaleco.",
+        "No, es equipamiento opcional en un turismo.",
+        "Sí, es obligatorio llevar dos chalecos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p19.jpg"
+    },
+    {
+      "texto": "Como norma general, los clientes de un taxi que se encuentre prestando servicio público de viajeros, ¿pueden viajar sin ponerse el cinturón de seguridad?",
+      "opciones": [
+        "Sí.",
+        "Solo cuando circulen por vías urbanas o travésías.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p20.jpg"
+    },
+    {
+      "texto": "Los conductores de turismos, ¿están obligados a llevar en su vehículo una rueda de uso temporal y las herramientas indispensables para su cambio?",
+      "opciones": [
+        "No, ya que puede sustituirse por un sistema alternativo que permita la movilidad.",
+        "Es obligatorio llevar una rueda de uso temporal, pero no las herramientas para su cambio.",
+        "Sí, es un repuesto obligatorio e insustituible que deben llevar todos los turismos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p21.jpg"
+    },
+    {
+      "texto": "Los conductores, ¿pueden llevar en los oídos cascos o auriculares conectados a un teléfono móvil mientras conducen?",
+      "opciones": [
+        "No, excepto los conductores de bicicletas y los de vehículos de movilidad personal.",
+        "Sí, siempre que los auriculares sean inalámbricos.",
+        "No, está prohibido como norma general."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p22.jpg"
+    },
+    {
+      "texto": "Los accidentes de tráfico en los que el sueño es el principal factor de riesgo, ¿pueden suceder durante las horas diurnas?",
+      "opciones": [
+        "Sí, especialmente entre las dos y las cuatro de la tarde.",
+        "Sí, aunque es un tipo de accidente que solo sufren los conductores profesionales.",
+        "No, solo suceden durante las horas nocturnas."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p23.jpg"
+    },
+    {
+      "texto": "Los conductores de bicicletas tienen prioridad de paso respecto a los vehículos de motor...",
+      "opciones": [
+        "en las zonas peatonales debidamente señalizadas.",
+        "en todas las intersecciones.",
+        "cuando crucen por un paso para ciclistas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p24.jpg"
+    },
+    {
+      "texto": "¿Qué debe llevar todo peatón que transite de noche por el arcén de una vía fuera de poblado?",
+      "opciones": [
+        "Un catadióptrico amarillo que pueda verse a una distancia mínima de 50 metros.",
+        "Un teléfono móvil.",
+        "Un elemento luminoso o reflectante que sea visible a una distancia mínima de 150 metros."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p25.jpg"
+    },
+    {
+      "texto": "Consumir alcohol con el estómago lleno, ¿influye en la tasa de alcoholemia?",
+      "opciones": [
+        "Si; el alcohol se absorbe más lentamente, pero esto no evita el riesgo de accidente.",
+        "Si; el alcohol se absorbe más rápidamente, por lo que la tasa de alcoholemia es mayor.",
+        "No; es un factor que no influye en la tasa de alcoholemia."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p26.jpg"
+    },
+    {
+      "texto": "Además de estar regulado a la altura idónea, ¿qué separación debe existir entre el reposacabezas y la cabeza para que sea eficaz?",
+      "opciones": [
+        "La mínima posible y nunca superior a 4 centímetros.",
+        "La máxima posible y nunca inferior a 5 centímetros.",
+        "Superior a 10 centímetros."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p27.jpg"
+    },
+    {
+      "texto": "Como norma general, en una vía interurbana de doble sentido de la circulación está permitido parar fuera de la calzada...",
+      "opciones": [
+        "en el lado izquierdo y dejando libre la parte transitable del arcén.",
+        "en el lado derecho y dejando libre la parte transitable del arcén.",
+        "en el lado derecho y sobre la parte transitable del arcén."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_065_p28.jpg"
+    },
+    {
+      "texto": "Si un conductor novel presenta una tasa del alcohol en aire espirado de 0,20 miligramos por litro, el agente de tráfico, ¿le realizará una segunda prueba de alcoholemia?",
+      "opciones": [
+        "No; para ello debe tener una tasa superior a 0,25 miligramos por litro.",
+        "Solo si está implicado directamente en un accidente de circulación.",
+        "Sí, para una mayor garantía y a efectos de contraste."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_065_p29.jpg"
+    },
+    {
+      "texto": "Circula con un turismo que arrastra un remolque de menos de 750 kg. de M.M.A. en el que transporta mercancías. En cuanto a la distribución de la carga, ¿debe tomar precauciones especiales?",
+      "opciones": [
+        "Sí, la carga debe estar bien distribuida e ir bien sujeta para evitar que se desplace y pueda llegar a desestabilizar al vehículo.",
+        "No, salvo que supere la masa máxima autorizada del remolque.",
+        "Sí, debe situarse en la parte trasera del remolque para bajar el centro de gravedad y asegurar la estabilidad del vehículo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_065_p30.jpg"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "test_id": 75,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Bajo condiciones de luminosidad desfavorables, el alumbrado...",
+      "opciones": [
+        "permite percibir posibles peligros únicamente cuando se circula con la luz de carretera.",
+        "permite percibir posibles peligros con tiempo suficiente para reaccionar.",
+        "no es de mucha utilidad."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Un rider circula con un vehículo de movilidad personal durante su jornada laboral, ¿debe llevar chaleco reflectante?",
+      "opciones": [
+        "Sí, cuando circule en todo tipo de vías.",
+        "Solo si circula de noche o con baja visibilidad.",
+        "No, salvo que circule por una vía interurbana."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p02.jpg"
+    },
+    {
+      "texto": "¿Cómo actuaremos para ahorrar combustible?",
+      "opciones": [
+        "Apagaremos siempre el motor, tanto en atascos como en semáforos e intersecciones en las que debamos ceder el paso.",
+        "Conduciremos con la marcha más corta y aceleraremos con suavidad.",
+        "Conduciremos con suavidad, sin frenadas ni aceleradas bruscas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_075_p03.jpg"
+    },
+    {
+      "texto": "¿Qué vehículo tendrá prioridad en esta glorieta?",
+      "opciones": [
+        "El vehículo rojo.",
+        "El vehículo azul."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p04.jpg"
+    },
+    {
+      "texto": "Ante una frenada de emergencia, ¿cómo debe actuar?",
+      "opciones": [
+        "De igual manera si mi vehículo tiene frenos convencionales o dispone de ABS.",
+        "No pisando el embrague en ningún momento de la frenada, en cualquier caso.",
+        "De diferente manera si mi vehículo tiene frenos convencionales o dispone de ABS."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La distancia de detención, ¿de qué depende?",
+      "opciones": [
+        "De la velocidad, solamente.",
+        "De la velocidad, del tiempo de reacción y del tiempo de frenado.",
+        "Del tipo de vehículo solamente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Los costes por los daños materiales que se producen en los accidentes afectan...",
+      "opciones": [
+        "al vehículo y su carga, a la vía y al medio ambiente.",
+        "a la vía, solamente, porque son los más altos.",
+        "al vehículo, solamente."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Cuando se padece una alergia respiratoria es conveniente...",
+      "opciones": [
+        "viajar al amanecer.",
+        "seguir el tratamiento y consejo de su médico.",
+        "conducir con las ventanillas abiertas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "El motor se lubrica cuando el aceite está caliente y circula con una presión determinada, ¿cómo sabremos que dicha lubricación es la correcta?",
+      "opciones": [
+        "Porque el indicador de presión estará apagado.",
+        "Porque el indicador de presión estará encendido.",
+        "Porque al quitar el tapón de la culata con el motor parado sale humo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p09.jpg"
+    },
+    {
+      "texto": "Si presenciamos un accidente en el que no estamos implicados, ¿debemos parar y prestar auxilio?",
+      "opciones": [
+        "Sí, tenemos la obligación de prestar auxilio.",
+        "No, solo prestaremos auxilio cuando estemos directamente implicados en el accidente.",
+        "No."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p10.jpg"
+    },
+    {
+      "texto": "Todas las enfermedades, ¿son igual de peligrosas para la conducción?",
+      "opciones": [
+        "No, las enfermedades crónicas no son peligrosas.",
+        "Sí, todas las enfermedades son igual de peligrosas.",
+        "No, algunos trastornos neurológicos y enfermedades mentales son más peligrosas."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Un turismo quiere cruzar esta zona. ¿Deberá ceder el paso?",
+      "opciones": [
+        "Sí, a los ciclistas que circulan por el carril bici.",
+        "No, porque el turismo tiene prioridad.",
+        "Sí, pero solo si el ciclista no puede frenar a tiempo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p12.jpg"
+    },
+    {
+      "texto": "En un paso a nivel, ¿está permitido realizar un cambio de sentido?",
+      "opciones": [
+        "No.",
+        "Sí, cuando las barreras no estén en movimiento.",
+        "Sí, en los pasos a nivel sin barrera."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p13.jpg"
+    },
+    {
+      "texto": "¿Es aconsejable llevar el cinturón de seguridad con este tipo de abrigo?",
+      "opciones": [
+        "Sí, es más cómodo.",
+        "No, el cinturón puede perder eficacia al no estar ajustado al cuerpo.",
+        "Es indiferente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p14.jpg"
+    },
+    {
+      "texto": "Bajo los efectos del sueño...",
+      "opciones": [
+        "puede aparecer la fatiga ocular.",
+        "es más difícil sufrir un deslumbramiento.",
+        "es más fácil reaccionar ante una situación de peligro."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Un conductor, ¿a qué condiciones estará sujeto durante el primer año después de la obtención de su primer permiso de conducir?",
+      "opciones": [
+        "No circular por autopistas y autovías.",
+        "Deberá llevar la placa \"L\" y no exceder la velocidad de 80 km/h.",
+        "Deberá llevar la placa \"L\"."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_075_p16.jpg"
+    },
+    {
+      "texto": "Con los frenos mojados a consecuencia de una lluvia intensa...",
+      "opciones": [
+        "Disminuirá la distancia de frenado.",
+        "Aumentará la distancia de frenado.",
+        "Que se mojen los frenos no afecta a su eficacia."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p17.jpg"
+    },
+    {
+      "texto": "Esta señal de advertencia de peligro indica la proximidad de...",
+      "opciones": [
+        "un resalto o badén en la vía.",
+        "una zona de la vía en la que se estrecha la calzada.",
+        "una obstrucción en la calzada."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p18.jpg"
+    },
+    {
+      "texto": "¿Es obligatorio llevar en el vehículo un dispositivo de preseñalización de peligro?",
+      "opciones": [
+        "No.",
+        "Sí, obligatoriamente un triángulo de preseñalización.",
+        "Sí."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_075_p19.jpg"
+    },
+    {
+      "texto": "¿Puede el conductor reducir la probabilidad de accidente debida al \"factor vía\"?",
+      "opciones": [
+        "Sí, adaptando su conducción a las condiciones del medio.",
+        "Sí, si su vehículo cuenta con los últimos avances de seguridad.",
+        "No, porque no puede actuar sobre la vía ni sobre el entorno."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cuál es la distancia ideal a la que debe colocarse con respecto al airbag?",
+      "opciones": [
+        "10 cm.",
+        "25 cm.",
+        "La distancia que le permita conducir en una postura cómoda."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p21.jpg"
+    },
+    {
+      "texto": "Si por accidente u otra emergencia un vehículo tiene que ser inmovilizado en una autovía o autopista...",
+      "opciones": [
+        "sus ocupantes pueden transitar por la calzada, tomando las debidas precauciones.",
+        "ninguno de los ocupantes del vehículo puede transitar por la calzada.",
+        "los ocupantes del vehículo pueden transitar por la calzada, excepto los menores de edad."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Por una vía así señalizada, ¿qué vehículos no pueden circular?",
+      "opciones": [
+        "Turismos.",
+        "Motocicletas.",
+        "Bicicletas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_075_p23.jpg"
+    },
+    {
+      "texto": "¿Cuál será la velocidad máxima si circulamos con un vehículo mixto adaptable por una carretera convencional?",
+      "opciones": [
+        "90 km/h.",
+        "100 km/h.",
+        "80 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_075_p24.jpg"
+    },
+    {
+      "texto": "¿Qué significa esta señal?",
+      "opciones": [
+        "Velocidad máxima a la que debemos circular.",
+        "Velocidad máxima a la que podemos circular.",
+        "Velocidad máxima permitida a los vehículos especiales de las obras."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p25.jpg"
+    },
+    {
+      "texto": "¿Qué es el reposacabezas?",
+      "opciones": [
+        "Es un elemento de confort.",
+        "Es un elemento de seguridad importante para evitar lesiones cervicales.",
+        "Es un elemento decorativo del vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_075_p26.jpg"
+    },
+    {
+      "texto": "¿Cómo actuaremos si por causa del hielo nuestro vehículo queda atrapado patinándole las ruedas?",
+      "opciones": [
+        "Pondremos la marcha atrás, por ser la marcha de mayor potencia.",
+        "Pondremos la primera velocidad y aceleraremos a fondo.",
+        "Pondremos la relación de marchas más larga posible acelerando con suavidad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_075_p27.jpg"
+    },
+    {
+      "texto": "¿Puede tener un accidente debido al sueño sin haberse quedado totalmente dormido?",
+      "opciones": [
+        "Sí, pero solo por la noche.",
+        "No.",
+        "Sí, los primeros síntomas de somnolencia ya afectan a la conducción."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué produce más distracciones en la conducción?",
+      "opciones": [
+        "Usar el teléfono móvil.",
+        "Observar las señales.",
+        "Escuchar la radio."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Como norma general, ¿cuándo es mayor el efecto del alcohol?",
+      "opciones": [
+        "Inmediatamente después de tomarlo.",
+        "Una hora después de tomarlo.",
+        "Tres horas después de tomarlo."
+      ],
+      "correcta": 1
+    }
+  ]
+}

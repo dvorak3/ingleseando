@@ -1,0 +1,54 @@
+name: Aplicar correcciones de preguntas
+
+on:
+  repository_dispatch:
+    types: [aplicar-flags]
+  workflow_dispatch:
+
+concurrency:
+  group: aplicar-flags
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  aplicar-flags:
+    runs-on: ubuntu-latest
+    env:
+      FLAGS_APPLIED_IDS_FILE: ${{ github.workspace }}/.flags-${{ github.run_id }}-${{ github.run_attempt }}.json
+      FLAGS_COMMIT_MESSAGE_FILE: ${{ github.workspace }}/.commit-message-${{ github.run_id }}-${{ github.run_attempt }}.txt
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js desde .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Aplicar flags pendientes a los JSON
+        run: node scripts/aplicar_flags.js --defer-mark
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Guardar y publicar preguntas e imágenes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ img/
+          if git diff --cached --quiet -- data/ img/; then
+            echo "No hay cambios en data/ ni img/."
+            exit 0
+          fi
+          git commit -F "$FLAGS_COMMIT_MESSAGE_FILE"
+          git push
+
+      - name: Marcar en Supabase tras el push
+        run: node scripts/aplicar_flags.js --mark-applied
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

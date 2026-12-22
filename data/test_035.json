@@ -1,0 +1,288 @@
+{
+  "test_id": 35,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "No pueden circular por autopista...",
+      "opciones": [
+        "las motocicletas.",
+        "los ciclomotores.",
+        "los camiones de más de 3.500 kg de MMA."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_035_p01.jpg"
+    },
+    {
+      "texto": "El alcohol, ¿afecta a todas las personas por igual?",
+      "opciones": [
+        "Sí, salvo que se haya tomado en ayunas.",
+        "Sí, cuando se ha tomado la misma cantidad.",
+        "No, sus efectos dependen de factores como la constitución corporal, la edad o el hábito de beber."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_035_p02.jpg"
+    },
+    {
+      "texto": "Su vehículo queda detenido por una avería en el arcén, ¿debe señalizarlo?",
+      "opciones": [
+        "Sí, con la señal de emergencia y el dispositivo de preseñalización de peligro.",
+        "No, en el arcén no es necesario.",
+        "Sí, únicamente con el dispositivo de preseñalización de peligro."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_035_p03.jpg"
+    },
+    {
+      "texto": "Aunque esté prohibido el adelantamiento, un turismo podrá rebasar, incluso invadiendo el sentido contrario, a...",
+      "opciones": [
+        "cualquier camión.",
+        "conductores de bicicletas.",
+        "cualquier autobús o camión que circule lentamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_035_p04.jpg"
+    },
+    {
+      "texto": "Estas señales, sobre una carretera convencional, indican desvío hacia...",
+      "opciones": [
+        "otra carretera convencional.",
+        "una autopista o autovía.",
+        "la población indicada."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_035_p05.jpg"
+    },
+    {
+      "texto": "La regulación, el funcionamiento y el estado del sistema de alumbrado, ¿hay que revisarlos con frecuencia?",
+      "opciones": [
+        "No, con una vez cada dos o tres años es suficiente.",
+        "Sí.",
+        "No, solo es necesario cambiar las bombillas cuando estén fundidas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Si no existe vía o parte de ella que les esté especialmente destinada, circularán por el arcén...",
+      "opciones": [
+        "los turismos con remolque.",
+        "los vehículos para personas de movilidad reducida.",
+        "cualquier vehículo en supuestos de tráfico denso."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En condiciones climatológicas adversas, ¿debe aumentarse la distancia de seguridad?",
+      "opciones": [
+        "Sí, pero solo de noche.",
+        "Sí, en todo caso.",
+        "No, nunca."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_035_p08.jpg"
+    },
+    {
+      "texto": "Esta señal, ¿qué indica?",
+      "opciones": [
+        "Prohibido girar a la izquierda, solamente.",
+        "Prohibido girar a la izquierda y a la derecha.",
+        "Prohibido girar a la izquierda y cambiar de sentido."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_035_p09.jpg"
+    },
+    {
+      "texto": "¿Puede evitar el conductor un accidente debido al estado del vehículo?",
+      "opciones": [
+        "No, porque el conductor no es el responsable del mantenimiento del vehículo.",
+        "No, un fallo mecánico es siempre imprevisible e inevitable.",
+        "Sí, en cierto modo, porque el estado del vehículo depende de él."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué efectos tiene en la conducción una conversación por el móvil que supera el minuto y medio?",
+      "opciones": [
+        "El conductor deja de percibir una parte importante de las señales, incluso con el dispositivo de manos libres.",
+        "La velocidad media aumenta, incluso con el dispositivo de manos libres.",
+        "El conductor no deja de percibir las señales si usa el dispositivo de manos libres."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Es recomendable utilizar el alumbrado interior de su vehículo, circulando de noche en una vía insuficientemente iluminada?",
+      "opciones": [
+        "No, ya que en estas circunstancias puede afectar negativamente a la visibilidad.",
+        "Sí, porque nos permite ver mejor dentro del vehículo.",
+        "Sí, se debe utilizar entre la puesta y la salida del sol."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_035_p12.jpg"
+    },
+    {
+      "texto": "Los niños menores de doce años, ¿pueden viajar como pasajeros en las motocicletas?",
+      "opciones": [
+        "Sí, en cualquier caso.",
+        "Sí, siempre que lleven un casco debidamente homologado.",
+        "No, como norma general."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Los jóvenes suelen realizar más maniobras de riesgo...",
+      "opciones": [
+        "cuando van solos.",
+        "cuando van acompañados.",
+        "tanto cuando van solos como cuando van acompañados."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Debe comprobar antes de circular marcha atrás que...",
+      "opciones": [
+        "puede hacerlo sin ocasionar peligro a otros usuarios de la vía, ayudándose de las indicaciones de otra persona, si fuera necesario.",
+        "no va a recorrer más de 50 metros.",
+        "tiene visibilidad suficiente, únicamente."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Una motocicleta con un solo espejo retrovisor, ¿en qué lado debe llevarlo?",
+      "opciones": [
+        "En el lado derecho o en el izquierdo, es indiferente.",
+        "En el lado izquierdo.",
+        "En el lado derecho."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Vía reservada para ciclos.",
+        "Vía reservada a ciclomotores.",
+        "Prohibición de entrada a ciclomotores."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_035_p17.jpg"
+    },
+    {
+      "texto": "¿Qué sistemas de seguridad pueden perder eficacia si no se lleva abrochado el cinturón de seguridad?",
+      "opciones": [
+        "Los airbag y los reposacabezas.",
+        "La suspensión y los amortiguadores.",
+        "Los frenos y el ABS."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Si está tomando medicamentos y va a conducir...",
+      "opciones": [
+        "debe leer las indicaciones del prospecto y, en caso de duda, consultar al médico o al farmacéutico.",
+        "debe esperar al menos dos horas antes de conducir.",
+        "no es necesario tomar ninguna precaución cuando no se necesita receta médica para poder comprarlos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Detiene su vehículo al ver a un agente que tiene el brazo extendido horizontalmente, puede reanudar la marcha cuando el agente...",
+      "opciones": [
+        "emita unos toques de silbato cortos y frecuentes.",
+        "baje el brazo.",
+        "lo indique con otra señal."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_035_p20.jpg"
+    },
+    {
+      "texto": "Un turismo, ¿qué debe hacer para incorporarse a la circulación?",
+      "opciones": [
+        "Asegurarse de que puede hacerlo sin peligro para los demás usuarios.",
+        "Señalizar la maniobra porque los demás tienen que ceder el paso.",
+        "Seguir siempre las indicaciones de otra persona."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Las operaciones de carga y descarga se llevarán a cabo...",
+      "opciones": [
+        "por el lado del vehículo más próximo al centro de la calzada.",
+        "dentro de la vía.",
+        "procurando evitar ruidos y molestias innecesarias."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Un carril delimitado por marcas longitudinales dobles discontinuas es un carril...",
+      "opciones": [
+        "reversible.",
+        "adicional de circulación.",
+        "de utilización en sentido contrario al habitual."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_035_p23.jpg"
+    },
+    {
+      "texto": "Está prohibido conducir un camión de menos de 3.500 kg de MMA con una tasa de alcohol en aire espirado superior a...",
+      "opciones": [
+        "0,25 miligramos por litro.",
+        "0,15 miligramos por litro.",
+        "0,30 miligramos por litro."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Un permiso de conducción caducado, ¿autoriza a su titular a conducir?",
+      "opciones": [
+        "Sí, porque aunque haya caducado tiene permiso.",
+        "Sí, salvo que haya transcurrido más de un año.",
+        "No."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué le puede suceder a un conductor que circula a velocidad inadecuada?",
+      "opciones": [
+        "Que sea capaz de controlar mejor su vehículo ante una situación de emergencia.",
+        "Que no sea capaz de controlar su vehículo ante una situación de emergencia.",
+        "Que su tiempo de reacción disminuya."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Quiénes pueden ocupar los asientos delanteros del turismo?",
+      "opciones": [
+        "Solo los mayores de 18 años.",
+        "Los menores de 18 años, cuando midan más de 135 centímetros de altura y lleven abrochado el cinturón de seguridad.",
+        "Los menores de 18 años, cuando midan más de 150 centímetros de altura."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Como norma general, en una vía interurbana la parada y el estacionamiento se realizarán...",
+      "opciones": [
+        "siempre fuera de la calzada, en el lado derecho de la misma y dejando libre la parte transitable del arcén.",
+        "en el arcén, cuando sea transitable y suficiente.",
+        "siempre en el arcén."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_035_p28.jpg"
+    },
+    {
+      "texto": "La parte delantera del vehículo, ¿por qué no debe modificarse?",
+      "opciones": [
+        "Porque suele estar diseñada para evitar lesiones a los peatones.",
+        "Porque el vehículo pierde velocidad punta.",
+        "Únicamente porque lo prohíben las normas."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cuándo se considera que un vehículo estacionado constituye un grave obstáculo para la circulación?",
+      "opciones": [
+        "Cuando el tiempo de estacionamiento exceda de 15 minutos.",
+        "Cuando se efectúe en una zona reservada a carga o descarga, fuera de las horas señaladas.",
+        "Cuando se efectúe en doble fila sin conductor."
+      ],
+      "correcta": 2
+    }
+  ]
+}

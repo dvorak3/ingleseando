@@ -1,0 +1,299 @@
+{
+  "test_id": 46,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Si se coloca la cinta abdominal del cinturón de seguridad sobre el abdomen...",
+      "opciones": [
+        "el cinturón de seguridad funciona con eficacia.",
+        "puede provocar graves lesiones internas durante un accidente.",
+        "la conducción es más cómoda y segura."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_046_p01.jpg"
+    },
+    {
+      "texto": "Se considera que una vía está insuficientemente iluminada cuando...",
+      "opciones": [
+        "no pueda distinguir la placa de matrícula de otro vehículo a 50 metros.",
+        "la vía no permita ver con claridad.",
+        "con vista normal no se puede leer una placa de matrícula a 10 metros o distinguir un vehículo pintado de oscuro a 50 metros."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p02.jpg"
+    },
+    {
+      "texto": "¿Está prohibido parar o estacionar en la parte transitable del arcén de una vía interurbana?",
+      "opciones": [
+        "Solamente parar.",
+        "Tanto parar como estacionar.",
+        "Solamente estacionar."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_046_p03.jpg"
+    },
+    {
+      "texto": "En autopista, ¿cómo debe circular?",
+      "opciones": [
+        "A velocidad adaptada a la circulación y sin rebasar los 120 km/h.",
+        "Siempre a la velocidad máxima permitida.",
+        "A 110 km/h y a más velocidad para adelantar."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p04.jpg"
+    },
+    {
+      "texto": "Ante una frenada de emergencia, ¿cómo debe actuar?",
+      "opciones": [
+        "De igual manera si mi vehículo tiene frenos convencionales o dispone de ABS.",
+        "No pisando el embrague en ningún momento de la frenada, en cualquier caso.",
+        "De diferente manera si mi vehículo tiene frenos convencionales o dispone de ABS."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Una vía cortada al tráfico.",
+        "Paso a nivel sin barreras.",
+        "Paso a nivel con barreras."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p06.jpg"
+    },
+    {
+      "texto": "¿Cuál de los siguientes factores hace que aumente la fatiga cuando se conduce?",
+      "opciones": [
+        "Las congestiones y retenciones de tráfico.",
+        "Los asientos demasiado blandos.",
+        "La luz solar."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p07.jpg"
+    },
+    {
+      "texto": "Para evitar atropellos a los ciclistas es conveniente...",
+      "opciones": [
+        "aumentar la velocidad para adelantarlos cuanto antes.",
+        "al adelantarlos dejar en todo momento una separación lateral suficiente.",
+        "hacerles señales acústicas para que se aparten."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_046_p08.jpg"
+    },
+    {
+      "texto": "¿Qué usuarios han de someterse a las pruebas de alcoholemia?",
+      "opciones": [
+        "Cualquier usuario de la vía aunque no esté implicado en un accidente.",
+        "Solo los conductores de automóviles y motocicletas.",
+        "Los conductores de vehículos que sean requeridos en controles preventivos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p09.jpg"
+    },
+    {
+      "texto": "A la vista de la señalización, ¿quién tiene preferencia de paso?",
+      "opciones": [
+        "Los automóviles.",
+        "Los vehículos de dos ruedas.",
+        "Los peatones."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p10.jpg"
+    },
+    {
+      "texto": "Mirarse en el espejo retrovisor mientras se conduce, ¿puede aumentar el riesgo de accidente?",
+      "opciones": [
+        "Sí, porque el tiempo que se mira al espejo no se presta atención a la conducción.",
+        "Sí, pero solamente de noche.",
+        "No, porque es posible mirarse al espejo y conducir a la vez."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p11.jpg"
+    },
+    {
+      "texto": "A 100 km/h por una vía así señalizada, ¿circula a una velocidad adecuada?",
+      "opciones": [
+        "No, porque lo aconsejado es circular a 120 km/h.",
+        "Sí, siempre que lo permitan las circunstancias del tráfico y la vía.",
+        "Sí, siempre que no entorpezca la circulación."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_046_p12.jpg"
+    },
+    {
+      "texto": "En un paso estrecho, esta señal, ¿qué indica?",
+      "opciones": [
+        "Que tienen preferencia los vehículos que vienen en sentido contrario.",
+        "Que tiene preferencia el vehículo que se encuentre más próximo a la señal.",
+        "Que tengo preferencia de paso."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p13.jpg"
+    },
+    {
+      "texto": "Para ahorrar carburante, ¿cómo se debe ventilar el vehículo?",
+      "opciones": [
+        "Con las entradas de aire que hay en el salpicadero.",
+        "Abriendo todas las ventanillas.",
+        "Abriendo solamente las ventanillas traseras."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Está permitido utilizar en poblado las advertencias acústicas?",
+      "opciones": [
+        "Sí, si el sonido no es estridente.",
+        "No, en poblado están prohibidas.",
+        "Sí, para evitar un posible accidente."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p15.jpg"
+    },
+    {
+      "texto": "El cinturón de seguridad en los asientos traseros...",
+      "opciones": [
+        "es importante, pero solo en vías interurbanas.",
+        "es responsabilidad única de sus ocupantes, ya que en un accidente serían los únicos perjudicados.",
+        "puede salvar la vida de sus ocupantes y evita que estos provoquen graves lesiones en los demás."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p16.jpg"
+    },
+    {
+      "texto": "La circulación de peatones está prohibida...",
+      "opciones": [
+        "en autopistas, pero no en autovías.",
+        "en autovías, pero no en autopistas.",
+        "en autopistas y en autovías."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p17.jpg"
+    },
+    {
+      "texto": "Tomar un analgésico para el dolor de cabeza, ¿puede afectar a la conducción?",
+      "opciones": [
+        "Solo si se mezcla con alcohol.",
+        "No, los analgésicos son inofensivos.",
+        "Sí."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En una vía urbana de sentido único, está permitido estacionar en el lado...",
+      "opciones": [
+        "derecho o izquierdo, fuera de la calzada o el arcén.",
+        "derecho.",
+        "derecho o izquierdo."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p19.jpg"
+    },
+    {
+      "texto": "En una autopista con tres carriles para cada sentido, ¿qué distancia de seguridad debe dejar un turismo con el vehículo que circula delante?",
+      "opciones": [
+        "50 metros.",
+        "La que permita detener el vehículo en caso de frenado brusco y permita que los demás adelanten con seguridad.",
+        "La que permita detener el vehículo en caso de frenado brusco del que va delante sin colisionar con él."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p20.jpg"
+    },
+    {
+      "texto": "El estado de los neumáticos, ¿influye en el frenado?",
+      "opciones": [
+        "Sí influye, porque los neumáticos en buen estado se agarran mejor al suelo y frena mejor.",
+        "No, solamente depende del estado de la calzada.",
+        "No influye, solamente depende del estado de los frenos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Que un carril se desvía hacia la calzada contraria por obras.",
+        "Que la vía pasa de uno a dos carriles de circulación por obras.",
+        "Que dos carriles se desvían hacia la calzada contraria por obras."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p22.jpg"
+    },
+    {
+      "texto": "En carretera, los animales deben circular...",
+      "opciones": [
+        "por el borde izquierdo de la calzada, como norma general.",
+        "por la derecha o por la izquierda de la calzada, es indiferente.",
+        "lo más cerca posible del borde derecho de la vía."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p23.jpg"
+    },
+    {
+      "texto": "Para un ajuste óptimo, la altura de la parte superior del reposacabezas debe colocarse...",
+      "opciones": [
+        "por encima de la nuca.",
+        "por debajo de la nuca.",
+        "a la misma altura que la parte superior de la cabeza."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_046_p24.jpg"
+    },
+    {
+      "texto": "En una carretera convencional, ¿a qué velocidad máxima puede circular un cuatriciclo pesado?",
+      "opciones": [
+        "A 70 km/h.",
+        "A 80 km/h.",
+        "A 90 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p25.jpg"
+    },
+    {
+      "texto": "Están obligados a someterse a las pruebas de alcoholemia...",
+      "opciones": [
+        "los conductores de vehículos que sean requeridos en controles preventivos.",
+        "solamente los conductores de automóviles y ciclomotores.",
+        "solamente los usuarios de la vía que estén implicados en un accidente de circulación."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Queda prohibido parar en...",
+      "opciones": [
+        "curvas y cambios de rasante.",
+        "tramos de vías afectados por la señal túnel.",
+        "todas las vías interurbanas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En el conductor, el sueño provoca que...",
+      "opciones": [
+        "disminuya el tiempo de reacción.",
+        "se comporte de una forma más peligrosa.",
+        "perciba mejor el entorno del tráfico."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Cómo debe incorporarse a la vía el vehículo que sale del camino sin pavimentar?",
+      "opciones": [
+        "Cediendo el paso y a una velocidad que permita detenerse en el acto.",
+        "Acelerando para alcanzar la velocidad máxima de la vía.",
+        "Cediendo el paso a los vehículos de la derecha."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_046_p29.jpg"
+    },
+    {
+      "texto": "¿Está permitido colocar cortinillas en los cristales traseros del vehículo?",
+      "opciones": [
+        "No, está prohibido.",
+        "Sí, si el vehículo dispone de un espejo retrovisor exterior a cada lado.",
+        "Sí, si se trata de un accesorio homologado."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_046_p30.jpg"
+    }
+  ]
+}

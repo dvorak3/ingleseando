@@ -1,0 +1,301 @@
+{
+  "test_id": 1,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "¿Es aconsejable conducir un turismo calzado con unas chanclas?",
+      "opciones": [
+        "No, porque podrían caerse y dificultar el manejo de los pedales.",
+        "Sí, porque al no sujetar el pie, es más fácil ejercer la presión correcta sobre los pedales.",
+        "Sí, porque permiten un manejo más rápido y seguro de los pedales."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_001_p01.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "¿Puede realizar un cambio de sentido en un lugar donde esté prohibido adelantar?",
+      "opciones": [
+        "Sí, excepto entre la puesta y la salida de sol, porque disminuye la visibilidad.",
+        "No, salvo que el cambio de sentido esté expresamente autorizado.",
+        "Sí, cuando la circulación en sentido contrario lo permita."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p02.jpg"
+    },
+    {
+      "texto": "En un vehículo de autoescuela realizando clases prácticas, ¿quién es considerado el conductor?",
+      "opciones": [
+        "Tanto al alumno como al profesor.",
+        "El alumno, ya que maneja el volante.",
+        "El profesor, por ser responsable de los mandos adicionales."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p03.jpg"
+    },
+    {
+      "texto": "¿Dónde está permitido que viaje un niño que no alcance los 135 centímetros de estatura?",
+      "opciones": [
+        "En cualquiera de los asientos traseros utilizando el cinturón para adultos.",
+        "En un asiento delantero o trasero, utilizando siempre el cinturón de seguridad para adultos.",
+        "En el asiento trasero, utilizando siempre un dispositivo de retención homologado en función de su talla y peso."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Con esta señalización, ¿a qué velocidad debe circular?",
+      "opciones": [
+        "Obligatoriamente a 30 km/h.",
+        "Al menos a 30 km/h.",
+        "A 30 km/h, como recomendación, durante el tramo que subsista el peligro."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p05.jpg"
+    },
+    {
+      "texto": "Una línea blanca continua sobre la calzada, sensiblemente más ancha que en el caso general...",
+      "opciones": [
+        "indica la existencia de un carril especial.",
+        "sirve para delimitar, únicamente, los carriles bus.",
+        "indica el borde de la calzada."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_001_p06.jpg"
+    },
+    {
+      "texto": "¿Cuál es la sanción por no tener el seguro obligatorio del vehículo?",
+      "opciones": [
+        "Una multa, pero sin inmovilización del vehículo.",
+        "Una multa, y además se podrá inmovilizar el vehículo.",
+        "La inmovilización del vehículo, pero no supone sanción económica."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p07.jpg"
+    },
+    {
+      "texto": "Al aumentar la velocidad, ¿incrementa la probabilidad de muerte en caso de atropello a un peatón?",
+      "opciones": [
+        "No, la velocidad del vehículo no tiene impacto significativo en la probabilidad de muerte de un peatón atropellado.",
+        "Sí, al aumentar la velocidad de un vehículo se incrementa la probabilidad de fatalidad en caso de atropello a un peatón.",
+        "La probabilidad es la misma, dependerá exclusivamente del estado de salud del peatón."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p08.jpg"
+    },
+    {
+      "texto": "¿Cuántos espejos retrovisores tienen que llevar instalados las motocicletas?",
+      "opciones": [
+        "Obligatoriamente uno en el lado derecho, pero pueden llevar dos.",
+        "Siempre deben llevar dos espejos, uno en cada lado.",
+        "Un espejo exterior izquierdo si no superan los 100 km/h y dos, uno en cada lado, si la velocidad es mayor."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p09.jpg"
+    },
+    {
+      "texto": "¿Está permitida la circulación de animales por una carretera convencional?",
+      "opciones": [
+        "Sí, únicamente cuando no exista vía pecuaria.",
+        "No.",
+        "Sí, excepto cuando circulen en rebaño."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Qué aportan a la seguridad vial los sistemas avanzados de ayuda a la conducción, también conocidos como ADAS?",
+      "opciones": [
+        "Disminuyen el tiempo de reacción del conductor.",
+        "Permiten al conductor reducir su nivel de alerta.",
+        "Mejoran notablemente la seguridad activa del vehículo."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p11.jpg"
+    },
+    {
+      "texto": "¿Cuál es la tasa de alcohol máxima permitida a un conductor novel?",
+      "opciones": [
+        "0,25 miligramos de alcohol por litro de aire espirado.",
+        "0,3 miligramos de alcohol por litro de aire espirado.",
+        "0,15 miligramos de alcohol por litro de aire espirado."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p12.jpg"
+    },
+    {
+      "texto": "Cuando un vehículo accidentado comienza a arder, ¿qué se debe hacer primero?",
+      "opciones": [
+        "Apagar el fuego.",
+        "Sacar rápidamente a los heridos.",
+        "Ir a buscar ayuda."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p13.jpg"
+    },
+    {
+      "texto": "En esta situación, ¿qué debe hacer si va a girar a la izquierda?",
+      "opciones": [
+        "Continuar, obedeciendo al semáforo de la derecha.",
+        "Detenerse, obedeciendo al semáforo situado a la izquierda.",
+        "Solo detenerse si hay peatones cruzando."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p14.jpg"
+    },
+    {
+      "texto": "¿Está permitido colocar la señal luminosa de preseñalización de peligro, V-16, alejada del vehículo averiado?",
+      "opciones": [
+        "Sí, alejada se podrá apreciar mejor.",
+        "Sí, debe estar al menos a 100 metros.",
+        "No, se debe colocar en la parte más alta posible del vehículo inmovilizado."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p15.jpg"
+    },
+    {
+      "texto": "Para entrar en una autopista, ¿a qué velocidad debe circular?",
+      "opciones": [
+        "A la máxima velocidad permitida en la autopista.",
+        "Siempre muy despacio para entrar con seguridad.",
+        "A la velocidad adecuada que permita incorporarse con seguridad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p16.jpg"
+    },
+    {
+      "texto": "¿Qué es una detención?",
+      "opciones": [
+        "La inmovilización del vehículo por necesidades de la circulación.",
+        "Una parada por cualquier causa.",
+        "Un estacionamiento sin bajarse del vehículo."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Esta señal indica peligro por la proximidad de...",
+      "opciones": [
+        "una vía en mal estado.",
+        "un badén en la vía.",
+        "un resalto en la vía."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p18.jpg"
+    },
+    {
+      "texto": "En condiciones normales, la velocidad adecuada está siempre...",
+      "opciones": [
+        "por debajo de la velocidad mínima.",
+        "por encima de la velocidad máxima y por debajo de la mínima.",
+        "por encima de la velocidad mínima y por debajo de la máxima."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Al adelantar a un ciclista en una vía urbana, ¿debe dejarse una separación lateral mínima de 1,5 metros?",
+      "opciones": [
+        "No, solo es obligatorio fuera de poblado.",
+        "Solo si la vía tiene arcén.",
+        "Sí, debe respetarse en cualquier tipo de vía."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p20.jpg"
+    },
+    {
+      "texto": "¿Qué distancia de separación respecto al vehículo que le precede deberá mantener un vehículo de más de 3.500 kg de MMA circulando por una autovía?",
+      "opciones": [
+        "50 metros como mínimo.",
+        "50 metros si no pretende adelantar.",
+        "La que le permita detenerse sin colisionar con él."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Un repartidor que trabaja en bicicleta por una vía urbana, ¿debe utilizar casco?",
+      "opciones": [
+        "No, porque en ciudad el casco solo es obligatorio para menores de 16 años.",
+        "Sí, durante su jornada de trabajo.",
+        "Solo si circula por una vía interurbana."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p22.jpg"
+    },
+    {
+      "texto": "¿Cuál debe ser su comportamiento al ceder el paso?",
+      "opciones": [
+        "Detenerse en las intersecciones si se acerca otro vehículo.",
+        "Parar y comprobar si otro usuario de la vía tiene prioridad.",
+        "No obligar al vehículo que tiene prioridad a modificar bruscamente su trayectoria o velocidad."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En esta vía de poblado, ¿a qué velocidad como máximo podremos circular en ausencia de señalización específica?",
+      "opciones": [
+        "A 30 km/h.",
+        "A 20 km/h.",
+        "A 50 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_001_p24.jpg"
+    },
+    {
+      "texto": "La fatiga, ¿provoca lentitud y falta de precisión en los movimientos?",
+      "opciones": [
+        "No, la fatiga solo produce calambres.",
+        "No.",
+        "Sí, por lo cual la conducción se hace más peligrosa."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Si los paneles de mensaje variable indican que los turismos con distintivo ambiental B pueden circular por un carril VAO, ¿qué ocupación mínima debe tener el vehículo?",
+      "opciones": [
+        "Dos ocupantes, incluido el conductor.",
+        "Un ocupante.",
+        "Dos ocupantes, sin incluir al conductor."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p26.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Los accidentes de tráfico generan...",
+      "opciones": [
+        "un enorme impacto económico, solamente.",
+        "daños materiales y costes sanitarios, administrativos y humanos.",
+        "daños materiales y costes humanos, únicamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p27.jpg"
+    },
+    {
+      "texto": "El efecto submarino, que en un accidente de tráfico puede provocar graves lesiones al conductor, está relacionado con...",
+      "opciones": [
+        "Una incorrecta presión de los neumáticos.",
+        "Un mal uso del cinturón de seguridad.",
+        "Un consumo excesivo de alcohol, medicamentos o drogas de abuso."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_001_p28.jpg"
+    },
+    {
+      "texto": "Si queda detenido en un atasco, ¿qué distancia es aconsejable mantener con el vehículo de delante?",
+      "opciones": [
+        "Un metro como máximo.",
+        "Un espacio mínimo para ocupar menos espacio.",
+        "Dos o tres metros para no golpear al vehículo de delante en caso de alcance trasero."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p29.jpg"
+    },
+    {
+      "texto": "Fuera de poblado, ¿qué separación lateral debe dejar una motocicleta al adelantar un camión?",
+      "opciones": [
+        "Una distancia proporcional a la velocidad a la que circule.",
+        "Un espacio no inferior a 1,50 metros.",
+        "Una separación que considere segura en función de las circunstancias del momento."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_001_p30.jpg"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "test_id": 33,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Un dispositivo de retención infantil, ¿cómo se debe elegir?",
+      "opciones": [
+        "El de mayor tamaño, para que pueda usarse durante más tiempo.",
+        "En función de la estatura del menor y de los límites establecidos por el fabricante.",
+        "En función de la edad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p01.jpg"
+    },
+    {
+      "texto": "¿Qué indican las siguientes señales?",
+      "opciones": [
+        "Que a 200 m hay un resalto o badén en la vía o pavimento en mal estado.",
+        "Proximidad a 200 m de un canal de agua.",
+        "Distancia máxima que deben llevar los vehículos en ese tramo de vía."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_033_p02.jpg"
+    },
+    {
+      "texto": "Si conduce un cuatriciclo equipado con cinturones de seguridad, ¿quiénes los deben utilizar?",
+      "opciones": [
+        "Solo el conductor en todo tipo de vías.",
+        "El conductor y el pasajero solo cuando circulen por vías fuera de poblado.",
+        "Tanto el conductor como el pasajero."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p03.jpg"
+    },
+    {
+      "texto": "Las condiciones meteorológicas, ¿influyen en la distancia de frenado?",
+      "opciones": [
+        "No.",
+        "No, solo depende de la velocidad.",
+        "Sí."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La velocidad inadecuada y el alcohol...",
+      "opciones": [
+        "pocas veces provocan accidentes.",
+        "son factores de riesgo.",
+        "no son causas de accidentes."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En las intersecciones y sus proximidades, si se dificulta el giro o la visibilidad a otros vehículos, está prohibido...",
+      "opciones": [
+        "parar, únicamente.",
+        "estacionar, solamente.",
+        "parar y estacionar."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p06.jpg"
+    },
+    {
+      "texto": "En la próxima intersección, ¿qué dirección hay que seguir?",
+      "opciones": [
+        "Girar a la derecha.",
+        "Continuar de frente.",
+        "Girar a la izquierda."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p07.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "El navegador debe colocarse...",
+      "opciones": [
+        "a una distancia cómoda para que el conductor pueda manejarlo en marcha.",
+        "a una altura correcta para no tener que apartar la vista de la conducción.",
+        "cerca del asiento del acompañante."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p08.jpg"
+    },
+    {
+      "texto": "Si la separación entre los trazos de una línea longitudinal discontinua es sensiblemente más corta que en el caso general anuncia...",
+      "opciones": [
+        "la proximidad de una travesía.",
+        "la proximidad de un tramo de vía que presenta un riesgo especial.",
+        "la proximidad de un tramo con una pendiente mayor al cinco por ciento."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p09.jpg"
+    },
+    {
+      "texto": "Si existe gravilla en la calzada, ¿qué se debe hacer para evitar la rotura del parabrisas?",
+      "opciones": [
+        "Nada, porque si el parabrisas está limpio se reduce el riesgo de rotura por gravilla.",
+        "Aumentar la separación con los vehículos que nos preceden.",
+        "Aumentar la velocidad para disminuir los efectos del impacto."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p10.jpg"
+    },
+    {
+      "texto": "Si va a efectuar un giro en una intersección, ¿cómo debe avisar a los demás conductores?",
+      "opciones": [
+        "Únicamente con los indicadores de dirección.",
+        "Con los indicadores de dirección o con el brazo.",
+        "Con el brazo o con el claxon."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En un tramo de vía que tiene viviendas con acceso inmediato a la calzada, ¿se debe tomar alguna precaución?",
+      "opciones": [
+        "No.",
+        "Sí, moderar la velocidad.",
+        "Sí, realizar señales acústicas para advertir de la presencia del vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p12.jpg"
+    },
+    {
+      "texto": "¿Cuándo se considera que una vía está insuficientemente iluminada?",
+      "opciones": [
+        "Cuando no pueda leer una placa de matrícula a 10 metros.",
+        "Cuando no se distinga un vehículo oscuro a 100 metros.",
+        "Cuando no pueda leer una placa de matrícula a 50 metros."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_033_p13.jpg"
+    },
+    {
+      "texto": "¿Por dónde debe circular un rebaño?",
+      "opciones": [
+        "Por el arcén de la izquierda en el sentido de su marcha.",
+        "Lo más cerca posible del borde derecho de la vía en el sentido de su marcha.",
+        "Por el arcén derecho o el izquierdo, indistintamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p14.jpg"
+    },
+    {
+      "texto": "Adelantar a varios vehículos a la vez, ¿está permitido?",
+      "opciones": [
+        "Sí, cuando se puede volver a la derecha sin peligro en caso de encontrar vehículos en sentido contrario.",
+        "Sí, únicamente cuando los vehículos adelantados circulan a velocidad lenta.",
+        "No."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_033_p15.jpg"
+    },
+    {
+      "texto": "¿Cuál es la finalidad principal del airbag?",
+      "opciones": [
+        "Ninguna, es un elemento decorativo.",
+        "Evitar, en caso de accidente, el impacto de los ocupantes del vehículo contra los elementos del automóvil.",
+        "Disminuir el consumo de combustible."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p16.jpg"
+    },
+    {
+      "texto": "La señal que se observa en la fotografía obliga a mantener esa velocidad máxima en todo el poblado...",
+      "opciones": [
+        "independientemente de otras señales de velocidad que encuentre dentro de él.",
+        "pudiendo rebasarla en 20 km/h para adelantar.",
+        "excepto donde se indique otra velocidad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p17.jpg"
+    },
+    {
+      "texto": "La falta de experiencia en la conducción, ¿es una de las causas de accidentes en conductores jóvenes?",
+      "opciones": [
+        "Sí.",
+        "No, en ningún caso.",
+        "No, porque la experiencia no es importante."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Esta señal, en un carril de entrada a un peaje, obliga a quienes circulen por él a...",
+      "opciones": [
+        "pagar mediante el sistema de telepeaje o con otros medios.",
+        "utilizarlo, aunque el vehículo no esté equipado con el sistema de telepeaje operativo.",
+        "pagar, exclusivamente, mediante el sistema de peaje dinámico o telepeaje."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p19.jpg"
+    },
+    {
+      "texto": "¿Circular con las ventanillas bajadas modifica la aerodinámica del vehículo?",
+      "opciones": [
+        "Sí, incrementando el consumo de combustible.",
+        "No, y tampoco influye en el consumo de combustible.",
+        "Sí, reduciendo el consumo de combustible."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Cuando una persona tiene una enfermedad...",
+      "opciones": [
+        "antes de ponerse al volante debe conocer los efectos secundarios de los medicamentos.",
+        "no debe conducir en ningún caso.",
+        "puede consumir alcohol antes de conducir si no toma medicamentos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Al circular marcha atrás observa una señal de aviso de otro vehículo. ¿Qué debe hacer?",
+      "opciones": [
+        "Detener el vehículo, desistiendo de la maniobra si fuera preciso.",
+        "Terminar la maniobra lo más rápido posible.",
+        "Señalizar la maniobra con las luces de emergencia."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Puede un vehículo de tres ruedas arrastrar un remolque?",
+      "opciones": [
+        "No, nunca.",
+        "Sí.",
+        "Sí, cualquier remolque."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p23.jpg"
+    },
+    {
+      "texto": "El conductor que consume cocaína...",
+      "opciones": [
+        "es más agresivo y menos competitivo.",
+        "puede volverse más competitivo y agresivo.",
+        "es más tranquilo y menos competitivo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p24.jpg"
+    },
+    {
+      "texto": "¿Está permitida la colocación en un turismo de vidrios tintados no homologados?",
+      "opciones": [
+        "Sí, pero solamente en las ventanillas delanteras.",
+        "Sí, puesto que no son elementos que influyan en la seguridad vial.",
+        "No, están prohibidos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p25.jpg"
+    },
+    {
+      "texto": "Conducir con sueño, ¿por qué es peligroso?",
+      "opciones": [
+        "Porque se pierde capacidad de reacción.",
+        "Porque se circula más despacio.",
+        "Porque el viaje dura más."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Puede aumentar el tiempo de reacción del conductor?",
+      "opciones": [
+        "No, solo puede disminuir.",
+        "Sí, dependiendo por ejemplo de su estado físico.",
+        "No, siempre es menos de un segundo."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Puede circular por este cebreado conduciendo un ciclomotor?",
+      "opciones": [
+        "Sí, porque está obligado a circular por el arcén, por esa zona.",
+        "No, ningún vehículo puede circular.",
+        "Sí, cuando lo tenga que utilizar para realizar un giro a la izquierda."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_033_p28.jpg"
+    },
+    {
+      "texto": "Un conductor que gira para entrar en otra vía, ¿debe ceder el paso a un peatón que esté cruzándola?",
+      "opciones": [
+        "Solo cuando exista un paso para peatones señalizado.",
+        "Sí.",
+        "No."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_033_p29.jpg"
+    },
+    {
+      "texto": "¿Está permitido circular sobre una marca longitudinal discontinua si circula por una calzada con carriles de menos de 3 metros de anchura?",
+      "opciones": [
+        "No, nunca.",
+        "Sí, siempre.",
+        "Sí, siempre que sea necesario y la seguridad de la circulación lo permita."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_033_p30.jpg"
+    }
+  ]
+}

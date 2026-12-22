@@ -1,0 +1,298 @@
+{
+  "test_id": 2,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Circulando con lluvia muy intensa, ¿es correcto encender la luz antiniebla trasera?",
+      "opciones": [
+        "Sí.",
+        "No, solo puede utilizarse con niebla densa o fuerte nevada.",
+        "Sí, pero su uso es opcional."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Para que pueda circular un ciclomotor, ¿es obligatorio que esté asegurado?",
+      "opciones": [
+        "Sí, pero solamente los que tienen más de dos ruedas.",
+        "Sí.",
+        "No."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Los conductores jóvenes suelen tener más accidentes...",
+      "opciones": [
+        "porque se distraen con mayor facilidad.",
+        "por un comportamiento exhibicionista cuando van en grupo.",
+        "por su desconocimiento de las normas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "La vía, su entorno y el propio vehículo, ¿pueden favorecer la aparición de distracciones al volante?",
+      "opciones": [
+        "Sí, el vehículo y la vía pero no su entorno.",
+        "Sí, la vía pero no su entorno.",
+        "Sí."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Esta señalización recomienda circular a 70 kilómetros por hora...",
+      "opciones": [
+        "en cualquier caso.",
+        "solo cuando está lloviendo.",
+        "solo cuando las condiciones meteorológicas y ambientales sean favorables."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_002_p05.jpg"
+    },
+    {
+      "texto": "Al adelantar al ciclista que aparece en la fotografía, ¿es obligatorio invadir el carril de sentido contrario de la calzada?",
+      "opciones": [
+        "No.",
+        "No, porque está prohibido adelantar a los ciclistas.",
+        "Sí."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p06.jpg"
+    },
+    {
+      "texto": "Si un agente le solicita su permiso de conducción, ¿en qué medio puede mostrarlo?",
+      "opciones": [
+        "Tanto en documento físico como en formato digital a través de la App miDGT.",
+        "Solo en documento físico.",
+        "Solo en documento digital."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_002_p07.jpg"
+    },
+    {
+      "texto": "Ante un paso a nivel cuyas barreras están en movimiento, ¿es obligatorio detenerse?",
+      "opciones": [
+        "Sí, pero solamente cuando el vehículo no pueda pasar por debajo.",
+        "No, puesto que no se encuentran en posición horizontal.",
+        "Sí."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p08.jpg"
+    },
+    {
+      "texto": "¿Está permitido que un vehículo circule sin silenciador de explosiones?",
+      "opciones": [
+        "Sí, cuando no moleste a otros usuarios de la vía.",
+        "No, excepto los ciclomotores de dos ruedas.",
+        "No."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Está correctamente inmovilizada esta furgoneta?",
+      "opciones": [
+        "Sí, ya que está correctamente señalizada y no obstaculiza el paso.",
+        "Sí, siempre que se trate de una parada.",
+        "No, ya que entre la furgoneta y la marca continua hay una distancia inferior a 3 metros."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p10.jpg"
+    },
+    {
+      "texto": "Los ciclomotores de dos ruedas deben llevar...",
+      "opciones": [
+        "dos espejos retrovisores exteriores obligatorios, uno al lado izquierdo y otro al lado derecho.",
+        "es obligatorio el del lado izquierdo y optativo el del lado derecho.",
+        "es optativo el del lado izquierdo y obligatorio el del lado derecho."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Debido al deterioro psicofísico consecuencia del envejecimiento, ¿qué situaciones de tráfico ofrecen más dificultades a las personas mayores?",
+      "opciones": [
+        "Los giros a la izquierda, especialmente en vías urbanas.",
+        "Los estacionamientos, sobre todo cuando se realizan a la derecha de la calzada.",
+        "Las situaciones complejas, como incorporarse a una vía en la que se circula a alta velocidad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p12.jpg"
+    },
+    {
+      "texto": "Un autobús transporta pasajeros de pie porque así está autorizado. ¿Cuál será su velocidad máxima fuera de poblado?",
+      "opciones": [
+        "La misma que el turismo.",
+        "90 km/h solo en autopistas y autovías.",
+        "80 km/h en cualquier tipo de vía fuera de poblado."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p13.jpg"
+    },
+    {
+      "texto": "¿Cuándo debe comprobar el reglaje de los espejos retrovisores?",
+      "opciones": [
+        "Antes de iniciar la marcha en terreno llano y recto.",
+        "Cuando el vehículo circule en terreno llano y recto.",
+        "Circulando a una velocidad lenta."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_002_p14.jpg"
+    },
+    {
+      "texto": "Como mantenimiento preventivo, ¿es conveniente realizar una revisión periódica del sistema de alumbrado del vehículo?",
+      "opciones": [
+        "Sí, para comprobar su correcto reglaje y funcionamiento.",
+        "No, salvo en los vehículos que disponen de un sistema regulador automático.",
+        "No, solamente cuando lleve sobrecarga porque podrían producirse cambios de inclinación del alcance luminoso."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_002_p15.jpg"
+    },
+    {
+      "texto": "Para seguir de frente, ¿dónde hay que detenerse?",
+      "opciones": [
+        "Ante la línea de detención.",
+        "Ante la marca de paso para peatones.",
+        "En la intersección."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_002_p16.jpg"
+    },
+    {
+      "texto": "Circulando observa que se aproxima una ambulancia en servicio urgente. Debe tener en cuenta que...",
+      "opciones": [
+        "debe facilitarle el paso apartándose a la derecha o deteniéndose si fuera preciso.",
+        "puede saltarse algún semáforo para dejar pasar a la ambulancia.",
+        "deberá circular a mayor velocidad para abrirle paso."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Puede circular con su motocicleta por un carril bus?",
+      "opciones": [
+        "No, con carácter general.",
+        "Sí, pero solo para adelantar y durante el recorrido indispensable.",
+        "Sí, en caso de circulación muy densa."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_002_p19.jpg"
+    },
+    {
+      "texto": "Los vehículos que incorporan LED de última generación, ¿cómo pueden evitar el deslumbramiento a otros usuarios de la vía entre la puesta y la salida del sol?",
+      "opciones": [
+        "Desviando las luces hacia la derecha mientras haya en la vía otros usuarios que puedan ser deslumbrados.",
+        "Reduciendo la velocidad del vehículo llegando incluso a detenerlo.",
+        "Reduciendo la intensidad de la luz que incide directamente sobre el objetivo, permitiendo al conductor gozar de la máxima visibilidad del resto de la carretera."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p20.jpg"
+    },
+    {
+      "texto": "La carga transportada en un vehículo debe estar dispuesta de forma que...",
+      "opciones": [
+        "no oculte los dispositivos de alumbrado o de señalización luminosa.",
+        "ocupe el mínimo espacio posible.",
+        "no oculte los dispositivos de alumbrado, aunque puede ocultar la señalización luminosa."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Qué indican estas señales?",
+      "opciones": [
+        "Prohíben circular a más de 50 km/h en las curvas.",
+        "Obligan a circular a 50 km/h en las curvas.",
+        "Aconsejan no circular a más de 50 km/h en las curvas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p22.jpg"
+    },
+    {
+      "texto": "¿Qué indica la señal?",
+      "opciones": [
+        "Que por el carril derecho se llega a una senda ciclable.",
+        "Que el carril derecho solo puede ser utilizado por ciclos.",
+        "Que el carril derecho solo puede ser utilizado por ciclos y ciclomotores."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_002_p23.jpg"
+    },
+    {
+      "texto": "En una vía urbana de sentido único, si los carriles no están delimitados por marcas viales, ¿por dónde está obligado a circular el conductor de un turismo?",
+      "opciones": [
+        "Por el carril que mejor convenga a su destino.",
+        "Por el centro de la calzada.",
+        "Por el carril derecho, pudiendo utilizar el resto cuando las circunstancias lo aconsejen."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p24.jpg"
+    },
+    {
+      "texto": "En caso de contradicción entre señales del mismo tipo, ¿cuál prevalecerá?",
+      "opciones": [
+        "La menos restrictiva.",
+        "Ninguna de las señales.",
+        "La más restrictiva."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p25.jpg"
+    },
+    {
+      "texto": "Si el vehículo de detrás se acerca demasiado, es conveniente...",
+      "opciones": [
+        "mantener la misma separación con el vehículo de delante.",
+        "disminuir la separación con el vehículo de delante.",
+        "aumentar la separación con el vehículo de delante."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Cuando llueve o hay viento, ¿por qué hay que tener más precaución con los ciclistas?",
+      "opciones": [
+        "Porque pueden salpicar agua.",
+        "Porque tienen más probabilidad de caerse.",
+        "Porque suelen estorbar el tráfico."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_002_p27.jpg"
+    },
+    {
+      "texto": "En esta curva pisa el freno muy fuerte. ¿Hay peligro?",
+      "opciones": [
+        "Sí, porque puede reventar alguna rueda.",
+        "No, porque el vehículo frena mejor.",
+        "Sí, porque el vehículo puede derrapar."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p28.jpg"
+    },
+    {
+      "texto": "Al adelantar a un peatón, es obligatorio dejar una separación lateral mínima de 1,50 metros cuando circule...",
+      "opciones": [
+        "por poblado, exclusivamente.",
+        "por cualquier vía, fuera o dentro de poblado.",
+        "en vías interurbanas, solamente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Esta señal indica peligro por la proximidad de...",
+      "opciones": [
+        "un estrechamiento.",
+        "curvas y la prohibición de adelantar.",
+        "curva a la izquierda."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_p30.jpg"
+    },
+    {
+      "id": "002_30",
+      "texto": "Si padece una alergia respiratoria, ¿es conveniente circular con las ventanas del vehículo abiertas?",
+      "opciones": [
+        "Sí, para llevar bien ventilado el interior del vehículo.",
+        "Solo en primavera.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_002_pregunta_30_301f52a4edec.jpg",
+      "corregida": true
+    }
+  ]
+}

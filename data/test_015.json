@@ -1,0 +1,305 @@
+{
+  "test_id": 15,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "¿Cual es la finalidad de la cámara de marcha atrás instalada en el vehículo?",
+      "opciones": [
+        "Realizar la maniobra de estacionamiento de forma rápida y segura.",
+        "Tener una vista clara y en tiempo real de la zona situada detrás del vehículo.",
+        "Poder circular más de 15 metros para realizar un estacionamiento."
+      ],
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "La señal indica que...",
+      "opciones": [
+        "no puede desplazarse lateralmente ni a la derecha ni a la izquierda.",
+        "debe circular en el sentido indicado por la flecha, ya que es una calzada de sentido único.",
+        "esta prohibido el cambio de dirección."
+      ],
+      "imagen": "../img/test_015_p02.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "¿Se puede circular marcha atrás en una autopista?",
+      "opciones": [
+        "No.",
+        "Sí, para salir de la autopista",
+        "Sí, cuando sea necesario para realizar alguna maniobra."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Los airbags son sistemas muy seguros pero...",
+      "opciones": [
+        "son muy peligrosos si el conductor lleva gafas.",
+        "son incompatibles con los cinturones de seguridad.",
+        "hay que tomar algunas precauciones para evitar efectos adversos."
+      ],
+      "imagen": "../img/test_015_p04.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "Las distracciones al volante...",
+      "opciones": [
+        "causan muy pocos accidentes.",
+        "no causan accidentes.",
+        "causan una gran cantidad de accidentes."
+      ],
+      "imagen": "../img/test_015_p05.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "El automóvil es un vehículo de motor que sirve normalmente...",
+      "opciones": [
+        "para la realizacion de trabajos agrícolas.",
+        "para transportar personas o cosas o ambas a la vez, o para la tracción de otros vehículos con ese fin.",
+        "para realizar obras o determinados servicios."
+      ],
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "En las motocicletas, la postura del conductor ha de ser...",
+      "opciones": [
+        "lo más aerodinámica posible, encorvando el cuerpo cuanto más mejor.",
+        "suelta y no forzada, sin encorvar el cuerpo más de lo necesario.",
+        "un poco forzada, para evitar relajamientos."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "El vehículo que sale de una vía no pavimentada, ¿a que vehículos debe ceder el paso?",
+      "opciones": [
+        "Únicamente a los que se aproximen por la izquierda.",
+        "A todos los que circulen por la vía pavimentada.",
+        "Únicamente a los vehículos de motor que se aproximen por la derecha."
+      ],
+      "imagen": "../img/test_015_p08.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "¿Cuál es la tasa máxima de alcohol en sangre permitida a los conductores con caracter general?",
+      "opciones": [
+        "0,5 gramos por litro.",
+        "0,25 miligramos por litro.",
+        "0,3 gramos por litro."
+      ],
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "¿Hay muchos vehículos circulando y prevé que va a quedar detenido en el paso para peatones. Debe entrar en el paso?",
+      "opciones": [
+        "Sí.",
+        "Sí, cuando el semáforo está verde.",
+        "No, porque corto el paso a los peatones."
+      ],
+      "imagen": "../img/test_015_p10.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "¿Esta permitido que una persona en silla de ruedas se desplace por el arcén?",
+      "opciones": [
+        "Solo en vías urbanas.",
+        "No.",
+        "Sí, siempre que adopte las debidas precauciones."
+      ],
+      "imagen": "../img/test_015_p11.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Si sopla un fuerte viento lateral de la izquierda, los conductores de turismos deberan...",
+      "opciones": [
+        "sujetar el volante, con firmeza pero sin rigidez, hacia la izquierda.",
+        "circular por el arcén lentamente.",
+        "sujetar el volante, con firmeza pero sin rigidez, hacia la derecha."
+      ],
+      "imagen": "../img/test_015_p12.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "En un carril reversible...",
+      "opciones": [
+        "debe circular como máximo a 100 km/h y como mínimo a 60 km/h.",
+        "no debe cambiar nunca de carril salvo para adelantar.",
+        "debe llevar encendida la luz de cruce, siempre"
+      ],
+      "imagen": "../img/test_015_p13.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "¿Que relación existe entre la velocidad y el campo de visión del conductor?",
+      "opciones": [
+        "A mayor velocidad, mayor campo visual.",
+        "A mayor velocidad, menor campo visual.",
+        "A menor velocidad, menor campo visual."
+      ],
+      "imagen": "../img/test_015_p14.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Cuando su vehículo quede inmovilizado de noche en el arcén de esta vía, ¿que luces debe dejar encendidas?",
+      "opciones": [
+        "Las luces de estacionamiento.",
+        "Las luces de corto alcance.",
+        "Las luces de posición."
+      ],
+      "imagen": "../img/test_015_p15.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "Segun la estadística, la mayoría de los accidentes de trafico tienen lugar en...",
+      "opciones": [
+        "periodos de trabajo o alta ocupacion laboral.",
+        "los meses de primavera, por las alergias.",
+        "periodos de vacaciones."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En esta vía un ciclomotor tiene que circular por...",
+      "opciones": [
+        "la calzada, lo más cerca posible del borde derecho.",
+        "el arcén.",
+        "el carril derecho."
+      ],
+      "imagen": "../img/test_015_p17.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "La edad avanzada, ¿puede ser un factor que favorezca la distracción al volante?",
+      "opciones": [
+        "No.",
+        "Sí, siempre.",
+        "Sí, si no se toman las debidas precauciones."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La mayoría de los atropellos a niños se produce...",
+      "opciones": [
+        "durante los fines de semana.",
+        "al término de la jornada escolar.",
+        "al inicio de la jornada escolar."
+      ],
+      "imagen": "../img/test_015_p19.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "¿Que tipo de molestias suele provocar el latigazo cervical?",
+      "opciones": [
+        "Dolores musculares y de cabeza, disminución de la movilidad del cuello, vértigo o mareos, entre otras.",
+        "Molestias en la garganta.",
+        "Dolores en las extremidades."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Es obligatorio prestar auxilio a las victimas de un accidente?",
+      "opciones": [
+        "No, porque el auxilio le corresponde a los servicios sanitarios.",
+        "Sí, pero solo para los conductores implicados.",
+        "Sí, excepto cuando la ayuda esté organizada."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Para reducir la probabilidad de sufrir un accidente de trafico es recomendable...",
+      "opciones": [
+        "conducir durante la noche.",
+        "evitar los factores de riesgo que dependen del conductor.",
+        "conocer los factores de riesgo."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Los vehículos para personas de movilidad reducida, ¿están obligados a circular por el arcén?",
+      "opciones": [
+        "No, pero pueden circular por el arcén cuando lo crean conveniente.",
+        "Sí, en el caso de que no exista vía o parte de la misma que les este especialmente destinada.",
+        "No, dependera de las indicaciones de los agentes y del tipo de vía."
+      ],
+      "imagen": "../img/test_015_p24.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "El alcohol, tomado junto con la comida, pasa a la sangre...",
+      "opciones": [
+        "más rápidamente.",
+        "más lentamente.",
+        "con la misma rapidez que sin comida."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Es correcto depositar objetos en la vía mientras se realizan operaciones de carga y descarga?",
+      "opciones": [
+        "No, ya que no se pueden depositar mercancías en la vía.",
+        "Sí, si se realiza por el lado más próximo al borde de la calzada.",
+        "Sí, siempre que no cause molestias."
+      ],
+      "imagen": "../img/test_015_p26.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "En esta situación, ¿cual es la distancia de seguridad entre vehículos?",
+      "opciones": [
+        "60 metros.",
+        "Aquella que me permita detenerme, sin colisionar con el.",
+        "90 metros."
+      ],
+      "imagen": "../img/test_015_p27.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "El mal uso de los medicamentos puede ser causa de...",
+      "opciones": [
+        "mayor riesgo de accidente.",
+        "estados de fuerte somnolencia.",
+        "un incremento de las alergias."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Que el itinerario que sigue el ramal de la derecha tiene prioridad.",
+        "Que el itinerario que sigue el ramal de la izquierda tiene prioridad.",
+        "Que el itinerario que sigue de frente tiene prioridad."
+      ],
+      "imagen": "../img/test_015_p29.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Modificar la señalización de la vía...",
+      "opciones": [
+        "esta prohibido, salvo por causa justificada.",
+        "no está prohibido, pero no es recomendable.",
+        "está permitido siempre que la modificacion ayude a aclarar el sentido de la señalización."
+      ],
+      "imagen": "../img/test_015_p30.jpg",
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "id": "015_30",
+      "texto": "Un conductor con dos años de antigüedad en el permiso AM y que acaba de obtener el permiso B. ¿Cuál es su tasa máxima permitida de alcohol?",
+      "opciones": [
+        "0,25 miligramos por litro de aire espirado.",
+        "0,15 miligramos por litro de aire espirado.",
+        "0,30 miligramos por litro de aire espirado."
+      ],
+      "correcta": 0,
+      "corregida": true
+    }
+  ]
+}

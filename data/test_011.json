@@ -1,0 +1,309 @@
+{
+  "test_id": 11,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "El agente, ¿a quien ordena detenerse?",
+      "opciones": [
+        "A los que se aproximen desde los lados.",
+        "A los usuarios que se aproximen tanto por de lante como por detrás.",
+        "A todos los usuarios de la vía."
+      ],
+      "imagen": "../img/test_011_p01.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "Una motocicleta que alcanza una velocidad superior a 100 kilómetros por hora, debe llevar obligatoriamente...",
+      "opciones": [
+        "un espejo retrovisor en el lado derecho, solamente.",
+        "un espejo retrovisor en el lado izquierdo, solamente.",
+        "dos espejos retrovisores, uno a cada lado."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Circula por una autovía y sufre una averia que le obliga a llevar una velocidad anormalmente reducida, ¿que debe hacer?",
+      "opciones": [
+        "Continuar la marcha hasta llegar al destino encendiendo el alumbrado de cruce.",
+        "No detenerse en ningún caso.",
+        "Circular hasta la primera salida por la que pueda abandonar la vía."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La mayoría de los accidentes de circulación...",
+      "opciones": [
+        "son inevitables.",
+        "se pueden evitar.",
+        "casi nunca se pueden evitar."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Debe cambiar el alumbrado de largo alcance por el de corto alcance...",
+      "opciones": [
+        "cuando aprecie que puede deslumbrar a cualquier usuario de la vía.",
+        "cuando circule por una vía interurbana.",
+        "cuando pueda deslumbrar solo a los vehículos que circulen en sentido contrario."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Es aconsejable quitar el casco de protección al pasajero de una motocicleta que ha sufrido un accidente?",
+      "opciones": [
+        "Sí, lo antes posible para evitar asfixias.",
+        "Sí, siempre que el herido esté consciente.",
+        "No, salvo que sea necesario y se conozca la técnica."
+      ],
+      "imagen": "../img/test_011_p06.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "¿Que indica esta señal?",
+      "opciones": [
+        "Estacionamiento prohibido hacia el lado derecho.",
+        "Estacionamiento prohibido hacia ambos lados de la señal.",
+        "Estacionamiento prohibido hacia el lado izquierdo."
+      ],
+      "imagen": "../img/test_011_p07.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "De las señales que realiza este conductor, ¿cual prevalece?",
+      "opciones": [
+        "La señal luminosa, ya que la realizada con el brazo no es reglamentaria.",
+        "La señal luminosa sobre la realizada con el brazo.",
+        "La que realiza con el brazo sobre la señal luminosa."
+      ],
+      "imagen": "../img/test_011_p08.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "Una de las principales causas de accidente en personas jovenes es...",
+      "opciones": [
+        "la falta de confianza en su capacidad de conducción.",
+        "la falta de reflejos.",
+        "el exceso de velocidad."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La depresión puede afectar al conductor...",
+      "opciones": [
+        "produciendo una mayor inseguridad.",
+        "disminuyendo las distracciones.",
+        "reduciendo la irritabilidad y el estres."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Esta señal indica la situación de...",
+      "opciones": [
+        "un paraje de interes paisajístico.",
+        "un apartadero.",
+        "un lugar desde el que puede realizar un cambio de sentido."
+      ],
+      "imagen": "../img/test_011_p11.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "¿De que peligro advierte la señal?",
+      "opciones": [
+        "De uno o varios pasos para peatones.",
+        "De la proximidad de un lugar frecuentado por niños, como escuelas, zonas de juego, etc.",
+        "De la proximidad de una zona reservada para los peatones."
+      ],
+      "imagen": "../img/test_011_p12.jpg",
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "Un niño va sujeto con un sistema de retencion orientado hacia atrás en el asiento delantero del vehículo. ¿Esta permitido?",
+      "opciones": [
+        "Sí, pero el airbag debe estar activado.",
+        "No.",
+        "Sí, pero el airbag debe estar desactivado."
+      ],
+      "imagen": "../img/test_011_p13.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "¿Que indica la flecha pintada en la calzada?",
+      "opciones": [
+        "Que el carril en el que está situada termina próximamente.",
+        "La dirección del ramal de la próxima salida.",
+        "La proximidad de una línea continua."
+      ],
+      "imagen": "../img/test_011_p14.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "¿Se puede circular marcha atrás en cualquier tipo de vía?",
+      "opciones": [
+        "No, solo en vías interurbanas.",
+        "No, siempre está prohibido en autopistas y autovías.",
+        "Sí, el tipo de vía es indiferente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En un túnel, ¿que distancia de seguridad se debe dejar con el vehículo que circula de lante?",
+      "opciones": [
+        "100 metros, al menos, cuando no se pretenda adelantar.",
+        "Únicamente la distancia suficiente para no colisionar en caso de frenado brusco.",
+        "200 metros."
+      ],
+      "imagen": "../img/test_011_p16.jpg",
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "prohíbe entrar en esta vía por congestión de vehículos.",
+        "indica peligro por la aproximacion a un lugar estrecho en el que se debe ir en fila.",
+        "advierte que debo circular con precaución por congestión del trafico."
+      ],
+      "imagen": "../img/test_011_p17.jpg",
+      "correcta": 2
+    },
+    {
+      "texto": "En vías interurbanas con tres carriles para el mismo sentido, ¿le está permitido circular por el carril izquierdo a un turismo con remolque?",
+      "opciones": [
+        "Sí, pero sólo para adelantar a otros vehículos.",
+        "No, en ningún caso",
+        "Sí, cuando la longitud del conjunto no supere los 7 metros."
+      ],
+      "imagen": "../img/test_011_p18.jpg",
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "En un paso para peatones, ¿está permitido parar o estacionar?",
+      "opciones": [
+        "No.",
+        "Sí.",
+        "Esta permitido parar, pero está prohibido estacionar."
+      ],
+      "imagen": "../img/test_011_p19.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "indica sentido obligatorio en una vía de uno o más carriles.",
+        "permite cambiar de dirección pero no de sentido.",
+        "prohíbe cambiar de dirección y de sentido."
+      ],
+      "imagen": "../img/test_011_p20.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "¿Que le indican estas señales?",
+      "opciones": [
+        "Que a partir de la señal rigen las normas de zona urbana y que esta prohibida la circulación de camiones.",
+        "Que los camiones deben circular a 50km/h.",
+        "Que esta prohibida la circulación de camiones de más de 3,5 T de MMA."
+      ],
+      "imagen": "../img/test_011_p21.jpg",
+      "correcta": 0
+    },
+    {
+      "texto": "¿Es obligatorio llevar un extintor como equipamiento de un automóvil que circula en servicio particular?",
+      "opciones": [
+        "No, solo lo llevan los autobuses.",
+        "Sí, todos los vehículos deben llevarlo.",
+        "No, si se trata de un turismo o de una motocicleta."
+      ],
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "Es obligatorio utilizar las luces de carretera al circular a más de 40 km/h por una vía...",
+      "opciones": [
+        "interurbana insuficientemente iluminada.",
+        "insuficientemente iluminada, dentro o fuera de poblado.",
+        "interurbana suficientemente iluminada."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Una motocicleta debe llevar un chaleco reflectante de alta visibilidad como dotacion obligatoria?",
+      "opciones": [
+        "No, no es obligatorio, pero si recomendable.",
+        "Sí, debe llevarlo como dotación obligatoria.",
+        "Solo es obligatorio cuando se circule por vías interurbanas."
+      ],
+      "imagen": "../img/test_011_p24.jpg",
+      "correcta": 1,
+      "corregida": true
+    },
+    {
+      "texto": "¿Esta permitido adelantar en una curva o cambio de rasante de visibilidad reducida?",
+      "opciones": [
+        "Sí, moderando la velocidad.",
+        "Sí, si no hay señal que lo prohiba.",
+        "No, salvo si los dos sentidos están claramente delimitados y la maniobra puede efectuarse sin invadir el sentido contrario."
+      ],
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "texto": "A los conductores noveles se les aplica una tasa de alcoholemia menor...",
+      "opciones": [
+        "porque carecen de la suficiente experiencia en la conducción.",
+        "porque en ellos los efectos del alcohol son menores.",
+        "únicamente porque las normas de trafico lo imponen."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Con el permiso B, como norma general, ¿se puede conducir un vehículo automóvil de más de 3.500 kg?",
+      "opciones": [
+        "Sí.",
+        "No.",
+        "Sí, pero debe tener una antigüedad superior a 3 años."
+      ],
+      "imagen": "../img/test_011_p28.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "La función de los sistemas de seguridad pasiva de un vehículo consiste en...",
+      "opciones": [
+        "la misma que la de los elementos de seguridad activa.",
+        "evitar o disminuir los daños que se produzcan en caso de accidente.",
+        "evitar que se produzca un accidente."
+      ],
+      "imagen": "../img/test_011_p29.jpg",
+      "correcta": 1
+    },
+    {
+      "texto": "Cuando no se puede circular hacia adelante ni cambiar de dirección o sentido de la marcha, ¿se permite circular marcha atrás?",
+      "opciones": [
+        "No.",
+        "Sí, pero el recorrido hacia atrás no puede ser superior a 15 metros, ni se puede invadir un cruce de vías.",
+        "Sí, pero solo con el recorrido mínimo indispensable."
+      ],
+      "correcta": 2,
+      "corregida": true
+    },
+    {
+      "id": "011_30",
+      "texto": "En un tramo estrecho de gran pendiente, sin señal de prioridad, que no permite el paso de dos vehículos, tiene prioridad el vehículo que circula...",
+      "opciones": [
+        "en sentido descendente.",
+        "en sentido ascendente.",
+        "a mayor velocidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_011_pregunta_30_8d898741cb4e.jpg",
+      "corregida": true
+    }
+  ]
+}

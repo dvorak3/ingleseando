@@ -1,0 +1,300 @@
+{
+  "test_id": 66,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "En vías interurbanas, ¿cuál es la infracción más habitual que cometen los peatones víctimas de atropello?",
+      "opciones": [
+        "No respetar los semáforos.",
+        "Estar o marchar por la calzada de forma antirreglamentaria.",
+        "No obedecer las señales de los agentes."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p01.jpg"
+    },
+    {
+      "texto": "Al abandonar una autovía deberá...",
+      "opciones": [
+        "Reducir la velocidad de 60 km/h.",
+        "Continuar por su carril hasta la salida.",
+        "Circular por el carril de deceleración lo antes posible."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En una autopista con tres carriles para el mismo sentido, normalmente, ¿cuál debe útilizar?",
+      "opciones": [
+        "Cualquiera de ellos.",
+        "El central o el derecho, indistintamente.",
+        "El derecho."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p03.jpg"
+    },
+    {
+      "texto": "La lluvia, ¿afecta al agarre de las ruedas del vehículo a la calzada?",
+      "opciones": [
+        "No, el agarre es el mismo que cuando la calzada está seca.",
+        "Sí, se agarran más a la calzada.",
+        "Sí, se agarran menos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p04.jpg"
+    },
+    {
+      "texto": "La señal que se observa en la fotografía indica que tienen prohibido adelantar...",
+      "opciones": [
+        "los turismos.",
+        "los turismos y los camiones de menos de 3.500 kg.",
+        "los camiones de más de 3.500 kg."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p05.jpg"
+    },
+    {
+      "texto": "Las señales azules, ¿qué indican?",
+      "opciones": [
+        "Que la autopista se termina.",
+        "Que la autopista es de peaje.",
+        "Los carriles para ir a otras carreteras o poblaciones."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p06.jpg"
+    },
+    {
+      "texto": "¿Qué debe hacer un peatón si, cuando va a cruzar una vía, se encuentra de frente a un agente con el brazo levantado verticalmente?",
+      "opciones": [
+        "Detenerse.",
+        "Cruzar. Las señales de los agentes solo obligan a los conductores de vehículos.",
+        "Detenerse, excepto si un semáforo le da preferencia de paso, en cuyo caso debe cruzar."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p07.jpg"
+    },
+    {
+      "texto": "El consumo de alcohol, aunque sea en pequeñas cantidades...",
+      "opciones": [
+        "no deteriora la capacidad para conducir.",
+        "deteriora la capacidad para conducir."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p08.jpg"
+    },
+    {
+      "texto": "En un accidente de tráfico se produce el efecto submarino cuando...",
+      "opciones": [
+        "el cuerpo del ocupante del vehículo se desliza por debajo del cinturón de seguridad.",
+        "el reposacabezas está mal regulado y el cuello sufre un violento movimiento de vaivén.",
+        "el conductor recibe un impacto directo y fuerte del airbag en la cara."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p09.jpg"
+    },
+    {
+      "texto": "¿Es posible ahorrar combustible evitando cambios de marcha innecesarios?",
+      "opciones": [
+        "Sí.",
+        "No, en ningún caso.",
+        "Depende de si el vehículo tiene motor diésel o de gasolina."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p10.jpg"
+    },
+    {
+      "texto": "Una persona mayor de edad, ¿puede transportar a un menor en una bicicleta que, por construcción, no pueda ser ocupada por más de una persona?",
+      "opciones": [
+        "Solo si el conductor pedalea levantado y el menor va sentado en el sillín.",
+        "Sí, a un menor de hasta 22 kg que pueda sentarse por sí solo, en un asiento adicional que cumpla las especificaciones técnicas establecidas.",
+        "No, está prohibido."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p11.jpg"
+    },
+    {
+      "texto": "A falta de señalización, ¿cuál es la velocidad máxima permitida para una furgoneta cuando circule por una autovía que discurra dentro de poblado?",
+      "opciones": [
+        "80 km/h.",
+        "100 km/h.",
+        "90 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p12.jpg"
+    },
+    {
+      "texto": "En condiciones meteorológicas especialmente desfavorables, como en caso de fuerte granizada, ¿qué precauciones, entre otras, debe tomar?",
+      "opciones": [
+        "Disminuir la velocidad, evitando pisar el freno, y aumentar la distancia de seguridad.",
+        "Acercarse al vehículo de delante y encender el dispositivo de preseñalización de peligro.",
+        "Circular con cambios frecuentes de dirección para evitar que se produzca\"aquaplaning\"."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p13.jpg"
+    },
+    {
+      "texto": "La tasa de alcoholemia en sangre más segura para circular es.",
+      "opciones": [
+        "0,0 gramos por litro.",
+        "0,5 gramos por litro.",
+        "0,3 gramos por litro."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p14.jpg"
+    },
+    {
+      "texto": "Sobrevalorar su capacidad de conducción o una menor percepcion del riesgo son conductas que, en general, hacen que los conductores jóvenes...",
+      "opciones": [
+        "tengan menos probabilidad de sufrir un accidente.",
+        "tengan más probabilidad de sufrir un accidente.",
+        "sean más prudentes al volante."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p15.jpg"
+    },
+    {
+      "texto": "Una vez termine de adelantar al camión, ¿puede seguir circulando por el carril izquierdo?",
+      "opciones": [
+        "No, debe circular por el carril derecho.",
+        "No, porque por el carril izquierdo solo se puede útilizar para adelantar.",
+        "Sí, porque en autopista se puede circular por cualquier carril."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_066_p16.jpg"
+    },
+    {
+      "texto": "De las siguientes situaciones, ¿cuál favorece la aparición de fatiga en el conductor?",
+      "opciones": [
+        "Conducir de noche con una iluminación deficiente.",
+        "Circular por una vía con la calzada en buen estado.",
+        "Mantenga el interior del vehículo adecuadamente ventilado."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En general, un conductor que sufre un trastorno depresivo...",
+      "opciones": [
+        "no tiene distracciónes.",
+        "cometemenos errores a la hora de tomar decisiones.",
+        "es más inseguro al volante."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p18.jpg"
+    },
+    {
+      "texto": "Cuando son víctimas de atropello, las lesiones más graves en los ciclistas, que pueden incluso provocar la muerte, se localizan en...",
+      "opciones": [
+        "las piernas.",
+        "la cabeza.",
+        "las manos."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p19.jpg"
+    },
+    {
+      "texto": "En esta carretera convencional con arcén transitable, ¿por dónde debe circular un ciclomotor?",
+      "opciones": [
+        "Por el centro de la calzada o por el arcén de la derecha.",
+        "Por la calzada, lo más cerca posible del borde derecho.",
+        "Por el arcén de la derecha."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p20.jpg"
+    },
+    {
+      "texto": "Circula por una calzada en la que debido a la niebla el pavimento está húmedo y resbaladizo, ¿cómo debe ser la conducción?",
+      "opciones": [
+        "Dinámica y, a una velocidad alta para evitar que las ruedas patinen.",
+        "Suave, sin movimientos bruscos, aumentando la distancia de seguridad, además de reducir la velocidad.",
+        "Igual que cuando la calzada está seca, ya que los neumáticos no pierden adherencia."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p21.jpg"
+    },
+    {
+      "texto": "Un conductor se encuentra situado en el carril derecho de esta calzada, ¿puede seguir de frente?",
+      "opciones": [
+        "Sí, puede girar a la derecha o continuar de frente.",
+        "Sí, porque no existe una señal vertical que prohíba seguir de frente.",
+        "No, está obligado a girar a la derecha."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p22.jpg"
+    },
+    {
+      "texto": "En el caso de condiciones climáticas que reduzcan significativamente la visibilidad, ¿cómo se debe señalizar la carga que sobresale de la parte delantera del vehículo?",
+      "opciones": [
+        "Con una luz roja.",
+        "Con una luz blanca.",
+        "Con una luz blanca y un dispositivo reflectante también blanco."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En un túnel insuficientemente iluminado, ¿qué iluminación debería llevar encendida en su vehículo si circula a una velocidad de 80 km/h?",
+      "opciones": [
+        "Luz de posición y luz de corto alcance, pero nunca se útilizará las luces de carretera.",
+        "Luz de carretera, siempre que no deslumbre a los demás usuarios.",
+        "Luz de posición y luz de carretera, pero nunca se útilizará la luz de corto alcance."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p24.jpg"
+    },
+    {
+      "texto": "En una vía de doble sentido, no hay señales ni marcas viales que prohíban cambiar el sentido. ¿Cuándo se permite cambiar de sentido?",
+      "opciones": [
+        "Nunca.",
+        "Cuando quieras, porque siempre está permitido.",
+        "Cuando no pongan en peligro a otros usuarios."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Está permitido introducir manualmente la dirección de destino en el navegador mientras se conduce un vehículo?",
+      "opciones": [
+        "Sí, siempre y cuando puedas controlar el vehículo.",
+        "No; constituye un delito contra la seguridad vial según el Código Penal.",
+        "No; es una infracción grave que supone la pérdida de 3 puntos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p26.jpg"
+    },
+    {
+      "texto": "En este paso de peatones si el semáforo no funcióna, ¿es obligatorio detenerse y ceder el paso a los peatones que intentan cruzarlo?",
+      "opciones": [
+        "Solo si la persona que intenta cruzar es una fila de escolares.",
+        "No, porque los vehículos tienen prioridad.",
+        "Sí, porque los peatones tienen prioridad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p27.jpg"
+    },
+    {
+      "texto": "Con el permiso de la clase B, ¿puedes conducir un tractor agrícola?",
+      "opciones": [
+        "Sí, siempre y cuando no lleves remolque.",
+        "Sí.",
+        "No, porque es un vehículo pesado."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_066_p28.jpg"
+    },
+    {
+      "texto": "La maniobra de marcha atrás, ¿debe señalizarse?",
+      "opciones": [
+        "Sí, útilizando la señal de emergencia o medíante el empleo reiterado de la luz de frenado.",
+        "No, no es obligatorio señalizar la maniobra de marcha atrás.",
+        "Sí, con la luz de marcha atrás."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Esta señal, ¿prohíbe la entrada a camiones?",
+      "opciones": [
+        "Solo si la masa máxima del camión no supera las 2 toneladas.",
+        "Sí, en cualquier caso.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_066_p30.jpg"
+    }
+  ]
+}

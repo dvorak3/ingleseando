@@ -1,0 +1,297 @@
+{
+  "test_id": 34,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "El conductor de un vehículo que pretende incorporarse a la circulación está obligado a...",
+      "opciones": [
+        "cerciorarse previamente de que puede hacerlo sin peligro.",
+        "seguir siempre las indicaciones de otra persona.",
+        "poner el intermitente, únicamente."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_034_p01.jpg"
+    },
+    {
+      "texto": "Un turismo con remolque, ¿tiene permitido circular por un carril adicional?",
+      "opciones": [
+        "No.",
+        "Sí.",
+        "Sí, únicamente cuando el remolque sea ligero."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p02.jpg"
+    },
+    {
+      "texto": "A la vista de la señal que realiza el agente, ¿cuándo podrá reanudar la marcha?",
+      "opciones": [
+        "Cuando baje los brazos.",
+        "Solo cuando lo indique con otra señal.",
+        "Solo cuando cambie de posición o efectúe otra señal."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p03.jpg"
+    },
+    {
+      "texto": "En una vía interurbana insuficientemente iluminada, un turismo circula a menos de 40 km/h. ¿Puede circular con la luz de corto alcance?",
+      "opciones": [
+        "Sí, pero puede llevar la de largo alcance cuando no deslumbra.",
+        "No, debe llevar la luz de largo alcance obligatoriamente.",
+        "No."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Está permitido adelantar en un túnel?",
+      "opciones": [
+        "Sí, excepto a los vehículos de grandes dimensiones.",
+        "Sí, cuando exista más de un carril para cada sentido de circulación.",
+        "No, independientemente del número de carriles."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p05.jpg"
+    },
+    {
+      "texto": "A un motorista herido en accidente, ¿debe quitarle el casco?",
+      "opciones": [
+        "No, como norma general.",
+        "Sí, para que respire mejor.",
+        "Haré lo que él me diga."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_034_p06.jpg"
+    },
+    {
+      "texto": "¿Cuál es la prueba más frecuente en los controles de alcoholemia?",
+      "opciones": [
+        "Caminar sobre una línea recta.",
+        "Análisis de sangre.",
+        "Prueba del aire espirado mediante etilómetro."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p07.jpg"
+    },
+    {
+      "texto": "¿Qué factores intervienen en un accidente?",
+      "opciones": [
+        "El factor humano, exclusivamente.",
+        "El factor humano, el factor vía y entorno y el factor vehículo.",
+        "El factor vía y el factor humano exclusivamente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Las distracciones pueden ocurrir cuando consigue desviar su atención algo de...",
+      "opciones": [
+        "fuera del vehículo, solamente.",
+        "dentro y fuera del vehículo.",
+        "dentro del vehículo, solamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p09.jpg"
+    },
+    {
+      "texto": "En una vía interurbana de doble sentido y tres carriles separados por líneas discontinuas, ¿dónde se situará el conductor de un turismo para cambiar de dirección a la izquierda?",
+      "opciones": [
+        "En el carril central.",
+        "En el carril situado a la izquierda de la calzada.",
+        "En el carril de su derecha, como norma general."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Esta señal, ¿qué indica?",
+      "opciones": [
+        "Que se debe guardar, como mínimo, una distancia de 70 metros con el vehículo que circule delante.",
+        "Recuerda, de forma genérica, que debe guardarse la distancia de seguridad reglamentaria entre vehículos.",
+        "Que está prohibido el adelantamiento."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p11.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Tomar bebidas estimulantes, ¿puede prevenir el sueño?",
+      "opciones": [
+        "Sí, cuando se toman habitualmente.",
+        "A corto plazo sí, pero después puede volver a aparecer el sueño.",
+        "No, solo puede prevenirse con bebidas gaseosas."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p12.jpg"
+    },
+    {
+      "texto": "Para ahorrar carburante, ¿qué se debe hacer?",
+      "opciones": [
+        "Circular con las ventanillas abiertas.",
+        "Circular siempre a más de 100 km/h.",
+        "Circular con las ventanillas cerradas."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p13.jpg"
+    },
+    {
+      "texto": "Para incorporarse a la circulación, ¿se puede dar marcha atrás?",
+      "opciones": [
+        "Sí, es una de las maniobras en las que está permitido.",
+        "No, en ningún caso.",
+        "Sí, pero solo en vías urbanas."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En esta vía, ¿por dónde debe circular un ciclomotor?",
+      "opciones": [
+        "Por la calzada o el arcén.",
+        "Por el arcén de la derecha.",
+        "Por la calzada, lo más cerca posible del borde derecho."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_034_p15.jpg"
+    },
+    {
+      "texto": "Si estaciona su turismo, deberá...",
+      "opciones": [
+        "dejar colocada la primera velocidad en pendientes descendentes.",
+        "dejar colocada la primera velocidad en pendientes ascendentes.",
+        "apoyar una de las ruedas directrices en el bordillo de la acera."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Para un uso eficaz del cinturón de seguridad...",
+      "opciones": [
+        "no colocará nada en el asiento para impedir el efecto submarino.",
+        "si es necesario colocará un cojín sobre el asiento para que el cinturón esté a la altura adecuada.",
+        "desconectará el airbag porque el cinturón de seguridad no es obligatorio cuando el vehículo tiene airbag."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En los accidentes de circulación con motocicletas y ciclomotores implicados, una de las principales causas de mortalidad es...",
+      "opciones": [
+        "el peso del vehículo.",
+        "la fricción con el asfalto.",
+        "no llevar casco."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p18.jpg"
+    },
+    {
+      "texto": "La flecha verde del semáforo de carril, ¿qué indica?",
+      "opciones": [
+        "Que el carril está abierto, pero se deben obedecer las señales y normas de preferencia.",
+        "Que el carril está abierto y otorga preferencia sobre los demás vehículos.",
+        "Que el carril está abierto, excepto para vehículos pesados."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_034_p19.jpg"
+    },
+    {
+      "texto": "En esta línea longitudinal discontinua, ¿qué indica una separación más corta de los trazos?",
+      "opciones": [
+        "Que está próximo un carril especial.",
+        "Que está prohibido cambiar de carril.",
+        "Que está próximo un tramo con un peligro especial."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p20.jpg"
+    },
+    {
+      "texto": "En un vehículo de más de 5 metros, destinado al transporte de mercancías, una carga de longitud indivisible puede sobresalir...",
+      "opciones": [
+        "el 15% de la longitud del vehículo por delante y por detrás.",
+        "3 metros por la parte anterior y 2 por la posterior.",
+        "2 metros por la parte anterior y 3 por la posterior."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p21.jpg"
+    },
+    {
+      "texto": "Conducir bajo los efectos de las drogas, ¿puede llevar aparejada la pérdida de puntos del permiso de conducir?",
+      "opciones": [
+        "Sí, en todo caso.",
+        "Solo cuando se circule en vías fuera de poblado.",
+        "No, puesto que no es una infracción grave."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Un resfriado común, ¿puede afectar a la capacidad para conducir?",
+      "opciones": [
+        "Sí, porque puede producir somnolencia.",
+        "No.",
+        "Únicamente en personas mayores."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Como norma general las señales se aplican...",
+      "opciones": [
+        "a toda la vía.",
+        "solo al carril derecho.",
+        "a toda la anchura de la calzada."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p24.jpg"
+    },
+    {
+      "texto": "En una intersección sin señalización expresa, la norma general de preferencia de paso es...",
+      "opciones": [
+        "ceder el paso a los vehículos que circulen por la izquierda.",
+        "ceder el paso a los vehículos más rápidos, ciclistas y peatones.",
+        "ceder el paso a los vehículos que se aproximen por la derecha."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p25.jpg"
+    },
+    {
+      "texto": "A medida que se aumenta la velocidad...",
+      "opciones": [
+        "es menos peligroso circular.",
+        "es más fácil controlar el vehículo.",
+        "es más difícil controlar el vehículo."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Bifurcación hacia la izquierda en calzada de tres carriles.",
+        "Inicio de un nuevo carril hacia la izquierda en una calzada de dos carriles.",
+        "Obligación de seguir de frente porque el carril izquierdo desaparece."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_034_p27.jpg"
+    },
+    {
+      "texto": "Las motocicletas sin sidecar, ¿cuántas luces de corto alcance deben llevar instaladas?",
+      "opciones": [
+        "Una o dos delante.",
+        "Solo una delante.",
+        "Dos, obligatoriamente, una delante y otra detrás."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_034_p28.jpg"
+    },
+    {
+      "texto": "La varilla del aceite del motor, ¿para qué sirve?",
+      "opciones": [
+        "Para comprobar la temperatura del aceite.",
+        "Para comprobar la presión del aceite.",
+        "Para comprobar el nivel del aceite."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_034_p29.jpg"
+    },
+    {
+      "texto": "Negarse a realizar la prueba de alcoholemia...",
+      "opciones": [
+        "es un delito castigado por el Código Penal.",
+        "solamente supone una multa de hasta 300 euros.",
+        "no tiene importancia cuando no se ha producido un accidente."
+      ],
+      "correcta": 0
+    }
+  ]
+}

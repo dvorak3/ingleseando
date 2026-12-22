@@ -1,0 +1,297 @@
+{
+  "test_id": 80,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Los conductores de turismos deben utilizar el chaleco reflectante de alta visibilidad...",
+      "opciones": [
+        "siempre que salgan del vehículo.",
+        "cuando salgan del vehículo y ocupen la calzada o el arcén de una vía interurbana.",
+        "cuando salgan del vehículo y ocupen la calzada o el arcén en cualquier vía."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p01.jpg"
+    },
+    {
+      "texto": "¿Una persona en silla de ruedas con motor podrá circular por el arcén de esta vía?",
+      "opciones": [
+        "No, en vías fuera de poblado no podrán circular las sillas de ruedas.",
+        "Sí, debiendo circular obligatoriamente por el arcén cuando este sea transitable.",
+        "Sí, pudiendo circular indistintamente por la calzada o el arcén."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p02.jpg"
+    },
+    {
+      "texto": "Esta señal, en un carril de entrada a un peaje, obliga a quienes circulen por él a...",
+      "opciones": [
+        "pagar mediante el sistema de telepeaje o con otros medios.",
+        "utilizarlo, aunque el vehículo no esté equipado con el sistema de telepeaje operativo.",
+        "pagar, exclusivamente, mediante el sistema de peaje dinámico o telepeaje."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_080_p03.jpg"
+    },
+    {
+      "texto": "¿Es correcto realizar una parada en una isleta?",
+      "opciones": [
+        "Sí, en una isleta se podrá parar pero no estacionar.",
+        "No, y además se considera que se obstaculiza gravemente la circulación."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p04.jpg"
+    },
+    {
+      "texto": "Una de las consecuencias de la velocidad es que según aumenta esta...",
+      "opciones": [
+        "se reduce el tiempo de reacción.",
+        "mayor es la gravedad de las lesiones en un accidente.",
+        "se pierde coordinación de movimientos."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Si se ve obligado a circular con una rueda de repuesto de uso temporal o de emergencia, debe tener en cuenta...",
+      "opciones": [
+        "que la presión debe ser más alta que las que lleva normalmente el vehículo.",
+        "las indicaciones de los fabricantes de este tipo de repuestos.",
+        "que si está homologada no es necesario sustituirla por una rueda normal."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p06.jpg"
+    },
+    {
+      "texto": "¿Qué grupos de peatones tienen más riesgo de sufrir un accidente?",
+      "opciones": [
+        "Los niños y los mayores.",
+        "Los mayores fundamentalmente.",
+        "Los niños y los jóvenes."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Si dos vehículos se cruzan en una curva llevando encendido el alumbrado de largo alcance, ¿cuál de los dos cambiará antes a corto alcance?",
+      "opciones": [
+        "El que circula por la parte exterior de la curva.",
+        "El que circula por la parte interior de la curva.",
+        "Ninguno de los dos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_080_p08.jpg"
+    },
+    {
+      "texto": "Un turismo con cortinillas contra el sol en las ventanillas traseras, ¿puede circular?",
+      "opciones": [
+        "Sí, siempre.",
+        "No.",
+        "Solo cuando el vehículo lleva dos espejos retrovisores exteriores."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Entrada prohibida a vehículos que transporten mercancías explosivas o inflamables.",
+        "Entrada prohibida a vehículos que transporten mercancías peligrosas.",
+        "Calzada obligatoria para vehículos que transporten mercancías explosivas."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_080_p10.jpg"
+    },
+    {
+      "texto": "El chaleco reflectante de uso obligatorio al descender del vehículo en caso de inmovilización en vía interurbana, ¿a qué distancia deberá ser visible como mínimo?",
+      "opciones": [
+        "100 metros.",
+        "150 metros.",
+        "50 metros."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p11.jpg"
+    },
+    {
+      "texto": "A la vista de esta señal, ¿podrá usted efectuar un cambio de sentido?",
+      "opciones": [
+        "Sí.",
+        "No.",
+        "Sí, tanto por el lado derecho como por el izquierdo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p12.jpg"
+    },
+    {
+      "texto": "¿Tiene correctamente situadas las manos en el volante este conductor?",
+      "opciones": [
+        "Sí, si está efectuando una curva hacia la derecha.",
+        "Sí, si está efectuando una curva hacia la izquierda.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_080_p13.jpg"
+    },
+    {
+      "texto": "La mayoría de los accidentes de circulación...",
+      "opciones": [
+        "son inevitables.",
+        "se pueden evitar.",
+        "casi nunca se pueden evitar."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Los niños menores de doce años, ¿pueden viajar como pasajeros en las motocicletas?",
+      "opciones": [
+        "Sí, en cualquier caso.",
+        "Sí, siempre que lleven un casco debidamente homologado.",
+        "No, como norma general."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Esta señal indica...",
+      "opciones": [
+        "Parada de autobuses.",
+        "Carril reservado para autobuses.",
+        "Estación de autobuses."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_080_p16.jpg"
+    },
+    {
+      "texto": "En caso de atropello, ¿son los niños especialmente vulnerables?",
+      "opciones": [
+        "No.",
+        "Sí, debido a su baja estatura.",
+        "Sí, porque el vehículo suele ir a mayor velocidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p17.jpg"
+    },
+    {
+      "texto": "El cinturón de seguridad en los asientos traseros...",
+      "opciones": [
+        "es importante, pero solo en vías interurbanas.",
+        "es responsabilidad única de sus ocupantes, ya que en un accidente serian los únicos perjudicados.",
+        "puede salvar la vida de sus ocupantes y evita que estos provoquen graves lesiones en los demás."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_080_p18.jpg"
+    },
+    {
+      "texto": "Entre la dotación obligatoria que debe llevar un turismo, ¿se encuentra un extintor?",
+      "opciones": [
+        "No.",
+        "Sí.",
+        "Sí, pero solamente cuando circule por vías fuera de poblado."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_080_p19.jpg"
+    },
+    {
+      "texto": "En un turismo, ¿dónde colocaremos preferiblemente la carga?",
+      "opciones": [
+        "En la baca, bien sujeta.",
+        "En el maletero.",
+        "En el interior del habitáculo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p20.jpg"
+    },
+    {
+      "texto": "Su vehículo queda detenido por una avería en el arcén, ¿debe señalizarlo?",
+      "opciones": [
+        "Sí, con la señal de emergencia y el dispositivo de preseñalización de peligro.",
+        "No, en el arcén no es necesario.",
+        "Sí, únicamente con el dispositivo de preseñalización de peligro."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_080_p21.jpg"
+    },
+    {
+      "texto": "Circular con el filtro del aire sucio, ¿influye en la contaminación producida por el vehículo?",
+      "opciones": [
+        "No, solo afecta al gasto de combustible.",
+        "Sí.",
+        "Sí, la contaminación será menor al entrar menos aire en el motor."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p22.jpg"
+    },
+    {
+      "texto": "¿Está permitido estacionar en doble fila?",
+      "opciones": [
+        "Sí, cuando no haya espacio libre en las proximidades.",
+        "Sí, en las vías urbanas, por un tiempo inferior a dos minutos.",
+        "No está permitido en ningún caso."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_080_p23.jpg"
+    },
+    {
+      "texto": "Para incorporarse a la circulación, ¿se puede dar marcha atrás?",
+      "opciones": [
+        "Sí, es una de las maniobras en las que está permitido.",
+        "No, en ningún caso.",
+        "Sí, pero solo en vías urbanas."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En una intersección en la que en el centro hay una glorieta, ¿cómo realizaremos un cambio de sentido?",
+      "opciones": [
+        "No podremos realizarlo.",
+        "Rodeando la glorieta por la derecha.",
+        "Rodeando la glorieta por la izquierda."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p25.jpg"
+    },
+    {
+      "texto": "Para evitar o retrasar la aparición de la fatiga, los conductores deben...",
+      "opciones": [
+        "mantener el interior del vehículo a una temperatura elevada, siempre por encima de los 25 grados.",
+        "mantener bien ventilado el interior del vehículo.",
+        "cerrar totalmente las ventanillas."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Beber mucha agua o fumar, ¿reduce la tasa de alcoholemia?",
+      "opciones": [
+        "No.",
+        "Solo beber mucha agua.",
+        "Sí."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Cuál es la velocidad máxima para adelantar circulando por una carretera convencional?",
+      "opciones": [
+        "110 km/h.",
+        "90 km/h.",
+        "120 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p28.jpg"
+    },
+    {
+      "texto": "Al aproximarse a un paso a nivel o a un puente móvil, ¿cuándo se debe extremar la prudencia y reducir la velocidad?",
+      "opciones": [
+        "Solo cuando se encuentran abiertos.",
+        "Solo cuando se encuentran cerrados.",
+        "Siempre."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_080_p29.jpg"
+    },
+    {
+      "texto": "¿Está permitido adelantar en el interior de un túnel?",
+      "opciones": [
+        "No.",
+        "Sí, si hay más de un carril en el mismo sentido de la marcha.",
+        "Sí, cuando los sentidos están separados."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_080_p30.jpg"
+    }
+  ]
+}

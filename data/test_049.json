@@ -1,0 +1,295 @@
+{
+  "test_id": 49,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Fumar mientras se conduce, ¿puede producir distracciones?",
+      "opciones": [
+        "Sí.",
+        "No, si se tiene cuidado.",
+        "No, en ningún caso."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_049_p01.jpg"
+    },
+    {
+      "texto": "¿Puede circular con su vehículo si emite un ruido que supera los límites autorizados?",
+      "opciones": [
+        "Sí, ya que el ruido no supone ningún peligro.",
+        "Sí, mientras que no se trate de una avería.",
+        "No, está prohibido."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En caso de accidente, ¿quién tiene mayor probabilidad de morir o de sufrir lesiones?",
+      "opciones": [
+        "Los conductores de vehículos pesados.",
+        "Los conductores de motocicletas, ciclomotores y bicicletas.",
+        "Los conductores de turismos."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p03.jpg"
+    },
+    {
+      "texto": "¿Puede circular por una vía interurbana con el alumbrado de largo alcance en caso de lluvia intensa o niebla densa?",
+      "opciones": [
+        "Sí, pero no es recomendable porque el reflejo en la niebla o la lluvia le puede deslumbrar.",
+        "No, está prohibido.",
+        "Sí, porque en este caso la vía está insuficientemente iluminada."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "A la vista de la señal, ¿puede circular un turismo a más de 70 km/h por el carril de la derecha?",
+      "opciones": [
+        "No, porque el carril derecho es para circulación lenta.",
+        "Sí, porque debo circular por la derecha siempre que sea posible.",
+        "Sí, porque los carriles de la izquierda son para los vehículos que circulan a menos de 70 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p05.jpg"
+    },
+    {
+      "texto": "Al estacionar un vehículo provisto de caja de cambios manual en una pendiente descendente, ¿qué velocidad dejará colocada?",
+      "opciones": [
+        "La primera velocidad.",
+        "Punto muerto.",
+        "La marcha atrás."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p06.jpg"
+    },
+    {
+      "texto": "¿Puede usar el teléfono móvil mientras conduce con cualquier dispositivo de manos libres?",
+      "opciones": [
+        "No, nunca se puede utilizar el teléfono móvil conduciendo, ni siquiera con el dispositivo manos libres.",
+        "Sí, mientras se pueda hacer sin emplear las manos, ni usar cascos o auriculares.",
+        "No, solo con aquellos que estén homologados."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Cuándo termina la limitación de velocidad que impone esta señal?",
+      "opciones": [
+        "Cuando salga de la travesía.",
+        "Cuando encuentre una señal de fin de prohibiciones.",
+        "Al rebasar el siguiente cruce."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_049_p08.jpg"
+    },
+    {
+      "texto": "Un conductor que revisa periódicamente los neumáticos puede...",
+      "opciones": [
+        "evitar los fallos mecánicos del vehículo.",
+        "pasar la ITV con total seguridad.",
+        "detectar a tiempo un deterioro y prevenir un reventón."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p09.jpg"
+    },
+    {
+      "texto": "Al elegir un casco para conducir una motocicleta, ¿qué debe tener en cuenta?",
+      "opciones": [
+        "Que se pueda sujetar sin tener que llevarlo abrochado.",
+        "Que proteja convenientemente de los ruidos.",
+        "Que tenga buena ventilación para que no se empañe."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p10.jpg"
+    },
+    {
+      "texto": "Este turismo, ¿qué espejos retrovisores debe llevar obligatoriamente?",
+      "opciones": [
+        "El espejo interior y el exterior derecho.",
+        "Los exteriores izquierdo y derecho, porque por el espejo interior no tiene suficiente visibilidad.",
+        "Solo el espejo interior y el exterior izquierdo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p11.jpg"
+    },
+    {
+      "texto": "Bajo los efectos del sueño...",
+      "opciones": [
+        "se tarda más tiempo en tomar decisiones y se cometen más errores.",
+        "es más difícil sufrir una distracción.",
+        "los movimientos son más rápidos."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Está permitido realizar un cambio de sentido en esta intersección?",
+      "opciones": [
+        "Sí, si no recorre más de 15 metros.",
+        "No.",
+        "Sí, con las debidas precauciones."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p13.jpg"
+    },
+    {
+      "texto": "El consumo de éxtasis, ¿cómo afecta en el comportamiento del conductor?",
+      "opciones": [
+        "Disminuye su capacidad de concentración.",
+        "Reduce su sensibilidad al deslumbramiento.",
+        "Provoca un agotamiento físico y mental mientras que están presentes los síntomas."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Es obligatorio llevar en un turismo un chaleco reflectante para el acompañante?",
+      "opciones": [
+        "No, el chaleco reflectante no es obligatorio para los turismos.",
+        "No.",
+        "Sí, ya que deberá ponérselo si sale del vehículo y ocupa la calzada en una vía interurbana."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Puede el conductor reducir la probabilidad de accidente debida al 'factor vía'?",
+      "opciones": [
+        "Sí, adaptando su conducción a las condiciones del medio.",
+        "Sí, si su vehículo cuenta con los últimos avances de seguridad.",
+        "No, porque no puede actuar sobre la vía ni sobre el entorno."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En una carretera convencional, ¿a qué velocidad máxima puede adelantar un camión?",
+      "opciones": [
+        "A 80 km/h.",
+        "A 100 km/h.",
+        "A 120 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_049_p17.jpg"
+    },
+    {
+      "texto": "¿Puede conducir una motocicleta con el permiso de la clase B?",
+      "opciones": [
+        "Sí, si es de una cilindrada menor de 250 centímetros cúbicos.",
+        "Sí, solo en España, con una cilindrada máxima de 125 centímetros cúbicos, y con una antigüedad del permiso superior a tres años.",
+        "Sí, siempre que no supere los 25 kW de potencia."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "La depresión, ¿influye en la somnolencia y la fatiga?",
+      "opciones": [
+        "No, no tiene ninguna influencia.",
+        "En la somnolencia sí pero en la fatiga no.",
+        "Sí, siendo aconsejable no conducir de noche."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Si observa que un vehículo quiere incorporarse por el carril de aceleración, ¿qué debe hacer?",
+      "opciones": [
+        "Nada, porque tengo preferencia.",
+        "Facilitar la incorporación cuando sea posible.",
+        "Cederle el paso."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p20.jpg"
+    },
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "prohíbe a los camiones adelantar salvo a motocicletas de dos ruedas.",
+        "prohíbe a todos los camiones adelantar a cualquier vehículo.",
+        "prohíbe a los camiones de más de 3.500 kg de MMA adelantar a los vehículos a motor que circulen por la calzada."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p21.jpg"
+    },
+    {
+      "texto": "Las técnicas de conducción eficiente...",
+      "opciones": [
+        "son complementarias a las técnicas de conducción preventiva.",
+        "son más eficaces que las técnicas de conducción preventiva.",
+        "son lo mismo que las técnicas de conducción preventiva."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "El cinturón de seguridad...",
+      "opciones": [
+        "se puede sustituir por algún sistema de seguridad, como el airbag.",
+        "no se puede sustituir por ningún sistema de seguridad.",
+        "es incompatible con el airbag."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Son evitables los accidentes de circulación?",
+      "opciones": [
+        "Sí, en general, son sucesos predecibles.",
+        "No, se dan al azar.",
+        "Solo mejorando el estado de las vías."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "En general, ¿a quiénes afecta más el alcohol?",
+      "opciones": [
+        "A los hombres.",
+        "A las mujeres.",
+        "Los efectos del alcohol no dependen del sexo de la persona."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p25.jpg"
+    },
+    {
+      "texto": "Cuando el casco no tiene visera, ¿es conveniente ponerse unas gafas de seguridad?",
+      "opciones": [
+        "No.",
+        "Sí, porque es obligatorio.",
+        "Sí, para proteger los ojos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p26.jpg"
+    },
+    {
+      "texto": "En una bajada, ¿qué hay que hacer para que no se calienten los frenos?",
+      "opciones": [
+        "Poner una velocidad más larga.",
+        "Poner una velocidad más corta.",
+        "Poner el freno de mano."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p27.jpg"
+    },
+    {
+      "texto": "En una autopista, ¿está permitido circular a una velocidad anormalmente reducida con niebla espesa?",
+      "opciones": [
+        "No, porque es una autopista y es una vía de gran seguridad.",
+        "Sí.",
+        "Sí, si la circulación es escasa, pero no si es densa."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p28.jpg"
+    },
+    {
+      "texto": "Esta señal indica la proximidad de una intersección...",
+      "opciones": [
+        "sin prioridad de paso.",
+        "con prioridad de paso.",
+        "con prioridad de paso a la derecha."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_049_p29.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Como norma general, las maniobras deben advertirse utilizando...",
+      "opciones": [
+        "preferentemente el brazo.",
+        "preferentemente la señalización luminosa del vehículo.",
+        "indistintamente el brazo o las señales luminosas."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_049_p30.jpg"
+    }
+  ]
+}

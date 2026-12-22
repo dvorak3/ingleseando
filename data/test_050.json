@@ -1,0 +1,296 @@
+{
+  "test_id": 50,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Desde un vehículo policial un agente hace señales al vehículo que circula delante para que se detenga, ¿qué debe hacer su conductor?",
+      "opciones": [
+        "Inmovilizar su vehículo inmediatamente.",
+        "Señalizar la inmovilización con las luces de emergencia y detener el vehículo inmediatamente.",
+        "Detenerse y permanecer en el interior del vehículo."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p01.jpg"
+    },
+    {
+      "texto": "Cuando se circula marcha atrás para estacionar...",
+      "opciones": [
+        "debe conectar la señal de emergencia.",
+        "no está permitido recorrer más de 15 metros ni invadir un cruce de vías.",
+        "la maniobra no puede durar más de 15 segundos."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Cuál es la tasa máxima de alcohol permitida para poder conducir cualquier vehículo, con carácter general?",
+      "opciones": [
+        "0,10 miligramos de alcohol por litro de aire espirado.",
+        "0,50 miligramos de alcohol por litro de aire espirado.",
+        "0,25 miligramos de alcohol por litro de aire espirado."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Cuando llueve, ¿hay que prestar especial atención a alguna zona de la vía en particular?",
+      "opciones": [
+        "Sí, a los badenes y a las zonas en las que se pueden producir charcos.",
+        "No, puesto que circular con lluvia es muy peligroso en todas partes.",
+        "No, únicamente hay que prestar atención cuando hay niños en las proximidades."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Con el permiso B, ¿está permitido conducir un taxi?",
+      "opciones": [
+        "En vías urbanas sí, en vías interurbanas no.",
+        "Sí, en todo tipo de vías.",
+        "No, es necesario el permiso de la clase C1."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p05.jpg"
+    },
+    {
+      "texto": "¿Qué circunstancias favorecen la aparición de la fatiga?",
+      "opciones": [
+        "Que el recorrido sea por una vía muy conocida.",
+        "Conducir con poco tráfico, porque exige mayor concentración.",
+        "Mantener en el interior del vehículo una temperatura elevada, porque puede afectar al estado psicofísico."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué debe hacer si durante la marcha su vehículo no puede alcanzar la velocidad mínima exigida y existe peligro de alcance?",
+      "opciones": [
+        "Utilizar la señal de emergencia.",
+        "Pisar de forma intermitente el freno para advertir con las luces de frenado que va a reducir la marcha.",
+        "Realizar destellos con las luces de largo alcance."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p07.jpg"
+    },
+    {
+      "texto": "En un carril bus, ¿está permitido realizar una parada?",
+      "opciones": [
+        "No.",
+        "Sí, si no entorpezco el paso de autobuses y taxis.",
+        "Sí, en todo caso."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p08.jpg"
+    },
+    {
+      "texto": "¿Qué debe hacer si está en estado de estrés?",
+      "opciones": [
+        "Tomar un ansiolítico antes de conducir.",
+        "Tomar un estimulante.",
+        "Evitar conducir."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p09.jpg"
+    },
+    {
+      "texto": "La señal, ¿qué indica?",
+      "opciones": [
+        "Peligro por hielo o nieve.",
+        "Peligro por hielo únicamente.",
+        "Peligro por nieve únicamente."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p10.jpg"
+    },
+    {
+      "texto": "Los accidentes debidos al sueño, ¿suceden también durante el día?",
+      "opciones": [
+        "Sí.",
+        "No, solo suceden por las noches.",
+        "Sí, pero únicamente a las primeras horas de la tarde."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p11.jpg"
+    },
+    {
+      "texto": "¿Qué indica esta señal?",
+      "opciones": [
+        "Una salida en autopista o autovía.",
+        "Una zona de frenado de emergencia.",
+        "Una zona para realizar acampadas."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p12.jpg"
+    },
+    {
+      "texto": "Acompañar a las víctimas de un accidente, ¿es importante?",
+      "opciones": [
+        "No, si su estado no reviste gravedad.",
+        "No, es preferible dejarlas solas.",
+        "Sí, para transmitirles tranquilidad."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p13.jpg"
+    },
+    {
+      "texto": "En un túnel con un carril para cada sentido de circulación, ¿está permitido adelantar?",
+      "opciones": [
+        "Sí, cuando no haya señales que lo prohíban.",
+        "No.",
+        "Sí, si hay suficiente visibilidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p14.jpg"
+    },
+    {
+      "texto": "Un vehículo de dos ruedas provisto de un motor de combustión interna podrá ser catalogado como motocicleta siempre que...",
+      "opciones": [
+        "disponga de al menos dos plazas, incluida la del conductor.",
+        "pueda alcanzar una velocidad máxima superior a 40 km/h.",
+        "su cilindrada sea superior a 50 centímetros cúbicos."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "La señal prohíbe...",
+      "opciones": [
+        "girar a la derecha.",
+        "cambiar el sentido de la marcha.",
+        "girar a la izquierda."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p16.jpg"
+    },
+    {
+      "texto": "En un vehículo con motor diésel, una vez arrancado el motor es conveniente...",
+      "opciones": [
+        "acelerar en punto muerto para que el motor se caliente.",
+        "esperar unos segundos antes de iniciar la marcha.",
+        "iniciar la marcha inmediatamente."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "La tasa máxima de alcoholemia permitida en aire espirado en los conductores durante el segundo año de su primer permiso es de...",
+      "opciones": [
+        "0,25 miligramos por litro.",
+        "0,20 miligramos por litro.",
+        "0,15 miligramos por litro."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "El riesgo de accidente cuando se usa el teléfono móvil es...",
+      "opciones": [
+        "igual que si no se utiliza.",
+        "casi inexistente cuando se usa manos libres porque no hay pérdida de concentración.",
+        "mayor que si no se utiliza."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p19.jpg"
+    },
+    {
+      "texto": "Las personas mayores suelen tener más accidentes...",
+      "opciones": [
+        "cuando van acompañando a niños.",
+        "cuando van solas.",
+        "cuando van acompañadas por otros adultos."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p20.jpg"
+    },
+    {
+      "texto": "Si circula de noche por una vía urbana, ¿qué alumbrado debe utilizar?",
+      "opciones": [
+        "El de largo alcance.",
+        "Solo el de posición.",
+        "El de corto alcance."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p21.jpg"
+    },
+    {
+      "texto": "El lavaparabrisas del vehículo...",
+      "opciones": [
+        "necesita que se vigile el nivel de agua de su propio depósito.",
+        "necesita que se vigile el nivel del circuito de refrigeración de donde toma el agua.",
+        "no necesita ningún mantenimiento."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p22.jpg"
+    },
+    {
+      "texto": "Está prohibido parar...",
+      "opciones": [
+        "donde se ocasione riesgo u obstáculo a la circulación.",
+        "en las proximidades de los pasos para peatones.",
+        "en las proximidades de las intersecciones."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p23.jpg"
+    },
+    {
+      "texto": "Si padece una enfermedad crónica, ¿debe adoptar alguna precaución?",
+      "opciones": [
+        "Sí, no debe conducir.",
+        "No, cuando toma la medicación adecuada.",
+        "Sí, preguntar al médico si tiene efectos sobre la conducción y seguir su consejo."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Las lesiones más graves en los ciclistas, cuando son víctimas de un atropello, se localizan en...",
+      "opciones": [
+        "todo el cuerpo.",
+        "la cabeza.",
+        "las extremidades."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p25.jpg"
+    },
+    {
+      "texto": "Las técnicas de conducción eficiente, ¿aumentan la seguridad vial?",
+      "opciones": [
+        "No, únicamente reducen la contaminación ambiental.",
+        "No, solo mejoran el confort de la conducción."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Encender el intermitente, ¿da preferencia siempre para hacer maniobras?",
+      "opciones": [
+        "Sí, pero debo hacer la maniobra rápidamente.",
+        "No.",
+        "Sí, porque he avisado."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_050_p27.jpg"
+    },
+    {
+      "texto": "En una zona señalizada para carga y descarga, ¿está permitido estacionar como norma general?",
+      "opciones": [
+        "Sí, en cualquier caso.",
+        "Sí, siempre que permanezca dentro del vehículo.",
+        "No."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p28.jpg"
+    },
+    {
+      "texto": "Si existen semáforos con indicaciones distintas a la derecha y a la izquierda, ¿a cuál obedecerán los que pretendan seguir de frente?",
+      "opciones": [
+        "Al situado inmediatamente a su izquierda.",
+        "Al situado a su derecha.",
+        "Al que se encuentre más cerca del vehículo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_050_p29.jpg"
+    },
+    {
+      "texto": "Fuera de poblado donde no exista zona peatonal, ¿por dónde están obligados a circular los peatones como norma general?",
+      "opciones": [
+        "Es indiferente.",
+        "Por su derecha.",
+        "Por su izquierda."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_050_p30.jpg"
+    }
+  ]
+}

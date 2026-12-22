@@ -1,0 +1,293 @@
+{
+  "test_id": 88,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "obliga a seguir una de las direcciones y sentidos que señalan las flechas.",
+        "prohíbe continuar de frente o realizar un cambio de dirección a la derecha.",
+        "aconseja seguir una de las direcciones y sentidos que señalan las flechas."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_088_p01.jpg"
+    },
+    {
+      "texto": "¿Se podrá efectuar un cambio de sentido antes de la curva?",
+      "opciones": [
+        "Sí, si tengo suficiente visibilidad.",
+        "No, por ser una curva sin visibilidad.",
+        "No, al existir la señal que prohíbe adelantar."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_088_p02.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "El conductor de un turismo, ¿debe llevar el cinturón de seguridad si el trayecto es corto?",
+      "opciones": [
+        "Sí, siempre.",
+        "No, si circula en vías urbanas.",
+        "No, si realiza operaciones de carga y descarga a corta distancia."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Circula con su turismo por el arcén detrás del tractor para facilitar el adelantamiento a un camión. ¿Es correcto?",
+      "opciones": [
+        "Sí, si el arcén fuera más ancho.",
+        "No."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p04.jpg"
+    },
+    {
+      "texto": "¿Qué separación lateral deberemos dejar al adelantar a un peatón por una carretera convencional?",
+      "opciones": [
+        "1,5 metros como mínimo.",
+        "La proporcional a la anchura y características de la calzada.",
+        "1 metro como máximo."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_088_p05.jpg"
+    },
+    {
+      "texto": "Los ciclomotores, ¿pueden circular por el arcén en columna de a dos?",
+      "opciones": [
+        "No.",
+        "Sí, de forma excepcional cuando el arcén sea transitable y suficiente.",
+        "Sí, siempre."
+      ],
+      "correcta": 0,
+      "corregida": true
+    },
+    {
+      "texto": "Esta señal prohíbe...",
+      "opciones": [
+        "estacionar, pero permite parar.",
+        "parar y estacionar.",
+        "parar, pero permite estacionar."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p07.jpg"
+    },
+    {
+      "texto": "Si va a efectuar un giro en una intersección, ¿cómo debe avisar a los demás conductores?",
+      "opciones": [
+        "Únicamente con los indicadores de dirección.",
+        "Con los indicadores de dirección o con el brazo.",
+        "Con el brazo o con el claxon."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿Pueden realizarle una prueba para detectar el consumo de drogas en un control de tráfico?",
+      "opciones": [
+        "No, si no muestra signos de haber consumido drogas.",
+        "No, porque no existen pruebas para detectar el consumo de drogas.",
+        "Sí, en las mismas condiciones que en las pruebas de detección de la alcoholemia."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué le indica esta señal?",
+      "opciones": [
+        "Congestión.",
+        "Visibilidad reducida.",
+        "Pavimento deslizante por hielo o nieve."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p10.jpg"
+    },
+    {
+      "texto": "Las cargas que sobresalen por detrás del vehículo, ¿se señalizarán con este panel?",
+      "opciones": [
+        "Sí, y además con una luz de color rojo tanto de día como de noche.",
+        "Sí, y además con un trapo de color rojo vivo.",
+        "Sí, y además si es de noche con una luz de color rojo."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_088_p11.jpg"
+    },
+    {
+      "texto": "De los siguientes sistemas avanzados de ayuda a la conducción o ADAS, ¿cuál es conocido con el nombre de \"Alerta de tráfico cruzado\"?",
+      "opciones": [
+        "El \"ACT\".",
+        "El \"LDW\".",
+        "El \"RCTA\"."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_088_p12.jpg"
+    },
+    {
+      "texto": "La carga de un turismo, ¿cuánto puede sobresalir por detrás?",
+      "opciones": [
+        "El 20% de la longitud del vehículo.",
+        "El 15% de la longitud del vehículo.",
+        "1/3 de la longitud del vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p13.jpg"
+    },
+    {
+      "texto": "Cuando se incorporen a la circulación, es obligatorio facilitar la maniobra a...",
+      "opciones": [
+        "los taxis, pero únicamente en poblado.",
+        "todos los vehículos.",
+        "los vehículos de transporte público de viajeros, únicamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p14.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "¿Puede circular cualquier vehículo por esta calzada?",
+      "opciones": [
+        "Sí.",
+        "No, porque es una vía exclusiva para automóviles.",
+        "Sí, excepto motocicletas de dos ruedas sin sidecar."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p15.jpg"
+    },
+    {
+      "texto": "Las personas mayores suelen tener más accidentes...",
+      "opciones": [
+        "cuando van acompañando a niños.",
+        "cuando van solas.",
+        "cuando van acompañadas por otros adultos."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p16.jpg"
+    },
+    {
+      "texto": "Esta señal indica peligro por...",
+      "opciones": [
+        "pavimento deslizante por nieve.",
+        "la proximidad de un tramo de la vía con visibilidad reducida por niebla, lluvia o nieve.",
+        "la proximidad de un tramo de la vía con desprendimientos frecuentes y la presencia de obstáculos en la calzada."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p17.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "A la vista de la señal y teniendo en cuenta que circulamos a 90 km/h, ¿podremos utilizar el carril derecho?",
+      "opciones": [
+        "No, porque está reservado para vehículos lentos.",
+        "Sí, como norma general usaremos el derecho.",
+        "Usaremos cualquier carril indistintamente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p18.jpg"
+    },
+    {
+      "texto": "Después de la señal vertical, ¿está permitido adelantar al vehículo blanco?",
+      "opciones": [
+        "No, porque la señal prohíbe adelantar.",
+        "Sí, porque la señal es de «fin de prohibido adelantar».",
+        "No, porque la línea continua me lo prohíbe."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p19.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "A partir de esta señal...",
+      "opciones": [
+        "Se aconseja no sobrepasar los 20 km/h y tendrán prioridad los peatones.",
+        "Está prohibido sobrepasar los 10 km/h y tendrán prioridad los peatones.",
+        "Al tratarse de una calle residencial la velocidad máxima será de 30 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p21.jpg"
+    },
+    {
+      "texto": "¿Qué indica esta cuadrícula de marcas amarillas?",
+      "opciones": [
+        "Prohíbe parar y estacionar encima de estas marcas viales.",
+        "Recuerda que no se tiene que penetrar en la intersección si previsiblemente podemos quedar detenidos y obstruir la circulación transversal.",
+        "Indican el lugar donde empieza una zona de frenado de emergencia."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p22.jpg"
+    },
+    {
+      "texto": "Bajo los efectos del alcohol, la distancia de detención...",
+      "opciones": [
+        "no se ve afectada.",
+        "disminuye.",
+        "aumenta."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Las luces adaptativas...",
+      "opciones": [
+        "adaptan su luminosidad a la visibilidad existente.",
+        "mejoran la visibilidad en determinadas situaciones, como una curva o una intersección.",
+        "emiten más luz que las luces convencionales."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿En algún caso se podrá circular con una luz antiniebla delantera junto con la de posición y sin utilizar el alumbrado de corto alcance o cruce?",
+      "opciones": [
+        "No, para circular siempre se tendrá que llevar el alumbrado de posición junto con el de cruce.",
+        "Sí, al circular durante el día con niebla, no es necesario utilizar el alumbrado de corto alcance conjuntamente con el de posición y el antiniebla.",
+        "Sí, tanto de día como de noche."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p25.jpg"
+    },
+    {
+      "texto": "Antes de abrir las puertas para bajar de un vehículo, debe cerciorarse...",
+      "opciones": [
+        "de que no se ocasiona peligro a otros usuarios.",
+        "únicamente de que no se acercan peatones.",
+        "solo de que no se acercan vehículos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_088_p26.jpg"
+    },
+    {
+      "texto": "Esta señal indica...",
+      "opciones": [
+        "una prohibición.",
+        "un peligro.",
+        "una obligación."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p27.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "¿Qué es la velocidad inadecuada?",
+      "opciones": [
+        "La velocidad que no se adapta a las condiciones del tráfico, de la vía o del conductor.",
+        "La velocidad permitida en la vía.",
+        "La que no rebasa el límite máximo de velocidad para la vía."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Si aumentamos la velocidad de 55 km/h a 110 km/h, ¿habremos aumentado también la distancia de frenado?",
+      "opciones": [
+        "Sí, en igual proporción.",
+        "Sí, en mayor proporción.",
+        "No, la distancia de frenado no depende de la velocidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_088_p29.jpg"
+    },
+    {
+      "texto": "Al circular marcha atrás debe tener en cuenta que...",
+      "opciones": [
+        "debe hacerlo con toda precaución, ya que pueden pasar personas por detrás del vehículo.",
+        "tiene prioridad sobre los peatones.",
+        "no debe recorrer más de 10 metros."
+      ],
+      "correcta": 0
+    }
+  ]
+}

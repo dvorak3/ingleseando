@@ -1,0 +1,298 @@
+{
+  "test_id": 72,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "Si circula en esta vía con tráfico denso, no puede cambiar de carril para...",
+      "opciones": [
+        "salir de la calzada.",
+        "adelantar.",
+        "girar a la derecha."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p01.jpg"
+    },
+    {
+      "texto": "¿Está permitido circular utilizando solamente el alumbrado de posición del vehículo entre la puesta y la salida del sol?",
+      "opciones": [
+        "Sí, en vías de poblado suficientemente iluminadas.",
+        "Sí, en cualquier vía suficientemente iluminada.",
+        "No, debe utilizarse además el alumbrado de cruce o el de carretera."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "¿Qué circunstancias favorecen la aparición de la fatiga?",
+      "opciones": [
+        "Que el recorrido sea por una vía muy conocida.",
+        "Conducir con poco tráfico, porque exige mayor concentración.",
+        "Mantener en el interior del vehículo una temperatura elevada, porque puede afectar al estado psicofísico."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "Si nos encontramos circulando de día con niebla espesa, ¿qué luces debemos llevar como mínimo?",
+      "opciones": [
+        "Las de corto o largo alcance.",
+        "Las antiniebla traseras y corto alcance.",
+        "Las antiniebla traseras y delanteras más el alumbrado de corto alcance."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p04.jpg"
+    },
+    {
+      "texto": "¿Una persona en silla de ruedas con motor podrá circular por el arcén de esta vía?",
+      "opciones": [
+        "No, en vías fuera de poblado no podrán circular las sillas de ruedas.",
+        "Sí, debiendo circular obligatoriamente por el arcén cuando este sea transitable.",
+        "Sí, pudiendo circular indistintamente por la calzada o el arcén."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p05.jpg"
+    },
+    {
+      "texto": "Si el conductor del vehículo que nos precede señaliza mediante el indicador de dirección y con el brazo, ¿a qué señalización atenderemos?",
+      "opciones": [
+        "Al indicador de dirección.",
+        "Al brazo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p06.jpg"
+    },
+    {
+      "texto": "¿Cuál de estas medidas supondrá un ahorro de combustible?",
+      "opciones": [
+        "Utilizar combustible de octanaje inferior al recomendado por el fabricante.",
+        "Parar el motor durante detenciones prolongadas.",
+        "Poner el cambio de velocidades en punto muerto antes de detenernos totalmente."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p07.jpg"
+    },
+    {
+      "texto": "¿Qué vehículo tendrá prioridad en esta glorieta?",
+      "opciones": [
+        "El vehículo rojo.",
+        "El vehículo azul."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p08.jpg"
+    },
+    {
+      "texto": "El consumo de LSD produce en el conductor...",
+      "opciones": [
+        "estabilidad emocional.",
+        "alucinaciones y distorsiones en la percepción.",
+        "fatiga."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "En la disposición más generalizada en los mandos de una motocicleta, el acelerador se acciona con...",
+      "opciones": [
+        "la mano izquierda.",
+        "la mano derecha.",
+        "el pie derecho."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Los efectos del alcohol en nuestro organismo serán mayores...",
+      "opciones": [
+        "Una hora después de tomar la última copa.",
+        "Media hora después de tomar la última copa.",
+        "Cuatro horas después de tomar la última copa."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p11.jpg"
+    },
+    {
+      "texto": "Esta señal indica el lugar en el que...",
+      "opciones": [
+        "termina la obligación de circular, al menos, a 40 km/h.",
+        "finaliza la recomendación de circular a velocidad superior a 40 km/h.",
+        "comienza la obligación de circular a más de 40 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p13.jpg"
+    },
+    {
+      "texto": "En esta vía, deben obedecer solo a las indicaciones situadas a su izquierda los que pretendan...",
+      "opciones": [
+        "seguir de frente o girar a la derecha.",
+        "girar a la izquierda solamente.",
+        "girar a la izquierda o seguir de frente."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_072_p14.jpg"
+    },
+    {
+      "texto": "La autocaravana de la imagen tiene una MMA de 3.700 kg, ¿cuál será su velocidad máxima en esta vía?",
+      "opciones": [
+        "80 km/h.",
+        "90 km/h.",
+        "100 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p15.jpg"
+    },
+    {
+      "texto": "Si lleva a un pasajero en la motocicleta, al frenar...",
+      "opciones": [
+        "aumenta el desequilibrio.",
+        "es más difícil que se bloquee la rueda trasera.",
+        "el peso se desplaza hacia la parte trasera."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p16.jpg"
+    },
+    {
+      "texto": "Debe cambiar el alumbrado de largo alcance por el de corto alcance...",
+      "opciones": [
+        "cuando aprecie que puede deslumbrar a cualquier usuario de la vía.",
+        "cuando circule por una vía interurbana.",
+        "cuando pueda deslumbrar solo a los vehículos que circulen en sentido contrario."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "¿Circula correctamente este vehículo por el carril de la izquierda si pretende cambiar de dirección hacia ese lado en una intersección todavía lejana?",
+      "opciones": [
+        "No, debería circular por la derecha.",
+        "Sí."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p18.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Los sistemas de seguridad pasiva incluyen...",
+      "opciones": [
+        "cinturones de seguridad, airbags, apoyacabezas y casco.",
+        "alumbrado, neumáticos, frenos y suspensión.",
+        "frenos, neumáticos, airbags y cinturones de seguridad."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p19.jpg"
+    },
+    {
+      "texto": "Si observamos al conductor de un vehículo con la palma de la mano hacia atrás, ¿qué nos indica?",
+      "opciones": [
+        "Que va a girar a la izquierda.",
+        "Que va a girar a la derecha.",
+        "Que va a dar marcha atrás."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_072_p20.jpg"
+    },
+    {
+      "texto": "El aquaplaning produce...",
+      "opciones": [
+        "una pérdida de visibilidad en caso de lluvia.",
+        "un aumento de adherencia en caso de lluvia.",
+        "una pérdida de adherencia en caso de lluvia."
+      ],
+      "correcta": 2
+    },
+    {
+      "texto": "En los pasos para peatones y en sus proximidades, ¿está permitido adelantar?",
+      "opciones": [
+        "Sí, cuando se realice a una velocidad tan reducida que permita detenerse a tiempo si surgiera peligro de atropello.",
+        "No, en ningún caso.",
+        "Sí, cuando se haga a vehículos de dos ruedas que no impidan la visibilidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p22.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "Esta señal...",
+      "opciones": [
+        "obliga a seguir una de las direcciones y sentidos que señalan las flechas.",
+        "prohíbe continuar de frente o realizar un cambio de dirección a la derecha.",
+        "aconseja seguir una de las direcciones y sentidos que señalan las flechas."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p23.jpg"
+    },
+    {
+      "texto": "¿A qué velocidad máxima puede circular un turismo por esta carretera convencional?",
+      "opciones": [
+        "A 90 km/h.",
+        "A 100 km/h.",
+        "A 120 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p24.jpg",
+      "corregida": true
+    },
+    {
+      "texto": "El alcohol, la fatiga y la velocidad excesiva, ¿de qué factor de riesgo forman parte?",
+      "opciones": [
+        "Del factor humano.",
+        "Del factor vía y entorno.",
+        "Del factor vehículo."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Si nos sentamos muy cerca del volante...",
+      "opciones": [
+        "Será la posición más cómoda para conducir.",
+        "No tendremos movilidad y la conducción será más cansada."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p26.jpg"
+    },
+    {
+      "texto": "¿Qué vehículo tendrá prioridad en esta intersección?",
+      "opciones": [
+        "El vehículo gris que se acerca por la derecha, en aplicación de la norma general.",
+        "El vehículo azul que se acerca por la izquierda, por tener el vehículo gris una línea de detención continua."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p27.jpg"
+    },
+    {
+      "texto": "¿Puede un vehículo de tres ruedas arrastrar un remolque?",
+      "opciones": [
+        "No, nunca.",
+        "Sí.",
+        "Sí, cualquier remolque."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_072_p28.jpg"
+    },
+    {
+      "texto": "¿Tienen permitido las bicicletas circular en posición paralela?",
+      "opciones": [
+        "Sí, aproximándose todo lo posible a la parte derecha de la vía, excepto en los tramos sin visibilidad y cuando formen aglomeraciones de tráfico.",
+        "Sí, manteniendo entre ellas una distancia mínima de 1,5 metros.",
+        "No, en ningún caso."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_072_p29.jpg"
+    },
+    {
+      "texto": "Si realiza con su motocicleta un giro muy cerrado a una velocidad lenta, ¿qué precaución debe tener?",
+      "opciones": [
+        "A esa velocidad tan lenta no es necesario tomar ninguna precaución.",
+        "Debe compensar el efecto giroscópico con el peso del cuerpo.",
+        "No frenar con el freno delantero porque la rueda puede bloquearse y producirse una caída."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_072_p30.jpg"
+    },
+    {
+      "id": "072_30",
+      "texto": "Al adelantar a un peatón, es obligatorio dejar una separación lateral mínima de 1,50 metros cuando circule...",
+      "opciones": [
+        "por poblado, exclusivamente.",
+        "por cualquier vía, fuera o dentro de poblado.",
+        "en vías interurbanas, solamente."
+      ],
+      "correcta": 1,
+      "corregida": true
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "test_id": 89,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "¿Qué provoca más accidentes?",
+      "opciones": [
+        "La persona.",
+        "La vía y su entorno.",
+        "El vehículo."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "Se prohíbe circular por autopistas a los...",
+      "opciones": [
+        "vehículos que transporten mercancías peligrosas.",
+        "vehículos con remolque.",
+        "vehículos que no sean capaces de alcanzar en llano 60 km/h."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p02.jpg"
+    },
+    {
+      "texto": "La señal triangular indica que se debe...",
+      "opciones": [
+        "detener el vehículo y ceder el paso.",
+        "ceder el paso cuando sea necesario.",
+        "acelerar para aumentar la velocidad."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p03.jpg"
+    },
+    {
+      "texto": "Cuando para realizar un cambio de sentido obstaculiza la marcha de los vehículos que circulan detrás, deberá...",
+      "opciones": [
+        "abstenerse de realizarlo y continuar su marcha.",
+        "salir de la calzada por la derecha y esperar hasta que las condiciones permitan hacer la maniobra.",
+        "hacer señales con la luz de freno para advertir su maniobra."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p04.jpg"
+    },
+    {
+      "texto": "Sobre los raíles de tranvía, ¿qué está prohibido?",
+      "opciones": [
+        "Parar y estacionar.",
+        "Estacionar, solamente.",
+        "Circular."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_089_p05.jpg"
+    },
+    {
+      "texto": "Para estacionar, ¿está permitido circular marcha atrás atravesando una intersección?",
+      "opciones": [
+        "Sí.",
+        "No.",
+        "Para inmovilizar el vehículo en un arcén fuera de poblado."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Se considera que una parada o estacionamiento obstaculiza gravemente la circulación cuando...",
+      "opciones": [
+        "se realiza en una vía pública calificada de atención preferente.",
+        "se obstaculiza la utilización normal de los pasos rebajados para disminuidos físicos.",
+        "se efectúa en doble fila."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "Una motocicleta, ¿puede circular por la vía señalizada con esta señal?",
+      "opciones": [
+        "Sí, porque se trata de una vía reservada a vehículos de dos ruedas con motor.",
+        "No, porque se trata de una vía reservada exclusivamente a los ciclomotores.",
+        "Sí, si se trata de una motocicleta sin sidecar."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p09.jpg"
+    },
+    {
+      "texto": "Esta señal indica dirección y sentido...",
+      "opciones": [
+        "obligatorios.",
+        "aconsejados.",
+        "prohibidos."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_089_p10.jpg"
+    },
+    {
+      "texto": "Si encontramos un semáforo en rojo a la entrada de un túnel, ¿qué haremos?",
+      "opciones": [
+        "Pasar con precaución.",
+        "Pasar cediendo el paso.",
+        "Detenernos."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p11.jpg"
+    },
+    {
+      "texto": "Este panel, ¿qué indica?",
+      "opciones": [
+        "La distancia desde el lugar donde está la señal a aquel en que comienza el peligro.",
+        "La longitud en que existe pavimento en mal estado.",
+        "La longitud que dura el peligro que se indica."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p12.jpg"
+    },
+    {
+      "texto": "¿Las bicicletas que se nos aproximen por el lado izquierdo tendrán prioridad?",
+      "opciones": [
+        "Sí, cuando circulen en grupo.",
+        "No."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p13.jpg"
+    },
+    {
+      "texto": "Con esta señal, ¿tiene prioridad de paso en el estrechamiento?",
+      "opciones": [
+        "No, la prioridad la tiene el vehículo que circula en sentido contrario.",
+        "Sí.",
+        "No, la señal concede prioridad al sentido contrario."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p14.jpg"
+    },
+    {
+      "texto": "En esta intersección con los semáforos en amarillo intermitente, ¿qué debe hacer?",
+      "opciones": [
+        "Continuar con precaución, el semáforo en amarillo intermitente exime de cumplir la señal vertical.",
+        "Extremar la precaución y, en su caso, ceder el paso a ambos lados.",
+        "Detener el vehículo."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p15.jpg"
+    },
+    {
+      "texto": "La velocidad máxima a la que puede circular un automóvil derivado de turismo en una carretera convencional es de...",
+      "opciones": [
+        "80 km/h.",
+        "90 km/h.",
+        "100 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p16.jpg"
+    },
+    {
+      "texto": "¿Qué separación lateral mantendremos al adelantar una bicicleta dentro de poblado?",
+      "opciones": [
+        "1,5 metros como mínimo.",
+        "1,5 metros como máximo.",
+        "Una separación lateral suficiente para realizar la maniobra con seguridad, que deberá ser proporcional a la anchura de la vía y a la velocidad a la que se adelante."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p17.jpg"
+    },
+    {
+      "texto": "¿Qué significa esta señal?",
+      "opciones": [
+        "Peligro por la existencia de un desnivel a lo largo de la vía.",
+        "Peligro por la proximidad de un tramo en el que se puede proyectar gravilla al pasar los vehículos.",
+        "Peligro por la proximidad de una zona con desprendimientos frecuentes."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p18.jpg"
+    },
+    {
+      "texto": "Circulando con lluvia intensa, ¿es obligatorio utilizar la luz antiniebla trasera?",
+      "opciones": [
+        "Sí, el trasero y el delantero.",
+        "Sí.",
+        "No."
+      ],
+      "correcta": 1
+    },
+    {
+      "texto": "¿En qué vías utilizaremos las luces de corto alcance entre el ocaso y la salida del sol?",
+      "opciones": [
+        "Solo en las vías urbanas suficientemente iluminadas.",
+        "Tanto en vías urbanas como interurbanas suficientemente iluminadas.",
+        "Solo en las vías interurbanas insuficientemente iluminadas."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p20.jpg"
+    },
+    {
+      "texto": "Si estaciona un turismo con un remolque ligero en una pendiente sensible, debe...",
+      "opciones": [
+        "accionar el freno de mano, únicamente.",
+        "colocar calzos o apoyar las ruedas directrices en el bordillo.",
+        "calzar el vehículo con cualquier elemento que sirva para ello."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p21.jpg"
+    },
+    {
+      "texto": "¿Cuál será la velocidad máxima a la que se podrá circular por esta vía?",
+      "opciones": [
+        "90 km/h.",
+        "100 km/h.",
+        "60 km/h."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_089_p22.jpg"
+    },
+    {
+      "texto": "De los siguientes sistemas avanzados de ayuda a la conducción o ADAS, ¿cuál es conocido con el nombre de \"Alerta de tráfico cruzado\"?",
+      "opciones": [
+        "El \"ACT\".",
+        "El \"LDW\".",
+        "El \"RCTA\"."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p23.jpg"
+    },
+    {
+      "texto": "En caso de emitir un aviso y no recibir respuesta por parte del conductor, ¿qué acciones lleva a cabo el sistema ADAS \"Mantenimiento de carril o LKS\"?",
+      "opciones": [
+        "Detiene el vehículo y enciende las luces de emergencia para evitar un accidente.",
+        "Detiene el vehículo ante la presencia de un obstáculo.",
+        "Realiza una corrección en la dirección o en el sistema de frenos para que el vehículo retorne hacia el centro del carril."
+      ],
+      "correcta": 2,
+      "imagen": "../img/test_089_p24.jpg"
+    },
+    {
+      "texto": "¿Está permitido remolcar con un turismo a un vehículo averiado por una autopista?",
+      "opciones": [
+        "Sí, hasta el taller más próximo.",
+        "No, debe hacerlo una grúa.",
+        "Sí, cuando la grúa tarde más de media hora."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p25.jpg"
+    },
+    {
+      "texto": "Cuando aumente la velocidad, debe...",
+      "opciones": [
+        "mirar a lo lejos una distancia mayor.",
+        "mirar hacia atrás con menor frecuencia.",
+        "aumentar la visión por los laterales."
+      ],
+      "correcta": 0
+    },
+    {
+      "texto": "A la vista de la imagen, ¿a qué velocidad como máximo podremos circular en esta vía de sentido único con un solo carril?",
+      "opciones": [
+        "20 km/h.",
+        "30 km/h.",
+        "50 km/h."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p27.jpg"
+    },
+    {
+      "texto": "El chaleco reflectante, ¿dónde lo llevaremos?",
+      "opciones": [
+        "Dentro del habitáculo del vehículo para poder ponérnoslo antes de salir de él.",
+        "En el maletero.",
+        "Es indiferente."
+      ],
+      "correcta": 0,
+      "imagen": "../img/test_089_p28.jpg"
+    },
+    {
+      "texto": "Circula por una vía y se encuentra a este agente, ¿qué indica con la bandera roja?",
+      "opciones": [
+        "Que debe detenerse en el lado derecho.",
+        "Que la vía queda temporalmente cerrada al tráfico a partir del paso de esa moto.",
+        "Que debe extremar la atención por la proximidad de un peligro."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p29.jpg"
+    },
+    {
+      "texto": "Al adelantar en carreteras convencionales, ¿qué vehículos podrán rebasar la velocidad máxima genérica en 20 km/h?",
+      "opciones": [
+        "Turismos.",
+        "Ninguno.",
+        "Turismos, motocicletas y autocaravanas con MMA inferior a 3.500 kg."
+      ],
+      "correcta": 1,
+      "imagen": "../img/test_089_p30.jpg"
+    }
+  ]
+}
