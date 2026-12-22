@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f2ee">
   <meta name="apple-mobile-web-app-title" content="ingleseando">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>ingleseando · Mazos de inglés</title>
 
   <!-- Hojas de estilo · orden obligatorio: 1º variables.css · 2º componentes.css · 3º CSS de la página -->
@@ -15,6 +16,88 @@
   <link rel="stylesheet" href="css/index.css?v=47">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
   <style>
+    .aviso-notificaciones {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 32px;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 16px;
+      border: 1px solid var(--borde);
+      border-radius: var(--radius-xl);
+      background: var(--bg-pagina);
+    }
+
+    .aviso-notificaciones[hidden] {
+      display: none;
+    }
+
+    .aviso-notificaciones-icono {
+      width: 22px;
+      height: 22px;
+      color: var(--primario);
+    }
+
+    .aviso-notificaciones-icono svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .aviso-notificaciones-titulo {
+      margin: 0;
+      color: var(--texto-principal);
+      font-size: var(--text-base);
+      font-weight: var(--weight-bold);
+    }
+
+    .aviso-notificaciones-descripcion,
+    .aviso-notificaciones-estado {
+      margin: 4px 0 0;
+      color: var(--texto-secundario);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .aviso-notificaciones-acciones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      grid-column: 2 / -1;
+    }
+
+    .aviso-notificaciones-cerrar {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-circulo);
+      background: transparent;
+      color: var(--texto-secundario);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .aviso-notificaciones-cerrar:hover {
+      background: var(--bg-suave);
+    }
+
+    @media (max-width: 480px) {
+      .aviso-notificaciones {
+        grid-template-columns: 22px minmax(0, 1fr) 28px;
+        gap: 8px;
+        padding: 14px;
+      }
+
+      .aviso-notificaciones-acciones {
+        grid-column: 1 / -1;
+      }
+    }
+
     .racha-pill {
       display: inline-flex;
       align-items: center;
@@ -134,6 +217,24 @@
       </span>
     </header>
 
+    <section class="aviso-notificaciones" id="avisoNotificaciones" aria-labelledby="tituloAvisoNotificaciones">
+      <span class="aviso-notificaciones-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/>
+        </svg>
+      </span>
+      <div>
+        <h2 class="aviso-notificaciones-titulo" id="tituloAvisoNotificaciones">¿Quieres recibir avisos para cuidar tu racha?</h2>
+        <p class="aviso-notificaciones-descripcion">Te enviaremos una única notificación a las 12:00 (hora local) cuando hoy sea el segundo día seguido sin actividad. No recibirás avisos repetidos.</p>
+        <p class="aviso-notificaciones-estado" id="estadoNotificaciones" role="status" aria-live="polite" hidden></p>
+      </div>
+      <button class="aviso-notificaciones-cerrar" type="button" id="btnCerrarAvisoNotificaciones" aria-label="Cerrar aviso">×</button>
+      <div class="aviso-notificaciones-acciones">
+        <button class="btn btn--secundario" type="button" id="btnActivarNotificaciones">Sí, quiero recibir avisos</button>
+        <button class="btn btn--secundario" type="button" id="btnRechazarNotificaciones">Ahora no</button>
+      </div>
+    </section>
+
     <main class="dashboard-grid">
       <section aria-labelledby="mazosTitulo">
         <div style="margin: 8px 0 20px;">
@@ -148,11 +249,11 @@
             <p style="color: var(--texto-secundario); margin-top: 6px;">Palabras y expresiones para ampliar tu vocabulario.</p>
           </article>
 
-          <article class="card" style="padding: 20px;">
+          <a class="card" href="test.html?id=91&amp;modo=estudio" aria-label="Practicar Gramática" style="display: block; padding: 20px; color: inherit; text-decoration: none;">
             <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--info-fondo); color: var(--info-oscuro); font-weight: 800;">A+</span>
             <h2 class="widget-label-resumen" style="margin-top: 16px;">Gramática</h2>
             <p style="color: var(--texto-secundario); margin-top: 6px;">Estructuras, tiempos verbales y uso correcto del inglés.</p>
-          </article>
+          </a>
 
           <article class="card" style="padding: 20px;">
             <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--acierto-fondo); color: var(--exito); font-weight: 800;">V</span>
@@ -185,109 +286,7 @@
     </main>
   </div>
 
-  <script>
-    const diasRastreador = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-
-    function convertirFechaActividad(fecha) {
-      if (typeof fecha !== 'string' || !/^\d{2}\/\d{2}\/\d{4}$/.test(fecha)) return null;
-      const [dia, mes, anio] = fecha.split('/').map(Number);
-      const fechaLocal = new Date(anio, mes - 1, dia);
-      if (fechaLocal.getFullYear() !== anio || fechaLocal.getMonth() !== mes - 1 || fechaLocal.getDate() !== dia) return null;
-      return `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
-    }
-
-    function formatearClaveDia(fecha) {
-      return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
-    }
-
-    function actualizarRastreadorSemanal() {
-      const progresoGuardado = localStorage.getItem('progreso_tests');
-      const progreso = progresoGuardado ? JSON.parse(progresoGuardado) : {};
-      if (!progreso || typeof progreso !== 'object' || Array.isArray(progreso)) {
-        throw new TypeError('El progreso guardado no tiene el formato esperado.');
-      }
-
-      const fechasActividad = new Set();
-      Object.entries(progreso).forEach(([clave, item]) => {
-        if (!clave.startsWith('test_') || !item || typeof item !== 'object') return;
-        const ultimaFecha = convertirFechaActividad(item.ultimo);
-        if (ultimaFecha) fechasActividad.add(ultimaFecha);
-        if (Array.isArray(item.historial)) {
-          item.historial.forEach((registro) => {
-            const fecha = convertirFechaActividad(registro && registro.fecha);
-            if (fecha) fechasActividad.add(fecha);
-          });
-        }
-      });
-
-      const diasRepaso = progreso._meta && Array.isArray(progreso._meta.diasRepasoInteligente)
-        ? progreso._meta.diasRepasoInteligente
-        : [];
-      diasRepaso.forEach((fecha) => {
-        const fechaValida = convertirFechaActividad(fecha);
-        if (fechaValida) fechasActividad.add(fechaValida);
-      });
-
-      const hoy = new Date();
-      const rachaPill = document.getElementById('rachaPill');
-      const rachaActualTexto = document.getElementById('rachaActualTexto');
-      let rachaActual = 0;
-      let diasSinActividad = 0;
-      const fechasRachaActual = new Set();
-      const fechaCursorInicial = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-      let fechaCursor = fechaCursorInicial;
-      while (diasSinActividad < 2) {
-        const claveFecha = formatearClaveDia(fechaCursor);
-        if (fechasActividad.has(claveFecha)) {
-          rachaActual += 1;
-          diasSinActividad = 0;
-          fechasRachaActual.add(claveFecha);
-        } else {
-          diasSinActividad += 1;
-          if (diasSinActividad === 1) fechasRachaActual.add(claveFecha);
-        }
-        fechaCursor = new Date(fechaCursor.getFullYear(), fechaCursor.getMonth(), fechaCursor.getDate() - 1);
-      }
-      rachaActualTexto.textContent = `Racha ${rachaActual} ${rachaActual === 1 ? 'día' : 'días'}`;
-      rachaPill.classList.toggle('is-active', rachaActual > 0);
-      rachaPill.setAttribute('aria-label', `Racha actual: ${rachaActual} ${rachaActual === 1 ? 'día' : 'días'}`);
-
-      const fechaLunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - ((hoy.getDay() + 6) % 7));
-      document.querySelectorAll('[data-actividad-dia]').forEach((indicador) => {
-        const indiceDia = Number(indicador.dataset.actividadDia);
-        const fechaDia = new Date(fechaLunes.getFullYear(), fechaLunes.getMonth(), fechaLunes.getDate() + indiceDia);
-        const claveFecha = formatearClaveDia(fechaDia);
-        const completado = fechasActividad.has(claveFecha);
-        const diaAnterior = new Date(fechaDia.getFullYear(), fechaDia.getMonth(), fechaDia.getDate() - 1);
-        const diaSiguiente = new Date(fechaDia.getFullYear(), fechaDia.getMonth(), fechaDia.getDate() + 1);
-        const diaMargenRacha = !completado
-          && fechasRachaActual.has(claveFecha)
-          && fechasActividad.has(formatearClaveDia(diaAnterior))
-          && fechasActividad.has(formatearClaveDia(diaSiguiente));
-        indicador.classList.toggle('is-completed', completado);
-        indicador.classList.toggle('is-rest-day', diaMargenRacha);
-        const estadoDia = completado
-          ? 'actividad completada'
-          : diaMargenRacha
-            ? 'día de margen de racha'
-            : 'sin actividad';
-        indicador.setAttribute('aria-label', `${diasRastreador[indiceDia]}: ${estadoDia}`);
-      });
-    }
-
-    try {
-      actualizarRastreadorSemanal();
-      window.addEventListener('storage', (evento) => {
-        if (evento.key !== 'progreso_tests') return;
-        try {
-          actualizarRastreadorSemanal();
-        } catch (error) {
-          console.error('No se pudo actualizar el rastreador semanal:', error);
-        }
-      });
-    } catch (error) {
-      console.error('No se pudo cargar el progreso semanal:', error);
-    }
-  </script>
+  <script type="module" src="js/ui/dashboard/notificaciones.js"></script>
+  <script type="module" src="js/ui/comun/actividad-notificaciones.js"></script>
 </body>
 </html>

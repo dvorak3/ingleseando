@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { SIN_CATEGORIA, estadisticasPorCategoria, categoriasDebiles } from '../js/motor/estadisticas.js';
-import { rachaEstudio } from '../js/motor/racha.js';
+import { calcularRachaActiva, obtenerFechasActividad, rachaEstudio } from '../js/motor/racha.js';
 
 const tarjetasDePrueba = {
   senales_1: { categoria: 'Señales', fallos: 2, aciertosSeguidos: 2, madurez: 'joven' },
@@ -51,6 +51,41 @@ test('rachaEstudio cuenta actividad de hoy', () => {
 
 test('rachaEstudio conserva la racha iniciada ayer', () => {
   assert.deepEqual(rachaEstudio({ test_1: { ultimo: '01/12/2026' } }, '2026-12-02'), { dias: 1, practicoHoy: false });
+});
+
+test('rachaEstudio permite un día sin actividad si se retoma al día siguiente', () => {
+  const progreso = {
+    test_1: { historial: [{ fecha: '30/11/2026' }, { fecha: '02/12/2026' }] }
+  };
+  assert.deepEqual(rachaEstudio(progreso, '2026-12-02'), { dias: 2, practicoHoy: true });
+});
+
+test('rachaEstudio se reinicia tras dos días consecutivos sin actividad', () => {
+  assert.deepEqual(rachaEstudio({ test_1: { ultimo: '30/11/2026' } }, '2026-12-02'), { dias: 0, practicoHoy: false });
+});
+
+test('calcularRachaActiva incluye el único día omitido en la racha vigente', () => {
+  const actividad = new Set(['2026-11-30', '2026-12-02']);
+  const resumen = calcularRachaActiva(actividad, '2026-12-02');
+  assert.equal(resumen.dias, 2);
+  assert.ok(resumen.fechasRachaActual.has('2026-11-30'));
+  assert.ok(resumen.fechasRachaActual.has('2026-12-01'));
+  assert.ok(resumen.fechasRachaActual.has('2026-12-02'));
+});
+
+test('obtenerFechasActividad recopila fechas válidas y descarta las inválidas', () => {
+  const progreso = {
+    test_1: {
+      ultimo: '01/12/2026',
+      historial: [{ fecha: '02/12/2026' }, { fecha: '31/02/2026' }]
+    },
+    _meta: { diasRepasoInteligente: ['03/12/2026', '00/12/2026'] }
+  };
+  assert.deepEqual(Array.from(obtenerFechasActividad(progreso)).sort(), [
+    '2026-12-01',
+    '2026-12-02',
+    '2026-12-03'
+  ]);
 });
 
 test('rachaEstudio no conserva una actividad de hace tres días', () => {

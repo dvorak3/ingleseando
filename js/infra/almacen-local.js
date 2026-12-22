@@ -5,13 +5,14 @@
  */
 
 import { SUPABASE_KEY, SUPABASE_URL, supabaseClient } from "./supabase.js";
+import { CLAVE_PROGRESO_LOCAL } from "./actividad-local.js";
 
 /**
  * Progreso serializable guardado en localStorage y sincronizado como JSON en Supabase.
  * @typedef {Object<string, *>} ProgresoUsuario
  */
 
-const STORAGE_KEY = "progreso_tests";
+const STORAGE_KEY = CLAVE_PROGRESO_LOCAL;
 const STORAGE_SYNC_KEY = "progreso_tests_ultima_sincronizacion";
 const STORAGE_PENDING_KEY = "progreso_tests_pendiente";
 const USER_ROW_ID = "mi_progreso";

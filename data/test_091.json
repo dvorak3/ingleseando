@@ -1,0 +1,66 @@
+{
+  "test_id": 91,
+  "respuestas_verificadas": true,
+  "preguntas": [
+    {
+      "texto": "She ___ to work by train every day.",
+      "opciones": ["go", "goes", "is go"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "We ___ dinner when the phone rang.",
+      "opciones": ["had", "were having", "have had"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "I have lived here ___ 2021.",
+      "opciones": ["for", "since", "during"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "If it ___ tomorrow, we will stay at home.",
+      "opciones": ["rains", "will rain", "rained"],
+      "correcta": 0,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "This is the ___ film I have seen this year.",
+      "opciones": ["better", "best", "most good"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "There isn't ___ milk left.",
+      "opciones": ["many", "much", "a few"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "You ___ wear a uniform; it is optional.",
+      "opciones": ["mustn't", "don't have to", "shouldn't"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "She asked me where I ___ the keys.",
+      "opciones": ["put", "have put", "had put"],
+      "correcta": 2,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "They are interested ___ learning English.",
+      "opciones": ["on", "in", "at"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    },
+    {
+      "texto": "The book ___ by a famous author.",
+      "opciones": ["wrote", "was written", "has wrote"],
+      "correcta": 1,
+      "categoria": "Gramática"
+    }
+  ]
+}
