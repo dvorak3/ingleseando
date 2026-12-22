@@ -2,601 +2,69 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f2ee">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Vadavia">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/dgteando-180.png">
-  <title>Vadavia · Tests de conducir</title>
-  <script>
-    document.documentElement.classList.add('home-skeleton-loading');
-    document.documentElement.setAttribute('aria-busy', 'true');
-  </script>
+  <meta name="apple-mobile-web-app-title" content="ingleseando">
+  <title>ingleseando · Mazos de inglés</title>
+
   <!-- Hojas de estilo · orden obligatorio: 1º variables.css · 2º componentes.css · 3º CSS de la página -->
-  <link rel="dns-prefetch" href="//ypjqxvkqsuyouoriddsk.supabase.co">
-  <link rel="preconnect" href="https://ypjqxvkqsuyouoriddsk.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/variables.css?v=12">
   <link rel="stylesheet" href="css/componentes.css?v=21">
   <link rel="stylesheet" href="css/index.css?v=47">
-  <!-- Fuente (ya no hay @import dentro de los CSS) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
 </head>
 <body>
-
   <div class="app-shell">
-    <!-- Cabecera Superior -->
     <header class="app-header">
       <div class="brand">
-        <img class="brand-icon" src="./icons/dgteando-180.png" alt="" aria-hidden="true">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#307fe2"/>
+          <path d="M9 12.5c4.2-.8 7.8-.2 11 2v14c-3.2-2.2-6.8-2.8-11-2V12.5Zm22 0c-4.2-.8-7.8-.2-11 2v14c3.2-2.2 6.8-2.8 11-2V12.5Z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M13 17h3m-3 4h3m8-4h3m-3 4h3" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/>
+        </svg>
         <div class="brand-text">
-          <span class="brand-name">Vadavia</span>
-          <span class="brand-sub">Tu panel de preparación teórica</span>
+          <span class="brand-name">ingleseando</span>
+          <span class="brand-sub">Mazos para aprender inglés</span>
         </div>
       </div>
-
-      <a class="perfil-acceso" id="btnPerfil" href="#perfil" aria-label="Mi perfil">
-        <span id="perfilInicial" aria-hidden="true" hidden></span>
-        <svg id="perfilIcono" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.5"></circle>
-          <path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"></path>
-        </svg>
-      </a>
     </header>
 
-    <div class="vistas-dashboard">
-      <!-- Grid Principal de 2 Columnas -->
-      <main class="dashboard-grid transicion-vista es-visible" id="dashboardPrincipal" aria-hidden="false">
-      <!-- Columna Izquierda: Tarjeta de los 90 Tests -->
-      <section class="card card-tests">
-        <div class="tests-topbar">
-          <h1 class="tests-heading">Batería de Tests (001 – 090)</h1>
-
-          <div class="modo-selector optical-right">
-            <span class="modo-label-texto">Test modo:</span>
-            <div class="modo-opciones">
-              <span class="modo-opciones-indicador" aria-hidden="true"></span>
-              <label class="radio-label">
-                <input type="radio" name="modo" value="estudio">
-                <span class="radio-custom"></span>
-                <span>estudio</span>
-              </label>
-              <label class="radio-label">
-                <input type="radio" name="modo" value="examen" checked>
-                <span class="radio-custom"></span>
-                <span>examen</span>
-              </label>
-            </div>
-            <span class="ayuda-link" title="Modo estudio: corrige al instante. Modo examen: corrige al finalizar.">?</span>
-          </div>
+    <main class="dashboard-grid" style="grid-template-columns: minmax(0, 1fr);">
+      <section aria-labelledby="mazosTitulo">
+        <div style="margin: 8px 0 20px;">
+          <h1 class="tests-heading" id="mazosTitulo">Tus mazos de inglés</h1>
+          <p style="color: var(--texto-secundario); margin-top: 6px;">Elige un tema y practica a tu ritmo.</p>
         </div>
 
-        <div class="tabla-wrapper">
-          <div class="tabla-header">
-            <div>Test</div>
-            <div></div>
-            <div>Fallos</div>
-            <div>Realizado</div>
-            <div>Último</div>
-            <div></div>
-          </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px;">
+          <article class="card" style="padding: 20px;">
+            <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--primario-fondo); color: var(--primario); font-weight: 800;">Aa</span>
+            <h2 class="widget-label-resumen" style="margin-top: 16px;">Vocabulario</h2>
+            <p style="color: var(--texto-secundario); margin-top: 6px;">Palabras y expresiones para ampliar tu vocabulario.</p>
+          </article>
 
-          <div class="lista-filas" id="listaTests"></div>
-          <script>
-            const filasIniciales = document.getElementById('listaTests');
-            const filasInicialesFragment = document.createDocumentFragment();
-            for (let test = 1; test <= 90; test++) {
-              const numero = String(test).padStart(3, '0');
-              const fila = document.createElement('a');
-              fila.className = 'fila-test';
-              fila.dataset.num = numero;
-              fila.href = '#';
-              fila.tabIndex = -1;
-              fila.setAttribute('aria-hidden', 'true');
-              fila.innerHTML = `
-                <div class="celda-num"></div>
-                <div class="celda-estado"><span class="cuadro-estado estado-pendiente"></span></div>
-                <div class="celda-fallos"></div>
-                <div></div>
-                <div></div>
-                <div class="celda-flecha"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg></div>
-              `;
-              filasInicialesFragment.append(fila);
-            }
-            filasIniciales.append(filasInicialesFragment);
-          </script>
-        </div>
+          <article class="card" style="padding: 20px;">
+            <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--info-fondo); color: var(--info-oscuro); font-weight: 800;">A+</span>
+            <h2 class="widget-label-resumen" style="margin-top: 16px;">Gramática</h2>
+            <p style="color: var(--texto-secundario); margin-top: 6px;">Estructuras, tiempos verbales y uso correcto del inglés.</p>
+          </article>
 
-        <div class="barra-borrar">
-          <button type="button" class="btn btn--peligro" id="btnBorrarResultados">Borrar resultados</button>
+          <article class="card" style="padding: 20px;">
+            <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--acierto-fondo); color: var(--exito); font-weight: 800;">V</span>
+            <h2 class="widget-label-resumen" style="margin-top: 16px;">Verbos</h2>
+            <p style="color: var(--texto-secundario); margin-top: 6px;">Verbos irregulares, conjugaciones y formas comunes.</p>
+          </article>
+
+          <article class="card" style="padding: 20px;">
+            <span aria-hidden="true" style="display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--aviso-fondo); color: var(--aviso); font-weight: 800;">Hi!</span>
+            <h2 class="widget-label-resumen" style="margin-top: 16px;">Inglés cotidiano</h2>
+            <p style="color: var(--texto-secundario); margin-top: 6px;">Frases útiles para conversaciones y situaciones del día a día.</p>
+          </article>
         </div>
       </section>
-
-      <!-- Columna Derecha: Sidebar de Widgets -->
-      <aside class="sidebar-widgets">
-        <div class="resumen-examenes">
-          <section class="card widget-card widget-card-examen" aria-labelledby="tituloFechaExamen">
-            <div class="widget-top">
-              <div class="widget-title-group">
-                <div class="widget-icon-green optical-left-soft" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                </div>
-                <h2 class="widget-label-resumen" id="tituloFechaExamen">Fecha de examen</h2>
-              </div>
-            </div>
-
-            <div class="examen-main" id="examenContador">
-              <span class="examen-dias-num" id="examenDiasNum">--</span>
-              <span class="examen-dias-texto" id="examenDiasEtiqueta">días restantes</span>
-            </div>
-            <div class="examen-dia-hoy" id="examenDiaHoy" role="status" aria-live="polite" aria-labelledby="examenDiaHoyEtiqueta" hidden>
-              <strong class="examen-dia-hoy-etiqueta" id="examenDiaHoyEtiqueta">¡Día decisivo!</strong>
-              <p class="examen-dia-hoy-titulo"><span aria-hidden="true">🚨</span> Tu examen oficial DGT es hoy</p>
-              <p class="examen-dia-hoy-texto">Confía en tu preparación, mantén la calma y lee dos veces cada enunciado.</p>
-            </div>
-            <button type="button" class="hoy-fecha examen-fecha-btn" id="btnFechaExamen" aria-label="Cambiar fecha del examen" aria-expanded="false" aria-controls="examenEditorInline">
-              <span id="examenFechaFormateada">10 dic 2026</span>
-              <svg class="hoy-fecha-lapiz" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4z"></path>
-              </svg>
-            </button>
-            <div class="examen-editor-inline" id="examenEditorInline">
-              <input type="date" class="input-fecha-dgt" id="inputFechaExamen">
-              <button type="button" class="btn btn--secundario optical-right-soft" id="btnGuardarFecha">Guardar</button>
-            </div>
-          </section>
-
-          <section class="card widget-card widget-card-racha" aria-labelledby="tituloRacha">
-            <div class="widget-top">
-              <div class="widget-title-group">
-                <div class="widget-icon-fire optical-left-soft" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2c.5 3.2-1.2 5.3-2.9 7.2C7.4 11.1 6 12.8 6 15.3 6 18.9 8.8 22 12.5 22c3.5 0 6.5-2.8 6.5-6.6 0-3.4-2.1-6.2-4.4-8.4-.2 1.7-1.1 2.9-2.2 3.4.3-2.5-.2-5.4-.4-8.4z"/>
-                  </svg>
-                </div>
-                <h2 class="widget-label-resumen" id="tituloRacha">Racha de estudio</h2>
-              </div>
-            </div>
-            <div class="racha-main" id="rachaContexto">
-              <span class="racha-num" id="rachaDiasTexto">0</span>
-              <span class="racha-unidad" id="rachaUnidad">días</span>
-            </div>
-            <span class="badge badge--acento badge--sm racha-badge-hoy optical-left" id="rachaBadge">Pendiente hoy</span>
-          </section>
-        </div>
-
-        <section class="card widget-card widget-card-hoy" aria-labelledby="tituloWidgetHoy">
-          <div class="widget-top">
-            <h2 class="widget-title-hoy" id="tituloWidgetHoy">Hoy</h2>
-            <button type="button" class="btn btn--suave btn--xs btn--pastilla btn--icono optical-right" id="btnConfigAnki" aria-label="Configuración de Anki" title="Configuración de Anki">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </button>
-          </div>
-
-          <div class="anki-main">
-            <span class="anki-num" id="ankiCuotaNum">0</span>
-            <span class="anki-texto" id="ankiCuotaEtiqueta">tarjetas para hoy</span>
-          </div>
-          <p class="anki-sub anki-seguimiento" id="ankiTotalSeguimiento">0 en seguimiento</p>
-          <button type="button" class="anki-detalle-toggle" id="btnVerDetalle" aria-expanded="false" aria-controls="ankiDetalleWrap">Ver detalle</button>
-          <div class="anki-detalle-wrap" id="ankiDetalleWrap" aria-hidden="true">
-            <p class="anki-desglose" id="ankiDesglose"></p>
-          </div>
-
-          <a href="test.html?modo=repaso" class="btn btn--primario btn--sm btn--bloque btn-repaso-anki" id="btnRepasoAnki">
-            Repasar 0 tarjetas hoy
-          </a>
-          <p class="anki-al-dia" id="ankiBadgeAlDia" role="status" hidden>¡Al día! 0 tarjetas pendientes</p>
-        </section>
-
-        <section class="card widget-card widget-card-temas" aria-labelledby="tituloPractica">
-          <div class="widget-top">
-            <div class="widget-title-group">
-              <div class="widget-icon-green optical-left-soft" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                </svg>
-              </div>
-              <h2 class="widget-title-practica" id="tituloPractica">Practica a tu manera</h2>
-            </div>
-          </div>
-          <p class="anki-sub practica-descripcion">Elige tema, repasa tus fallos o crea un test personalizado.</p>
-          <div class="practica-chips" aria-label="Opciones de práctica">
-            <button type="button" class="btn btn--secundario btn--xs btn--pastilla practica-chip optical-left" data-practica="temas">Por temas</button>
-            <button type="button" class="btn btn--secundario btn--xs btn--pastilla practica-chip" data-practica="falladas">Mis fallos</button>
-            <button type="button" class="btn btn--secundario btn--xs btn--pastilla practica-chip" data-practica="personalizado">Personalizado</button>
-          </div>
-          <button type="button" class="btn btn--contorno btn--sm btn--bloque btn-explorar-temas" id="btnAbrirTemas">
-            Explorar
-          </button>
-        </section>
-      </aside>
-      </main>
-
-      <section class="vista-temas transicion-vista" id="vista-temas" aria-hidden="true" hidden>
-        <div class="temas-cabecera">
-          <button type="button" class="btn btn--secundario btn--sm optical-left-soft" id="btnVolverPanel">← Volver al panel</button>
-        </div>
-        <p class="anki-sub" id="estadoTemas" role="status" aria-live="polite"></p>
-        <div class="temas-grid" id="listaTemas"></div>
-      </section>
-
-      <section class="vista-perfil transicion-vista" id="vistaPerfil" aria-hidden="true" hidden>
-        <div class="perfil-contenedor">
-          <div class="perfil-cabecera">
-            <button type="button" class="btn btn--secundario btn--sm optical-left-soft" id="btnPerfilVolver">← Volver al panel</button>
-          </div>
-
-          <div class="perfil-layout">
-            <div class="perfil-columna-principal">
-              <article class="card perfil-identidad" id="perfilIdentidad" hidden>
-                <div class="perfil-avatar" id="perfilAvatar" aria-hidden="true"></div>
-                <div class="perfil-identidad-datos">
-                  <h1 id="perfilNombre"></h1>
-                  <div class="perfil-identidad-detalle">
-                    <span id="perfilEmail"></span>
-                    <span class="perfil-estado-sincronizado">
-                      <span aria-hidden="true">✓</span> Progreso sincronizado
-                    </span>
-                  </div>
-                </div>
-                <button type="button" class="btn btn--secundario" data-accion-cuenta>Editar perfil</button>
-              </article>
-
-              <article class="card perfil-guardar-progreso" id="perfilGuardarProgreso" hidden>
-                <div>
-                  <h1>Guarda tu progreso</h1>
-                  <p>Asocia una cuenta para conservar tu avance en otros dispositivos.</p>
-                </div>
-                <div class="perfil-guardar-acciones">
-                  <button type="button" class="btn btn--primario" data-accion-cuenta>Crear cuenta</button>
-                  <button type="button" class="btn btn--secundario" data-accion-cuenta>Iniciar sesión</button>
-                </div>
-              </article>
-
-              <section class="card perfil-progreso">
-                <div class="perfil-progreso-cabecera">
-                  <h2>Tu progreso</h2>
-                  <span>Tests completados: <strong id="perfilTestsCompletados">—</strong> de 90</span>
-                </div>
-                <progress class="perfil-progreso-barra" id="perfilBarraProgreso" max="90" value="0" aria-label="Tests completados"></progress>
-                <div class="perfil-metricas" aria-label="Resumen de progreso">
-                  <article class="perfil-metrica">
-                    <strong><span id="perfilAprobados">—</span><span id="perfilSufijoAprobados" hidden>%</span></strong>
-                    <span>Tests aprobados</span>
-                  </article>
-                  <article class="perfil-metrica">
-                    <strong id="perfilMediaFallos">—</strong>
-                    <span>Media de fallos</span>
-                  </article>
-                  <article class="perfil-metrica">
-                    <strong id="perfilTarjetasSeguimiento">—</strong>
-                    <span>Tarjetas en seguimiento</span>
-                  </article>
-                </div>
-              </section>
-
-              <section class="card perfil-panel perfil-estudio-datos" aria-labelledby="perfilTituloEstudio">
-                <h2 id="perfilTituloEstudio">Estudio y datos</h2>
-                <div class="perfil-fila" id="perfilFilaFecha">
-                  <span class="perfil-fila-icono" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
-                  </span>
-                  <div class="perfil-fila-contenido">
-                    <span class="perfil-fila-titulo">Fecha de examen</span>
-                    <span class="perfil-fila-ayuda"><strong id="perfilFechaActual"></strong><span id="perfilFechaEstado"></span></span>
-                  </div>
-                  <button type="button" class="btn btn--secundario" id="btnPerfilCambiarFecha" aria-expanded="false" aria-controls="perfilEditorFecha">Cambiar</button>
-                </div>
-                <div class="perfil-fila" id="perfilFilaAnki">
-                  <span class="perfil-fila-icono" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
-                  </span>
-                  <div class="perfil-fila-contenido">
-                    <span class="perfil-fila-titulo">Ajustes de repaso</span>
-                    <span class="perfil-fila-ayuda">Configuración de Anki</span>
-                  </div>
-                  <button type="button" class="btn btn--secundario" id="btnPerfilConfigurarAnki">Configurar</button>
-                </div>
-                <div class="perfil-fila perfil-fila-backup">
-                  <span class="perfil-fila-icono" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path></svg>
-                  </span>
-                  <div class="perfil-fila-contenido">
-                    <span class="perfil-fila-titulo">Copia de seguridad</span>
-                    <span class="perfil-fila-ayuda">Archivo .json con tu progreso</span>
-                  </div>
-                  <div class="perfil-backup-acciones">
-                    <button type="button" class="btn btn--secundario" id="btnExportarJSON">Guardar</button>
-                    <label class="btn btn--secundario" for="inputJson">
-                      Cargar
-                      <input type="file" id="inputJson" accept=".json" hidden>
-                    </label>
-                  </div>
-                </div>
-                <p class="perfil-aviso-local" id="perfilAvisoLocal" hidden>
-                  Aún no puedes vincular una cuenta. Usa la copia .json para guardar o cargar tu progreso.
-                </p>
-              </section>
-            </div>
-
-            <aside class="perfil-columna-lateral">
-              <section class="card perfil-panel perfil-racha" aria-labelledby="perfilTituloRacha">
-                <h2 id="perfilTituloRacha">Racha de estudio</h2>
-                <p><strong id="perfilRacha">—</strong><span id="perfilSufijoRacha" hidden> días</span></p>
-                <a class="perfil-empezar-test" id="perfilEmpezarTest" href="test.html?modo=examen" hidden>Haz un test para empezar</a>
-              </section>
-
-              <section class="card perfil-panel perfil-cuenta" aria-labelledby="perfilTituloCuenta">
-                <h2 id="perfilTituloCuenta">Cuenta</h2>
-                <div class="perfil-cuenta-acciones" id="perfilAccionesCuenta" hidden>
-                  <button type="button" class="btn btn--secundario" data-accion-cuenta>Cerrar sesión</button>
-                  <button type="button" class="btn btn--texto-peligro" data-accion-cuenta>Eliminar cuenta</button>
-                </div>
-                <p class="perfil-cuenta-sin-sesion" id="perfilCuentaSinSesion" hidden>
-                  Vincula una cuenta para acceder a las funciones de perfil.
-                </p>
-                <p class="perfil-mensaje" id="perfilEstadoAccion" role="status" aria-live="polite"></p>
-              </section>
-            </aside>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   </div>
-
-  <div class="modal-overlay modal-anki-overlay" id="modalFechaExamen" role="dialog" aria-modal="true" aria-labelledby="modalFechaExamenTitulo">
-    <div class="modal-contenido modal-anki">
-      <div class="modal-header">
-        <h2 class="modal-titulo" id="modalFechaExamenTitulo">Cambiar fecha de examen</h2>
-        <button type="button" class="modal-cerrar" id="btnCerrarModalFecha" aria-label="Cerrar">&times;</button>
-      </div>
-      <div class="perfil-calendario-modal-cuerpo" id="perfilEditorFecha" aria-label="Calendario de fecha de examen">
-        <div class="perfil-calendario-cabecera">
-          <button type="button" class="perfil-calendario-navegar" id="btnPerfilMesAnterior" aria-label="Mes anterior">‹</button>
-          <h3 id="perfilCalendarioMes"></h3>
-          <button type="button" class="perfil-calendario-navegar" id="btnPerfilMesSiguiente" aria-label="Mes siguiente">›</button>
-        </div>
-        <div class="perfil-calendario-semana" aria-hidden="true">
-          <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sa</span><span>Do</span>
-        </div>
-        <div class="perfil-calendario-dias" id="perfilCalendarioDias" aria-label="Días del mes"></div>
-        <p class="perfil-calendario-seleccionada">Fecha seleccionada: <strong id="perfilFechaSeleccionada"></strong></p>
-        <p class="perfil-mensaje" id="perfilEstadoFecha" role="status" aria-live="polite"></p>
-        <div class="perfil-editor-acciones">
-          <button type="button" class="btn btn--secundario btn--sm" id="btnPerfilCancelarFecha">Cancelar</button>
-          <button type="button" class="btn btn--primario btn--sm" id="btnPerfilGuardarFecha">Guardar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Gráfica de Evolución -->
-  <div class="modal-overlay" id="modalGrafica" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
-    <div class="modal-contenido">
-      <div class="modal-header">
-        <h2 class="modal-titulo" id="modalTitulo">Evolución Test 001</h2>
-        <button type="button" class="modal-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
-      </div>
-      <div class="modal-leyenda">
-        <span class="leyenda-item"><span class="leyenda-punto leyenda-punto-aprobado"></span>Aprobado (&le; 3)</span>
-        <span class="leyenda-item"><span class="leyenda-punto leyenda-punto-suspenso"></span>Suspenso (&gt; 3)</span>
-        <span class="leyenda-item"><span class="leyenda-linea"></span>Límite (3)</span>
-      </div>
-      <p class="chart-error" id="chartError" role="status" hidden></p>
-      <div class="chart-wrapper" id="chartWrapper">
-        <div class="chart-loading" id="chartLoading" role="status" aria-label="Cargando gráfica" hidden>
-          <span class="repaso-spinner" aria-hidden="true"></span>
-        </div>
-        <canvas id="canvasEvolucion"></canvas>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Modal Configuración de Anki -->
-  <div class="modal-overlay modal-anki-overlay" id="modalAnki" role="dialog" aria-modal="true" aria-labelledby="modalAnkiTitulo">
-    <div class="modal-contenido modal-anki">
-      <div class="modal-header">
-        <h2 class="modal-titulo" id="modalAnkiTitulo">Configuración de Anki</h2>
-        <button type="button" class="modal-cerrar" id="btnCerrarModalAnki" aria-label="Cerrar">&times;</button>
-      </div>
-
-      <div class="anki-cfg-cuerpo">
-        <!-- 1. Límite diario -->
-        <section class="anki-cfg-seccion">
-          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">1</span> Máximo de revisiones al día</h3>
-          <div class="pill-grupo" role="radiogroup" aria-label="Máximo de revisiones al día">
-            <label class="opcion-pildora">
-              <input type="radio" name="ankiModoLimite" value="auto" checked>
-              <span class="opcion opcion--pildora optical-left">Automático (según examen)</span>
-            </label>
-            <label class="opcion-pildora">
-              <input type="radio" name="ankiModoLimite" value="personalizado">
-              <span class="opcion opcion--pildora">Personalizado</span>
-            </label>
-            <label class="opcion-pildora">
-              <input type="radio" name="ankiModoLimite" value="ilimitado">
-              <span class="opcion opcion--pildora">Sin límite (&infin;)</span>
-            </label>
-          </div>
-
-          <div class="anki-cfg-extra" id="ankiCampoPersonalizado" hidden>
-            <div class="anki-cfg-fila">
-              <label class="anki-cfg-label" for="ankiLimiteDiario">Máximo de revisiones al día</label>
-              <input type="number" class="input-numero" id="ankiLimiteDiario" min="1" max="200" step="1" value="50" inputmode="numeric" aria-label="Máximo de revisiones al día personalizado">
-            </div>
-            <label class="check-simple">
-              <input type="checkbox" id="ankiLimiteEstricto">
-              <span>Respetar el límite exacto (las vencidas que sobren pasan a otro día)</span>
-            </label>
-          </div>
-          <p class="anki-cfg-ayuda" id="ankiAyudaModo">Reparte el mazo para llegar al examen con todo repasado.</p>
-        </section>
-
-        <!-- 2. Máximo de nuevas -->
-        <section class="anki-cfg-seccion">
-          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">2</span> Máximo de tarjetas nuevas al día</h3>
-          <div class="anki-ritmo-control">
-            <div class="anki-ritmo-activo" aria-live="polite">
-              <span class="anki-ritmo-activo-valor">
-                <strong id="ankiNuevasValor">10</strong>
-                <span>tarjetas/día</span>
-              </span>
-              <span class="anki-ritmo-badge anki-ritmo-badge--moderado" id="ankiNuevasEstado">🧘 Moderado</span>
-            </div>
-            <div class="anki-ritmo-slider">
-              <div class="anki-ritmo-slider-pista" aria-hidden="true">
-                <span class="anki-ritmo-relleno"></span>
-                <span class="anki-ritmo-marca" data-paso="0"></span>
-                <span class="anki-ritmo-marca" data-paso="1"></span>
-                <span class="anki-ritmo-marca" data-paso="2" data-recomendado="true"></span>
-                <span class="anki-ritmo-marca" data-paso="3" data-recomendado="true"></span>
-                <span class="anki-ritmo-marca" data-paso="4"></span>
-                <span class="anki-ritmo-marca" data-paso="5"></span>
-                <span class="anki-ritmo-marca" data-paso="6"></span>
-              </div>
-              <input
-                type="range"
-                id="ankiLimiteNuevasSlider"
-                class="anki-ritmo-slider-input"
-                min="0"
-                max="6"
-                step="1"
-                value="1"
-                aria-label="Máximo de tarjetas nuevas al día"
-                aria-valuetext="10 tarjetas nuevas al día"
-                aria-describedby="ankiRitmoFeedback">
-              <span class="anki-ritmo-thumb" aria-hidden="true"></span>
-              <div class="anki-ritmo-etiquetas" role="group" aria-label="Pasos del máximo de tarjetas nuevas al día">
-                <button type="button" data-paso="0" aria-label="5 tarjetas nuevas al día">5</button>
-                <button type="button" data-paso="1" aria-label="10 tarjetas nuevas al día">10</button>
-                <button type="button" data-paso="2" data-recomendado="true" aria-label="20 tarjetas nuevas al día">20</button>
-                <button type="button" data-paso="3" data-recomendado="true" aria-label="30 tarjetas nuevas al día">30</button>
-                <button type="button" data-paso="4" aria-label="50 tarjetas nuevas al día">50</button>
-                <button type="button" data-paso="5" aria-label="100 tarjetas nuevas al día">100</button>
-                <button type="button" data-paso="6" aria-label="200 tarjetas nuevas al día">200</button>
-              </div>
-            </div>
-            <div class="anki-ritmo-feedback anki-ritmo-feedback--moderado" id="ankiRitmoFeedback" aria-live="polite" aria-atomic="true">
-              <strong id="ankiRitmoTiempo">Temario en ~8,5 meses</strong>
-              <p id="ankiRitmoDescripcion">Ideal si empiezas con mucha antelación.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Orden -->
-        <section class="anki-cfg-seccion">
-          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">3</span> Orden de aparición</h3>
-          <div class="anki-dropdown">
-            <button type="button" class="select-anki anki-dropdown-trigger" id="ankiOrdenTrigger" aria-label="Orden de aparición" aria-haspopup="listbox" aria-expanded="false" aria-controls="ankiOrdenMenu">
-              <span class="anki-dropdown-valor">Priorizar falladas (Aprendiendo → Nuevas → Jóvenes)</span>
-            </button>
-            <div class="anki-dropdown-menu" id="ankiOrdenMenu" role="listbox" aria-label="Orden de aparición" hidden>
-              <button type="button" class="anki-dropdown-opcion" role="option" data-value="prioridad" aria-selected="true">Priorizar falladas (Aprendiendo → Nuevas → Jóvenes)</button>
-              <button type="button" class="anki-dropdown-opcion" role="option" data-value="aleatorio" aria-selected="false">Aleatorio (mezclado)</button>
-              <button type="button" class="anki-dropdown-opcion" role="option" data-value="nuevas_primero" aria-selected="false">Nuevas primero</button>
-            </div>
-            <select class="anki-dropdown-nativo" id="ankiOrden" aria-hidden="true" tabindex="-1" hidden>
-              <option value="prioridad">Priorizar falladas (Aprendiendo → Nuevas → Jóvenes)</option>
-              <option value="aleatorio">Aleatorio (mezclado)</option>
-              <option value="nuevas_primero">Nuevas primero</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- 4. Barajar respuestas -->
-        <section class="anki-cfg-seccion">
-          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">4</span> Respuestas</h3>
-          <label class="switch-fila">
-            <span class="switch-texto">Barajar orden de respuestas (a, b, c) en modo repaso
-              <small>Evita memorizar la posición visual de la correcta.</small>
-            </span>
-            <span class="switch">
-              <input type="checkbox" id="ankiBarajar">
-              <span class="switch-pista"></span>
-            </span>
-          </label>
-        </section>
-
-        <section class="anki-cfg-seccion">
-          <div class="anki-dias-faciles-titulo">
-            <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">5</span> Días fáciles</h3>
-            <span class="anki-dias-faciles-instruccion">Pulsa un día para alternarlo</span>
-          </div>
-          <div class="anki-dias-faciles" id="ankiDiasFaciles" role="group" aria-label="Estado de cada día de la semana">
-            <button type="button" class="anki-dia-facil" data-dia-facil="0" data-estado="normal" aria-pressed="false" aria-label="Lunes: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">L</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="1" data-estado="normal" aria-pressed="false" aria-label="Martes: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">M</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="2" data-estado="normal" aria-pressed="false" aria-label="Miércoles: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">X</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="3" data-estado="normal" aria-pressed="false" aria-label="Jueves: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">J</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="4" data-estado="normal" aria-pressed="false" aria-label="Viernes: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">V</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="5" data-estado="normal" aria-pressed="false" aria-label="Sábado: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">S</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-            <button type="button" class="anki-dia-facil" data-dia-facil="6" data-estado="normal" aria-pressed="false" aria-label="Domingo: Normal">
-              <span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span>
-              <span class="anki-dia-facil-sigla" aria-hidden="true">D</span>
-              <span class="anki-dia-facil-estado">Normal</span>
-            </button>
-          </div>
-          <p class="anki-dias-faciles-leyenda">Normal: ritmo habitual · Suave: mitad de carga · Mínimo: solo repasos urgentes</p>
-        </section>
-
-        <!-- Mantenimiento -->
-        <section class="anki-cfg-seccion anki-cfg-mant">
-          <h3 class="anki-cfg-titulo anki-cfg-titulo-suave">Mantenimiento del mazo</h3>
-          <div class="anki-mant-botones">
-            <button type="button" class="btn btn--secundario btn--pastilla optical-left" id="btnAnkiSync">Buscar nuevos tests en data/</button>
-            <button type="button" class="btn btn--texto-peligro" id="btnAnkiReset">Reiniciar progreso Anki</button>
-          </div>
-          <p class="anki-mant-msg" id="ankiMantMsg" role="status" aria-live="polite"></p>
-        </section>
-      </div>
-
-      <div class="anki-cfg-pie">
-        <p class="anki-estado-guardado" id="ankiEstadoGuardado" role="status" aria-live="polite"></p>
-        <div class="anki-cfg-acciones">
-          <button type="button" class="btn btn--secundario btn--sm" id="btnAnkiCancelar">Cancelar</button>
-          <button type="button" class="btn btn--primario btn--sm optical-right-soft" id="btnAnkiGuardar">Guardar cambios</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="js/index.js?v=35"></script>
 </body>
 </html>
