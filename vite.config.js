@@ -5,9 +5,10 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 import compression from 'vite-plugin-compression';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const base = process.env.GITHUB_ACTIONS === 'true' ? '/ingleseando/' : '/';
 
 export default defineConfig({
-  base: '/',
+  base,
   publicDir: 'public',
   plugins: [
     createHtmlPlugin({

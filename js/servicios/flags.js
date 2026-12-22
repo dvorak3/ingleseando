@@ -6,7 +6,7 @@
 
 import { normalizarParchePregunta } from "../datos/parche-pregunta.js";
 import { claveTarjeta } from "../datos/tarjeta.js";
-import { SUPABASE_KEY, SUPABASE_URL, supabaseClient } from "./../infra/supabase.js";
+import { SUPABASE_KEY, SUPABASE_URL, asegurarSesionAnonima, supabaseClient } from "./../infra/supabase.js";
 import { STORAGE_KEY, obtenerProgreso } from "./../infra/almacen-local.js";
 
 /**
@@ -135,15 +135,7 @@ async function obtenerSesionExistente() {
  * @throws {Error} Si no se puede crear u obtener una sesión válida.
  */
 async function iniciarSesionAnonimaSiHaceFalta() {
-  const sesion = await obtenerSesionExistente();
-  if (sesion && sesion.user) return sesion;
-
-  const { data, error } = await supabaseClient.auth.signInAnonymously();
-  if (error) throw error;
-  if (!data || !data.session || !data.user) {
-    throw new Error("Supabase no devolvió una sesión anónima válida.");
-  }
-  return data.session;
+  return asegurarSesionAnonima();
 }
 
 /**

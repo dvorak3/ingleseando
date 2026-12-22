@@ -20,13 +20,15 @@ self.addEventListener("push", (event) => {
     }
   }
 
-  const destino = typeof payload.url === "string" && payload.url.startsWith("/")
-    ? new URL(payload.url, self.location.origin).href
-    : new URL("/", self.location.origin).href;
+  const scope = self.registration.scope;
+  const destinoSolicitado = typeof payload.url === "string" && payload.url.startsWith("/")
+    ? new URL(payload.url.replace(/^\/+/, ""), scope).href
+    : scope;
+  const destino = destinoSolicitado.startsWith(scope) ? destinoSolicitado : scope;
   event.waitUntil(self.registration.showNotification(payload.title || "Tu racha está en riesgo", {
     body: payload.body || "Haz un repaso para mantener tu racha de estudio.",
-    icon: "/icons/ingleseando.svg",
-    badge: "/icons/ingleseando.svg",
+    icon: new URL("./icons/ingleseando-192.png", scope).href,
+    badge: new URL("./icons/ingleseando-192.png", scope).href,
     tag: payload.tag || "racha-en-riesgo",
     renotify: false,
     data: { destino }
@@ -37,7 +39,7 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const destino = event.notification.data && event.notification.data.destino
     ? event.notification.data.destino
-    : new URL("/", self.location.origin).href;
+    : self.registration.scope;
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (clientes) => {
     const cliente = clientes.find((actual) => new URL(actual.url).origin === self.location.origin);
     if (cliente) {

@@ -18,10 +18,18 @@ test('guarda intentos, resultados e historial en localStorage y simula el upsert
   expect(resultado.historial[0]).toMatchObject({ fallos: 0 });
   expect(resultado.historial[0].fecha).toBeTruthy();
 
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await expect.poll(() => app.supabaseRequests.some((request) =>
+    request.method === 'POST' && request.pathname === '/rest/v1/progreso'
+  )).toBe(true);
+  const solicitudProgreso = app.supabaseRequests.find((request) =>
+    request.method === 'POST' && request.pathname === '/rest/v1/progreso'
+  );
+  expect(JSON.parse(solicitudProgreso.body)).toMatchObject({
+    user_id: '00000000-0000-4000-8000-000000000001'
+  });
+
   await page.reload();
   const persistido = await page.evaluate(() => JSON.parse(localStorage.getItem('progreso_tests')).test_001);
   expect(persistido).toEqual(resultado);
-  expect(app.supabaseRequests.some((request) =>
-    request.method === 'POST' && request.pathname === '/rest/v1/progreso'
-  )).toBe(true);
 });

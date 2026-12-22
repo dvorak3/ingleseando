@@ -2,13 +2,27 @@
 
 ## Preparación de Supabase
 
-1. En **Authentication → Sign In / Providers**, habilita **Anonymous Sign-Ins**. El navegador crea o reutiliza un usuario anónimo; su `auth.uid()` identifica los flags y permite aplicar RLS. No se requiere colocar una clave de servicio en el cliente.
-2. Ejecuta `supabase/flags_preguntas.sql` en **SQL Editor**. Crea `flags_preguntas`, `flags_sesiones`, las políticas RLS y un trigger que envía un único dispatch al insertar el marcador de una sesión.
-3. En **Project Settings → Vault** (o **Integrations → Vault**), crea estos secretos:
+1. En **Authentication → Sign In / Providers**, habilita **Allow anonymous sign-ins**. La aplicación crea o reutiliza una identidad anónima por navegador; su `auth.uid()` identifica tanto el progreso como los flags y permite aplicar RLS. No se requiere colocar una clave de servicio en el cliente.
+2. Ejecuta `supabase/progreso.sql` en **SQL Editor**. Crea `public.progreso`, con una fila por `user_id` y políticas RLS que permiten leer y modificar solo el progreso de la identidad actual.
+3. Ejecuta `supabase/flags_preguntas.sql` en **SQL Editor** cuando quieras habilitar las correcciones enviadas por usuarios. Crea `flags_preguntas`, `flags_sesiones`, sus políticas RLS y un trigger que envía un único dispatch al insertar el marcador de una sesión.
+4. En **Project Settings → Vault** (o **Integrations → Vault**), crea estos secretos:
    - Nombre `github_dispatch_url`, valor `https://api.github.com/repos/<USUARIO>/<REPO>/dispatches` (sustituye ambos marcadores).
    - Nombre `github_dispatch_pat`, valor de un fine-grained Personal Access Token limitado al repositorio, con permiso **Contents: Read and write**. GitHub requiere este permiso para `repository_dispatch`.
    No incluyas el PAT en el SQL, el frontend, el repositorio ni los logs.
-4. Verifica que la extensión `pg_net` esté habilitada. El SQL la crea si no existe; Supabase Vault debe estar habilitado en el proyecto.
+5. Verifica que la extensión `pg_net` esté habilitada. El SQL la crea si no existe; Supabase Vault debe estar habilitado en el proyecto.
+
+La aplicación obtiene `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` desde `.env.local` en desarrollo. Copia `.env.example` como plantilla; `.env.local` está excluido de Git. La clave publishable es apta para el frontend cuando RLS está habilitado; las claves secretas nunca deben configurarse como variables `VITE_*`.
+
+## Publicación en GitHub Pages
+
+El workflow `.github/workflows/deploy-pages.yml` construye la aplicación con Node.js 24 y publica `dist` en `https://dvorak3.github.io/ingleseando/`. En **Settings → Secrets and variables → Actions → Variables**, configura:
+
+- `VITE_SUPABASE_URL`: URL del proyecto Supabase.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: clave publishable del proyecto.
+
+En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions** como fuente. Después de subir el workflow a `main`, cada push a esa rama publica el sitio. El workflow falla claramente si faltan las variables. No configures `service_role` como variable del frontend.
+
+GitHub Pages solo sirve contenido estático; no ejecuta el endpoint `/api/push`. Las notificaciones Push requieren que ese endpoint siga desplegado en un Worker compatible.
 
 ## Webhook de Supabase → GitHub
 

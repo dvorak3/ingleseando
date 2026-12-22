@@ -8,10 +8,16 @@
   "theme_color": "#f3f2ee",
   "icons": [
     {
-      "src": "./icons/ingleseando.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icons/ingleseando-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icons/ingleseando-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

@@ -4,7 +4,7 @@
  * Persistencia local del progreso y sincronización explícita con Supabase.
  */
 
-import { SUPABASE_KEY, SUPABASE_URL, supabaseClient } from "./supabase.js";
+import { SUPABASE_KEY, SUPABASE_URL, asegurarSesionAnonima, supabaseClient } from "./supabase.js";
 import { CLAVE_PROGRESO_LOCAL } from "./actividad-local.js";
 
 /**
@@ -15,7 +15,6 @@ import { CLAVE_PROGRESO_LOCAL } from "./actividad-local.js";
 const STORAGE_KEY = CLAVE_PROGRESO_LOCAL;
 const STORAGE_SYNC_KEY = "progreso_tests_ultima_sincronizacion";
 const STORAGE_PENDING_KEY = "progreso_tests_pendiente";
-const USER_ROW_ID = "mi_progreso";
 let fusionarProgresoConfigurado = null;
 
 /**
@@ -37,6 +36,7 @@ function configurarFusionProgreso(fusionar) {
  */
 function crearAlmacenLocal({
   getSupabaseClient = () => supabaseClient,
+  getSesion = () => asegurarSesionAnonima(getSupabaseClient()),
   getLocalStorage = () => globalThis.localStorage,
   getFetch = () => globalThis.fetch,
   getNow = () => Date.now(),
@@ -164,10 +164,13 @@ function crearAlmacenLocal({
    * @throws {Error} Si falla la consulta remota.
    */
   async function consultarMarcaNube() {
+    const sesion = await getSesion();
+    const userId = sesion?.user?.id;
+    if (!userId) throw new Error("No se pudo determinar el usuario de Supabase.");
     const { data, error } = await getSupabaseClient()
       .from("progreso")
       .select("updated_at")
-      .eq("id", USER_ROW_ID)
+      .eq("user_id", userId)
       .maybeSingle();
     if (error) throw error;
     return data ? data.updated_at : null;
@@ -179,10 +182,13 @@ function crearAlmacenLocal({
    * @throws {Error} Si falla la descarga.
    */
   async function descargarFilaNube() {
+    const sesion = await getSesion();
+    const userId = sesion?.user?.id;
+    if (!userId) throw new Error("No se pudo determinar el usuario de Supabase.");
     const { data, error } = await getSupabaseClient()
       .from("progreso")
       .select("datos, updated_at")
-      .eq("id", USER_ROW_ID)
+      .eq("user_id", userId)
       .maybeSingle();
     if (error) throw error;
     return data;
@@ -254,12 +260,11 @@ function crearAlmacenLocal({
    * @throws {Error} Si no hay sesión o falla su lectura.
    */
   async function obtenerSesion() {
-    const { data, error } = await getSupabaseClient().auth.getSession();
-    if (error) throw error;
-    if (!data || !data.session || !data.session.access_token) {
+    const sesion = await getSesion();
+    if (!sesion?.access_token || !sesion?.user?.id) {
       throw new Error("No hay sesión autenticada para subir el progreso.");
     }
-    return data.session;
+    return sesion;
   }
 
   /**
@@ -270,19 +275,19 @@ function crearAlmacenLocal({
    * @returns {Promise<void>}
    * @throws {Error} Si el servidor rechaza la petición.
    */
-  async function subirConKeepalive(progreso, marca, accessToken) {
+  async function subirConKeepalive(progreso, marca, sesion) {
     const respuesta = await getFetch()(
-      `${SUPABASE_URL}/rest/v1/progreso?on_conflict=id`,
+      `${SUPABASE_URL}/rest/v1/progreso?on_conflict=user_id`,
       {
         method: "POST",
         headers: {
           apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${accessToken}`,
+          Authorization: `Bearer ${sesion.access_token}`,
           "Content-Type": "application/json",
           Prefer: "resolution=merge-duplicates,return=minimal"
         },
         body: JSON.stringify({
-          id: USER_ROW_ID,
+          user_id: sesion.user.id,
           datos: progreso,
           updated_at: marca
         }),
@@ -305,14 +310,15 @@ function crearAlmacenLocal({
   async function subir(progreso, keepalive, marca) {
     if (keepalive) {
       const sesion = await obtenerSesion();
-      await subirConKeepalive(progreso, marca, sesion.access_token);
+      await subirConKeepalive(progreso, marca, sesion);
       return;
     }
 
+    const sesion = await obtenerSesion();
     const { error } = await getSupabaseClient()
       .from("progreso")
       .upsert({
-        id: USER_ROW_ID,
+        user_id: sesion.user.id,
         datos: progreso,
         updated_at: marca
       });
@@ -500,7 +506,6 @@ export {
   STORAGE_KEY,
   STORAGE_SYNC_KEY,
   STORAGE_PENDING_KEY,
-  USER_ROW_ID,
   crearAlmacenLocal,
   configurarFusionProgreso,
   obtenerProgreso,

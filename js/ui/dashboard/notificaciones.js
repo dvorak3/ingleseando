@@ -50,7 +50,6 @@ async function inicializarAviso() {
   try {
     if (await servicio.tieneSuscripcion()) {
       aviso.hidden = true;
-      await servicio.sincronizarActividad();
       return;
     }
 

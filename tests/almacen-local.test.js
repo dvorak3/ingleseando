@@ -4,6 +4,7 @@ import test from "node:test";
 
 const require = createRequire(import.meta.url);
 globalThis.WebSocket = require("ws");
+const USER_ID = "usuario-test";
 const {
   crearAlmacenLocal,
   STORAGE_KEY,
@@ -46,16 +47,23 @@ function crearEventos() {
 
 function crearCliente({
   fila = null,
+  sesion = { access_token: "token-test", user: { id: USER_ID } },
   erroresSubida = [],
   alFallarSubida = () => {},
   antesDeSubir = async () => {}
 } = {}) {
   const consultas = [];
   const subidas = [];
+  let iniciosAnonimos = 0;
   const cliente = {
     auth: {
       async getSession() {
-        return { data: { session: { access_token: "token-test" } }, error: null };
+        return { data: { session: sesion }, error: null };
+      },
+      async signInAnonymously() {
+        iniciosAnonimos += 1;
+        sesion = { access_token: "token-test", user: { id: USER_ID } };
+        return { data: { session: sesion }, error: null };
       }
     },
     from(tabla) {
@@ -67,8 +75,8 @@ function crearCliente({
         },
         eq(columna, valor) {
           assert.equal(tabla, "progreso");
-          assert.equal(columna, "id");
-          assert.equal(valor, "mi_progreso");
+          assert.equal(columna, "user_id");
+          assert.equal(valor, USER_ID);
           return this;
         },
         async maybeSingle() {
@@ -98,6 +106,7 @@ function crearCliente({
     cliente,
     consultas,
     subidas,
+    obtenerIniciosAnonimos: () => iniciosAnonimos,
     obtenerFila: () => fila,
     reemplazarFila: (nuevaFila) => {
       fila = nuevaFila;
@@ -108,6 +117,7 @@ function crearCliente({
 function crearPrueba({
   datosLocales = {},
   filaNube = null,
+  sesionInicial,
   erroresSubida = [],
   alFallarSubida,
   antesDeSubir,
@@ -115,7 +125,15 @@ function crearPrueba({
 } = {}) {
   const almacen = crearAlmacenMemoria(datosLocales);
   const reloj = crearReloj();
-  const nube = crearCliente({ fila: filaNube, erroresSubida, alFallarSubida, antesDeSubir });
+  const nube = crearCliente({
+    fila: filaNube,
+    sesion: sesionInicial === undefined
+      ? { access_token: "token-test", user: { id: USER_ID } }
+      : sesionInicial,
+    erroresSubida,
+    alFallarSubida,
+    antesDeSubir
+  });
   const ventana = crearEventos();
   const solicitudesKeepalive = [];
   const errores = [];
@@ -166,6 +184,7 @@ test("esperarGuardadoProgreso sincroniza los cambios locales pendientes", async 
 
   assert.equal(await prueba.api.esperarGuardadoProgreso(), true);
   assert.equal(prueba.nube.subidas.length, 1);
+  assert.equal(prueba.nube.subidas[0].user_id, USER_ID);
 });
 
 test("una marca local pendiente se reintenta tras recrear el almacenamiento", async () => {
@@ -232,7 +251,10 @@ test("pagehide sincroniza los cambios locales pendientes con keepalive", async (
 
   assert.equal(prueba.solicitudesKeepalive.length, 1);
   assert.equal(prueba.solicitudesKeepalive[0].opciones.keepalive, true);
-  assert.equal(JSON.parse(prueba.solicitudesKeepalive[0].opciones.body).datos.valor, "local");
+  const cuerpo = JSON.parse(prueba.solicitudesKeepalive[0].opciones.body);
+  assert.equal(cuerpo.user_id, USER_ID);
+  assert.equal(cuerpo.datos.valor, "local");
+  assert.match(prueba.solicitudesKeepalive[0].url, /on_conflict=user_id$/);
 });
 
 test("sin progreso local descarga y guarda el documento remoto", async () => {
@@ -247,6 +269,15 @@ test("sin progreso local descarga y guarda el documento remoto", async () => {
   assert.deepEqual(prueba.nube.consultas, ["datos, updated_at"]);
   assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), fila.datos);
   assert.equal(prueba.almacen.getItem(STORAGE_SYNC_KEY), fila.updated_at);
+});
+
+test("sin sesión crea una identidad anónima y usa su UID para leer el progreso", async () => {
+  const prueba = crearPrueba({ sesionInicial: null });
+
+  await prueba.api.sincronizarDesdeNube();
+
+  assert.equal(prueba.nube.obtenerIniciosAnonimos(), 1);
+  assert.deepEqual(prueba.nube.consultas, ["datos, updated_at"]);
 });
 
 test("una marca remota más reciente descarga y fusiona las notas", async () => {

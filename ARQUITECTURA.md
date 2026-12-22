@@ -4,8 +4,8 @@
 
 - **datos** (`js/datos/`): modelos, tipos y normalización de estructuras del dominio.
 - **motor** (`js/motor/`): reglas de dominio deterministas; fechas, SRS, examen, mazo y estadísticas.
-- **infra** (`js/infra/`): persistencia local, Supabase y carga de tests remotos.
-- **servicios** (`js/servicios/`): coordina casos de uso entre motor, datos e infraestructura.
+- **infra** (`js/infra/`): persistencia local, Supabase, carga de tests remotos y transporte Push.
+- **servicios** (`js/servicios/`): coordina casos de uso entre motor, datos e infraestructura, incluidas las notificaciones.
 - **ui** (`js/ui/`): componentes de presentación e interacción con el DOM.
 - Las raíces de composición son `js/index.js`, `js/test_engine.js` y `js/test-mode.js`; son los únicos `.js` permitidos directamente en `js/` y están exentos de las reglas de imports.
 
@@ -37,15 +37,16 @@ Regla general: **ui → servicios → motor/infra → datos**. `motor` e `infra`
 - `js/`: `index.js`, `test_engine.js`, `test-mode.js`.
 - `js/datos/`: `config-anki`, `config-repaso`, `estado-tarjeta`, `parche-pregunta`, `pregunta`, `resultado-test`, `sesion-repaso`, `tarjeta`, `tipos`.
 - `js/motor/`: `azar`, `categorias`, `cola-repaso`, `estadisticas`, `examen`, `fechas`, `mazo`, `parches`, `racha`, `resultados`, `srs`.
-- `js/infra/`: `almacen-local`, `fsrs`, `supabase`, `tests-remotos`.
-- `js/servicios/`: `flags`, `mazo`, `notas`, `parches`, `progreso`, `revision`.
-- `js/ui/comun/`: `dom`, `formato`, `transiciones`; `js/ui/correccion/`: `modal-correccion`.
-- `js/ui/dashboard/`: `copia-seguridad`, `grafica`, `modal-anki`, `paneles`, `tabla`, `temas`.
+- `js/infra/`: `actividad-local`, `almacen-local`, `fsrs`, `notificaciones-push`, `supabase`, `tests-remotos`.
+- `js/servicios/`: `flags`, `mazo`, `notas`, `notificaciones`, `parches`, `progreso`, `revision`.
+- `js/ui/comun/`: `actividad-notificaciones`, `dom`, `formato`, `transiciones`; `js/ui/correccion/`: `modal-correccion`.
+- `js/ui/dashboard/`: `copia-seguridad`, `grafica`, `modal-anki`, `notificaciones`, `paneles`, `tabla`, `temas`.
 - `js/ui/test/`: `examen`, `plantillas`, `presentacion`, `repaso`, `repaso-vistas`, `repaso-flujo`, `temporizador`.
 - `scripts/`: `aplicar_flags`, `copy-static-assets`, `correcciones`, `mensaje_commit`, `generar_test.py`, `procesar_capturas.py`.
 - `tests/`: `call_graph`, `capas`, `categorias`, `cola-repaso`, `correcciones`, `datos`, `dom`, `estadisticas`, `estructuras`, `examen`, `fechas`, `flags`, `formato`, `mazo`, `mensaje_commit`, `parches`, `plantillas`, `progreso-puro`, `proyecto`, `sesion-repaso`, `srs` (`*.test.js`).
 - `tools/`: `comprobar-capas`, `generate-call-graph`.
 - `e2e/`: `01-persistencia`, `02-dashboard`, `03-grafica`, `04-modo-examen`, `05-modo-repaso-srs`, `06-parches` (`*.spec.js`), `fixtures`, `helpers` (`*.js`).
+- `workers/push/`: API de suscripciones, reglas de envío programado y notificaciones Web Push.
 
 Decisión de cierre: se conserva la composición existente y solo se reubica `transiciones.js` en `js/ui/comun/`.
 

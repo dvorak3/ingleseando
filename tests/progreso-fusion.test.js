@@ -41,6 +41,10 @@ test("la sincronización conserva notas y resultados locales más recientes", as
   globalThis.localStorage = storage;
 
   const { supabaseClient } = await import("../js/infra/supabase.js");
+  supabaseClient.auth.getSession = async () => ({
+    data: { session: { access_token: "test-token", user: { id: "usuario-test" } } },
+    error: null
+  });
   const filaRemota = {
     updated_at: "2026-12-02T13:00:00.000Z",
     datos: {
