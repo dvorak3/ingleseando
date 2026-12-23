@@ -7,7 +7,13 @@
 import { el, prefiereMovimientoReducido } from '../comun/dom.js';
 import { etiquetaIntervalo, fechaCortaISO, fmtSeg } from '../comun/formato.js';
 import { ICONO_BANDERA, ICONO_CHECK, ICONO_ASPA, NIVELES } from './presentacion.js';
-import { botonHTML, crearMarkupCarga, plantillaResultado, plantillaTarjeta } from './plantillas.js';
+import {
+  botonHTML,
+  crearMarkupCarga,
+  plantillaResultado,
+  plantillaTarjeta,
+  plantillaTarjetaOxford
+} from './plantillas.js';
 import { crearControlNota } from './notas.js';
 import { guardarNotaTarjeta } from '../../servicios/notas.js';
 
@@ -23,6 +29,7 @@ export function crearRepasoVistas(deps) {
     obtenerParchePregunta, getSeleccionarOpcion, getCalificar,
     calcularReferencia, previsualizarIntervalosTarjeta, hoyISO, sumarDiasISO
   } = deps;
+  let audioActivo = null;
 
   /**
    * Sugiere un nivel de confianza a partir de acierto y duración, sin calificar automáticamente.
@@ -143,6 +150,10 @@ export function crearRepasoVistas(deps) {
    * @returns {void}
    */
   function pintarTarjeta() {
+    if (audioActivo) {
+      audioActivo.pause();
+      audioActivo = null;
+    }
     const sesion = getSesion();
     const stage = el('repasoStage');
     const tarjeta = obtenerTarjetas()[estadoTarjeta.claveActual];
@@ -154,22 +165,58 @@ export function crearRepasoVistas(deps) {
     const categoria = tarjeta.categoria
       || (typeof categoriaDePregunta === 'function' ? categoriaDePregunta(estadoTarjeta.pregActual) : '');
 
-    stage.innerHTML = plantillaTarjeta({
-      imagenSrc,
-      repeticion,
-      refTest,
-      refPregunta,
-      categoria,
-      madurez: tarjeta.madurez,
-      textoPregunta: estadoTarjeta.pregActual.texto,
-      opciones: estadoTarjeta.pregActual.opciones,
-      ordenVisual: estadoTarjeta.ordenVisual,
-      numOpciones: estadoTarjeta.numOpciones
-    });
+    if (estadoTarjeta.pregActual.deckId === 'oxford3000') {
+      stage.innerHTML = plantillaTarjetaOxford({
+        tarjeta: estadoTarjeta.pregActual,
+        madurez: tarjeta.madurez,
+        repeticion
+      });
+      stage.querySelector('#oxfordMostrarRespuesta')
+        .addEventListener('click', () => getSeleccionarOpcion()(0));
+      stage.querySelectorAll('.oxford-audio').forEach((boton) => {
+        boton.addEventListener('click', () => reproducirAudioOxford(boton));
+      });
+    } else {
+      stage.innerHTML = plantillaTarjeta({
+        imagenSrc,
+        repeticion,
+        refTest,
+        refPregunta,
+        categoria,
+        madurez: tarjeta.madurez,
+        textoPregunta: estadoTarjeta.pregActual.texto,
+        opciones: estadoTarjeta.pregActual.opciones,
+        ordenVisual: estadoTarjeta.ordenVisual,
+        numOpciones: estadoTarjeta.numOpciones
+      });
 
-    stage.querySelectorAll('.opcion--tarjeta').forEach((btn) => {
-      btn.addEventListener('click', () => getSeleccionarOpcion()(Number(btn.dataset.op)));
-    });
+      stage.querySelectorAll('.opcion--tarjeta').forEach((btn) => {
+        btn.addEventListener('click', () => getSeleccionarOpcion()(Number(btn.dataset.op)));
+      });
+    }
+  }
+
+  function reproducirAudioOxford(boton) {
+    const estadoAudio = el('oxfordAudioEstado');
+    if (estadoAudio) estadoAudio.textContent = '';
+    if (audioActivo) {
+      audioActivo.pause();
+      audioActivo.currentTime = 0;
+    }
+    const audio = new Audio(new URL(boton.dataset.oxfordAudio, window.location.href));
+    audioActivo = audio;
+    audio.addEventListener('error', () => {
+      const error = audio.error;
+      console.error('No se pudo cargar un audio de Oxford 3000:', error);
+      if (estadoAudio) estadoAudio.textContent = 'No se pudo cargar este audio.';
+    }, { once: true });
+    const reproduccion = audio.play();
+    if (reproduccion && typeof reproduccion.catch === 'function') {
+      reproduccion.catch((error) => {
+        console.error('No se pudo reproducir un audio de Oxford 3000:', error);
+        if (estadoAudio) estadoAudio.textContent = 'No se pudo reproducir este audio.';
+      });
+    }
   }
 
   /**
@@ -196,8 +243,17 @@ export function crearRepasoVistas(deps) {
     const correcta = estadoTarjeta.correctaVisual;
     const acierto = estadoTarjeta.aciertoActual;
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
-    const sug = sugerirConfianza(acierto, estadoTarjeta.tiempoActual, estadoTarjeta.tiemposPrevios, tarjetaAntes.tiempoMedioSeg);
+    const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
+    const sug = esOxford
+      ? { nivel: 'medium', texto: 'Elige la dificultad que mejor refleje cuánto recordabas.' }
+      : sugerirConfianza(acierto, estadoTarjeta.tiempoActual, estadoTarjeta.tiemposPrevios, tarjetaAntes.tiempoMedioSeg);
     estadoTarjeta.nivelSugerido = sug.nivel;
+    if (esOxford) {
+      const respuesta = el('oxfordRespuesta');
+      const botonMostrar = el('oxfordMostrarRespuesta');
+      if (respuesta) respuesta.hidden = false;
+      if (botonMostrar) botonMostrar.hidden = true;
+    }
 
     cont.querySelectorAll('.opcion--tarjeta').forEach((btn, idx) => {
       btn.classList.add('opcion--bloqueada');
@@ -240,7 +296,8 @@ export function crearRepasoVistas(deps) {
       acierto,
       nivelSugerido: sug.nivel,
       textoSugerencia: sug.texto,
-      botonesHTML: botones
+      botonesHTML: botones,
+      esVocabulario: esOxford
     });
     if (falloPrevisualizacion) {
       const aviso = document.createElement('p');

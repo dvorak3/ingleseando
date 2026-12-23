@@ -5,7 +5,7 @@
 - **datos** (`js/datos/`): modelos, tipos y normalización de estructuras del dominio.
 - **motor** (`js/motor/`): reglas de dominio deterministas; fechas, SRS, examen, mazo y estadísticas.
 - **infra** (`js/infra/`): persistencia local, Supabase, carga de tests remotos y transporte Push.
-- **servicios** (`js/servicios/`): coordina casos de uso entre motor, datos e infraestructura, incluidas las notificaciones.
+- **servicios** (`js/servicios/`): coordina casos de uso entre motor, datos e infraestructura, incluidos Oxford 3000 y las notificaciones.
 - **ui** (`js/ui/`): componentes de presentación e interacción con el DOM.
 - Las raíces de composición son `js/index.js`, `js/test_engine.js` y `js/test-mode.js`; son los únicos `.js` permitidos directamente en `js/` y están exentos de las reglas de imports.
 
@@ -38,7 +38,7 @@ Regla general: **ui → servicios → motor/infra → datos**. `motor` e `infra`
 - `js/datos/`: `config-anki`, `config-repaso`, `estado-tarjeta`, `parche-pregunta`, `pregunta`, `resultado-test`, `sesion-repaso`, `tarjeta`, `tipos`.
 - `js/motor/`: `azar`, `categorias`, `cola-repaso`, `estadisticas`, `examen`, `fechas`, `mazo`, `parches`, `racha`, `resultados`, `srs`.
 - `js/infra/`: `actividad-local`, `almacen-local`, `fsrs`, `notificaciones-push`, `supabase`, `tests-remotos`.
-- `js/servicios/`: `flags`, `mazo`, `notas`, `notificaciones`, `parches`, `progreso`, `revision`.
+- `js/servicios/`: `flags`, `mazo`, `mazo-oxford`, `notas`, `notificaciones`, `parches`, `progreso`, `revision`.
 - `js/ui/comun/`: `actividad-notificaciones`, `dom`, `formato`, `transiciones`; `js/ui/correccion/`: `modal-correccion`.
 - `js/ui/dashboard/`: `copia-seguridad`, `grafica`, `modal-anki`, `notificaciones`, `paneles`, `tabla`, `temas`.
 - `js/ui/test/`: `examen`, `plantillas`, `presentacion`, `repaso`, `repaso-vistas`, `repaso-flujo`, `temporizador`.

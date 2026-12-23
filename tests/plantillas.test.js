@@ -8,7 +8,8 @@ import {
   plantillaFinal,
   plantillaResultado,
   plantillaResumenBloque,
-  plantillaTarjeta
+  plantillaTarjeta,
+  plantillaTarjetaOxford
 } from '../js/ui/test/plantillas.js';
 
 function salidaAnteriorBoton(n, textoIntervalo, fecha, nivelSugerido) {
@@ -185,6 +186,33 @@ test('plantillaTarjeta mantiene el HTML anterior en ambos casos', () => {
   for (const datos of casos) {
     assert.equal(plantillaTarjeta(datos), salidaAnteriorTarjeta(datos));
   }
+});
+
+test('plantillaTarjetaOxford muestra la respuesta y escapa sus datos y audios', () => {
+  const html = plantillaTarjetaOxford({
+    tarjeta: {
+      level: 'A1',
+      word: 'apple <script>',
+      translation: 'manzana & pera',
+      partOfSpeech: 'noun',
+      definition: 'A fruit\nFresh and sweet',
+      irregularForms: '',
+      sentence: 'I ate an apple.',
+      audio: {
+        word: ['audio/oxford3000/apple.mp3'],
+        sentence: ['audio/oxford3000/example.mp3']
+      }
+    },
+    madurez: 'nueva',
+    repeticion: ''
+  });
+
+  assert.match(html, /Oxford 3000/);
+  assert.match(html, /apple &lt;script&gt;/);
+  assert.match(html, /manzana &amp; pera/);
+  assert.match(html, /id="oxfordMostrarRespuesta"/);
+  assert.match(html, /data-oxford-audio="audio\/oxford3000\/apple\.mp3"/);
+  assert.doesNotMatch(html, /<script>/);
 });
 
 test('plantillaResultado mantiene el HTML anterior en ambos casos', () => {

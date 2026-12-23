@@ -1,6 +1,6 @@
-# Formato de los decks de preguntas
+# Formato de los decks
 
-## Formato que admite actualmente la aplicación
+## Tests de opción múltiple
 
 El cargador usa archivos JSON `data/test_NNN.json`. Cada archivo puede ser un
 array de preguntas o un objeto que contenga una propiedad `preguntas` con ese
@@ -33,12 +33,41 @@ Ejemplo mínimo:
 ```
 
 `correcta` empieza en `0`: en el ejemplo la respuesta válida es la segunda
-opción. Para iniciar el deck de gramática incluido, la tarjeta del inicio abre
-`test.html?id=91&modo=repaso`. El modo de repaso inteligente limita la cola a ese
-deck, muestra la corrección al seleccionar una respuesta y pide calificarla para
-programar la siguiente revisión.
+opción. El modo de repaso inteligente limita la cola al test seleccionado,
+muestra la corrección al responder y pide calificarla para programar la
+siguiente revisión.
 
-Los decks 1–90 siguen siendo los tests publicados del proyecto anterior. El
-deck 91 es el primer contenido de inglés y reutiliza su formato y el motor de
-preguntas existente; todavía no hay un catálogo genérico de decks independientes
-del sistema de tests.
+## Mazo de vocabulario Oxford 3000
+
+Oxford usa un formato de tarjetas independiente de los tests de opción múltiple.
+El archivo de publicación es `data/oxford3000.json`; la UI lo carga con
+`deck=oxford3000` en el mismo modo de repaso Anki. Cada tarjeta incluye `word`,
+`translation`, `definition`, `partOfSpeech`, `irregularForms`, `sentence`,
+`level` (`A1`, `A2`, `B1` o `B2`) y las rutas de audio opcionales en `audio`.
+
+El botón Oxford 3000 del inicio abre `test.html?modo=repaso&deck=oxford3000`.
+El usuario empieza en A1. A2, B1 y B2 se habilitan sucesivamente cuando al menos
+el 90 % del nivel anterior está marcado como maduro en FSRS. La tarjeta primero
+muestra la palabra; «Mostrar respuesta» revela traducción, definición y ejemplo.
+Después se califica el recuerdo con los botones Anki habituales.
+
+El APKG de origen es el mazo propio aportado para esta integración. El nivel CEFR
+se asigna a partir del `cefrj-vocabulary-profile-1.5.csv` proporcionado, buscando
+headword y categoría gramatical; para coincidencias ambiguas se usa el nivel más
+temprano y las palabras sin coincidencia se asignan a B2. El perfil CEFR-J
+Vocabulary Profile v1.5 está bajo CC BY-SA 4.0
+([licencia](https://creativecommons.org/licenses/by-sa/4.0/)); los datos de
+atribución y licencia también se incluyen en el JSON generado.
+El importador ordena las tarjetas por nivel A1→A2→B1→B2 y conserva el orden
+original dentro de cada nivel.
+
+Para regenerar el JSON y copiar los audios desde los archivos fuente ubicados en
+la raíz del proyecto:
+
+```sh
+python3 scripts/import_oxford3000.py
+```
+
+Los audios se escriben en `public/audio/oxford3000/` para que Vite los sirva
+como recursos estáticos. El mazo JSON y esos archivos son los datos de ejecución;
+el APKG y el CSV son solo entradas del importador.

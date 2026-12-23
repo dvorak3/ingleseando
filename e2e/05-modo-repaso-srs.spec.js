@@ -44,29 +44,39 @@ test('inicializa el mazo desde los JSON locales al abrir el modo repaso', async 
   expect(mazo._tarjetas['001_01']).toBeDefined();
 });
 
-test('el deck Gramática usa Anki, limita la cola a sus preguntas y solicita dificultad', async ({ page, app }) => {
+test('Oxford 3000 abre desde Gramática, empieza en A1, reproduce audio y usa calificación Anki', async ({ page, app }) => {
   const hoy = localDate();
-  const tarjetaNueva = (testId, categoria) => ({
-    testId, preguntaIdx: 0, madurez: 'nueva', fallos: 0,
-    aciertosSeguidos: 0, intervaloDias: 0, proximaRevision: hoy, categoria
-  });
   await app.seedProgress({
     _meta: { ankiInicializado: true, fechaExamen: localDate(30) },
     _tarjetas: {
-      '091_01': tarjetaNueva(91, 'Gramática'),
-      '001_01': tarjetaNueva(1, 'Velocidad')
+      '001_01': {
+        testId: 1, preguntaIdx: 0, madurez: 'nueva', fallos: 0,
+        aciertosSeguidos: 0, intervaloDias: 0, proximaRevision: hoy, categoria: 'Velocidad'
+      }
     }
   }, { anki_sync_tests: '1' });
 
   await page.goto('index.html');
-  await page.getByRole('link', { name: 'Practicar Gramática' }).click();
-  await expect(page).toHaveURL(/test\.html\?id=91&modo=repaso/);
-  await expect(page.locator('#repasoContador')).toHaveText('1 / 1');
-  await expect(page.locator('.repaso-enunciado')).toContainText('She ___ to work by train every day.');
+  await page.getByRole('link', { name: 'Practicar Oxford 3000' }).click();
+  await expect(page).toHaveURL(/test\.html\?modo=repaso&deck=oxford3000/);
+  await expect(page.locator('.repaso-contexto')).toContainText('Oxford 3000');
+  await expect(page.locator('.repaso-contexto')).toContainText('A1');
+  await expect(page.locator('.repaso-contexto')).not.toContainText(/A2|B1|B2/);
 
-  await page.locator('.opcion--tarjeta').first().click();
+  const respuestaAudio = page.waitForResponse((response) =>
+    response.url().includes('/audio/oxford3000/') && response.status() < 400
+  );
+  await page.getByRole('button', { name: 'Escuchar palabra' }).click();
+  await respuestaAudio;
+  await page.getByRole('button', { name: 'Mostrar respuesta' }).click();
+  await expect(page.locator('#oxfordRespuesta')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="again"]')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="medium"]')).toBeVisible();
+  await page.locator('.repaso-btn-confianza[data-nivel="medium"]').click();
+  await expect.poll(() => page.evaluate(() => {
+    const tarjetas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
+    return Object.values(tarjetas).some((tarjeta) => tarjeta.testId === 92 && tarjeta.revisiones === 1);
+  })).toBe(true);
 });
 
 test('la práctica por tema respeta el cooldown y no reencola Again antes de tiempo', async ({ page, app }) => {

@@ -31,6 +31,11 @@ import {
   obtenerColaPorTema,
   previsualizarIntervalosTarjeta
 } from './servicios/revision.js';
+import {
+  OXFORD_TEST_ID,
+  inicializarMazoOxford3000,
+  obtenerProgresoDesbloqueoOxford
+} from './servicios/mazo-oxford.js';
 import { claveTarjeta } from './datos/tarjeta.js';
 import { preguntasDeDatosTest } from './datos/pregunta.js';
 import { hoyISO, sumarDiasISO } from './motor/fechas.js';
@@ -88,8 +93,9 @@ import { crearRepaso } from './ui/test/repaso.js';
   const params = new URLSearchParams(window.location.search);
   const modoParam = params.get('modo');
   const MODO = ['estudio', 'repaso', 'falladas', 'tema'].includes(modoParam) ? modoParam : 'examen';
+  const DECK_ID = params.get('deck') === 'oxford3000' ? 'oxford3000' : null;
   const TEMA_ID = params.get('tema');
-  const BANDERA_VISIBLE = ['repaso', 'falladas', 'tema'].includes(modoParam);
+  const BANDERA_VISIBLE = !DECK_ID && ['repaso', 'falladas', 'tema'].includes(modoParam);
 
   /** @type {?number} Identificador del test abierto, también expuesto para la interfaz. */
   window.TEST_ID = null;
@@ -274,7 +280,7 @@ import { crearRepaso } from './ui/test/repaso.js';
     return n >= 1 ? n : null;
   }
 
-  const ID_TEST_REPASO = MODO === 'repaso' ? obtenerIdTest() : null;
+  const ID_TEST_REPASO = MODO === 'repaso' && !DECK_ID ? obtenerIdTest() : null;
 
   // Usa el cargador compartido: prueba data/test_070.json y luego data/test_70.json
   /**
@@ -302,10 +308,12 @@ import { crearRepaso } from './ui/test/repaso.js';
   });
 
   const iniciarRepaso = crearRepaso({
-    MODO, TEMA_ID, TEST_ID_REPASO: ID_TEST_REPASO, BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
+    MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO: ID_TEST_REPASO, OXFORD_TEST_ID,
+    BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
     sincronizacionInicial, mensajeErrorSincronizacion, modalCorreccion,
     asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki,
+    inicializarMazoOxford3000, obtenerProgresoDesbloqueoOxford,
     categoriaDePregunta, obtenerParchePregunta, previsualizarIntervalosTarjeta,
     hoyISO, sumarDiasISO, registrarActividadRepasoInteligente,
     getUltimaSincronizacionOk: () => ultimaSincronizacionOk,

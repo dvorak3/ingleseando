@@ -244,6 +244,7 @@ function muestrearPonderado(candidatas, cantidad, pesoBase, testPrevio, maxNueva
  * Construye la cola de hoy considerando vencimientos, configuración, cuotas y categorías débiles.
  * Si se indica un test, calcula la cola solo con sus tarjetas.
  * @param {?number} [testId=null] Limita la cola al test indicado.
+ * @param {string[]|null} [categorias=null] Limita la cola a las categorías indicadas.
  * @returns {Object} Cola de tarjetas y resumen de madurez, cuota y días hasta el examen.
  * @mermaid
  * ```mermaid
@@ -255,7 +256,7 @@ function muestrearPonderado(candidatas, cantidad, pesoBase, testPrevio, maxNueva
  *   E --> F[Devolver cola y estadísticas]
  * ```
  */
-function obtenerColaRepasoHoy(testId = null) {
+function obtenerColaRepasoHoy(testId = null, categorias = null) {
   const ahora = new Date();
   const hoy = hoyISO(ahora);
   const diasRestantes = calcularDiasHastaExamen();
@@ -264,9 +265,12 @@ function obtenerColaRepasoHoy(testId = null) {
   const entradas = testId === null
     ? todasLasEntradas
     : todasLasEntradas.filter((tarjeta) => Number(tarjeta.testId) === testId);
-  const estadisticas = calcularEstadisticasCategorias(entradas);
+  const entradasFiltradas = categorias === null
+    ? entradas
+    : entradas.filter((tarjeta) => categorias.includes(tarjeta.categoria));
+  const estadisticas = calcularEstadisticasCategorias(entradasFiltradas);
   return calcularColaRepasoHoy(
-    entradas, config, diasRestantes, hoy, estadisticas, Math.random, ahora.toISOString()
+    entradasFiltradas, config, diasRestantes, hoy, estadisticas, Math.random, ahora.toISOString()
   );
 }
 

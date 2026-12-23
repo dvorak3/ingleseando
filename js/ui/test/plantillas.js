@@ -69,15 +69,71 @@ export function plantillaTarjeta({
 }
 
 /**
+ * Construye una tarjeta Oxford con anverso, respuesta y audios.
+ * @param {Object} datos Datos léxicos de la tarjeta y su estado Anki.
+ * @returns {string} Fragmento HTML de la tarjeta.
+ */
+export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
+  const audioPalabra = tarjeta.audio?.word?.[0];
+  const audioEjemplo = tarjeta.audio?.sentence?.[0];
+  const botonAudio = (ruta, etiqueta) => ruta
+    ? `<button type="button" class="btn btn--suave oxford-audio" data-oxford-audio="${escaparHTML(ruta)}">${etiqueta}</button>`
+    : "";
+  const detalle = (etiqueta, valor) => valor
+    ? `<div class="oxford-detalle"><dt>${etiqueta}</dt><dd>${escaparHTML(valor)}</dd></div>`
+    : "";
+
+  return `
+        <article class="repaso-tarjeta oxford-tarjeta" id="repasoTarjeta">
+          <div class="repaso-contexto">
+            <span class="repaso-contexto-izq"><span>Oxford 3000</span><span class="badge badge--neutro badge--sm">${escaparHTML(tarjeta.level)}</span></span>
+            <span class="repaso-contexto-der">
+              ${repeticion}
+              <span class="badge badge--mayus madurez-${escaparHTML(madurez)} optical-right">${ETIQUETA_MADUREZ[madurez] || escaparHTML(madurez)}</span>
+            </span>
+          </div>
+          <div class="repaso-cuerpo">
+            <h2 class="repaso-enunciado">${escaparHTML(tarjeta.word)}</h2>
+            ${botonAudio(audioPalabra, "Escuchar palabra")}
+            <button type="button" class="btn btn--primario oxford-revelar" id="oxfordMostrarRespuesta">Mostrar respuesta</button>
+            <section class="oxford-respuesta" id="oxfordRespuesta" aria-live="polite" hidden>
+              <dl class="oxford-detalles">
+                ${detalle("Traducción", tarjeta.translation)}
+                ${detalle("Categoría gramatical", tarjeta.partOfSpeech)}
+                ${detalle("Definición", tarjeta.definition)}
+                ${detalle("Formas irregulares", tarjeta.irregularForms)}
+                ${detalle("Ejemplo", tarjeta.sentence)}
+              </dl>
+              ${botonAudio(audioEjemplo, "Escuchar ejemplo")}
+            </section>
+            <p class="oxford-audio-estado" id="oxfordAudioEstado" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+        <section class="repaso-confianza" id="repasoConfianza" aria-label="Calificar recuerdo" hidden></section>
+        <p class="repaso-ayuda" id="repasoAyuda">Intenta recordar el significado antes de mostrar la respuesta.</p>
+        <p class="repaso-aviso-nube" id="repasoAvisoNube" hidden>⚠ No se pudo sincronizar con la nube; el avance está guardado en este dispositivo.</p>
+      `;
+}
+
+/**
  * Construye el panel de resultado y calibración de confianza.
  * @param {Object} datos Datos del resultado y los botones ya generados.
  * @returns {string} Marcado del resultado.
  */
-export function plantillaResultado({ acierto, nivelSugerido, textoSugerencia, botonesHTML: botones }) {
+export function plantillaResultado({
+  acierto, nivelSugerido, textoSugerencia, botonesHTML: botones, esVocabulario = false
+}) {
+  const titulo = esVocabulario ? "Califica cuánto recordabas" : "Calibrar confianza";
+  const estado = esVocabulario
+    ? "Respuesta revelada"
+    : acierto ? "¡Correcto!" : "Incorrecta";
+  const claseEstado = esVocabulario
+    ? "badge--neutro"
+    : acierto ? "badge--acierto" : "badge--fallo";
   return `
         <div class="repaso-confianza-cab">
-          <span class="repaso-confianza-titulo">Calibrar confianza</span>
-          <span class="badge ${acierto ? 'badge--acierto' : 'badge--fallo'} optical-right">${acierto ? '¡Correcto!' : 'Incorrecta'}</span>
+          <span class="repaso-confianza-titulo">${titulo}</span>
+          <span class="badge ${claseEstado} optical-right">${estado}</span>
         </div>
         <p class="repaso-sugerencia nivel-${nivelSugerido}">
           <span class="repaso-sugerencia-tag optical-left">Sugerida: ${escaparHTML(ETIQUETA_NIVEL[nivelSugerido])}</span>
@@ -152,14 +208,21 @@ function markupTiempos(tiempos) {
  * @returns {string} Marcado final.
  */
 export function plantillaFinal({
-  modo, testId, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
+  modo, testId, deckId, progresoOxford, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
   falloSincronizacionProgreso, falloSincronizacionFlags, hayMas
 }) {
   const bloqueDebiles = markupCategoriasDebiles(debiles);
   const bloqueTiempos = markupTiempos(tiempos);
-  const urlContinuar = Number.isInteger(testId) && testId > 0
-    ? `test.html?id=${testId}&amp;modo=repaso`
-    : 'test.html?modo=repaso';
+  const urlContinuar = deckId === "oxford3000"
+    ? "test.html?modo=repaso&amp;deck=oxford3000"
+    : Number.isInteger(testId) && testId > 0
+      ? `test.html?id=${testId}&amp;modo=repaso`
+      : 'test.html?modo=repaso';
+  const progresoOxfordHTML = progresoOxford
+    ? progresoOxford.siguienteNivel
+      ? `<p class="repaso-final-sub">Niveles desbloqueados: ${escaparHTML(progresoOxford.nivelesDesbloqueados.join(", "))}. Para desbloquear ${escaparHTML(progresoOxford.siguienteNivel)}, alcanza el ${Math.round(progresoOxford.umbral * 100)} % de madurez en ${escaparHTML(progresoOxford.nivelRequerido)}: ${progresoOxford.maduras}/${progresoOxford.total} tarjetas (${progresoOxford.porcentaje} %).</p>`
+      : '<p class="repaso-final-sub">Has desbloqueado todos los niveles CEFR del mazo Oxford 3000.</p>'
+    : "";
   const detalleAgain = modo === 'tema'
     ? `${contadores.again} respuestas «Again»`
     : `${contadores.again} ${contadores.again === 1 ? 'repetición' : 'repeticiones'} por «Again»`;
@@ -183,7 +246,7 @@ export function plantillaFinal({
             <div class="repaso-resumen-item madurez-madura"><strong>${cola.maduras}</strong><span>Maduras</span></div>
           </div>
           ${bloqueTiempos}
-          ${bloqueDebiles}
+          ${bloqueDebiles}${progresoOxfordHTML ? `\n          ${progresoOxfordHTML}` : ""}
           ${falloSincronizacionProgreso ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudo sincronizar todo el progreso; sigue guardado en este dispositivo.</p>' : ''}
           ${falloSincronizacionFlags ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudieron enviar todas las correcciones; siguen guardadas en este dispositivo.</p>' : ''}
           <p class="repaso-final-sub">${cola.totalMazo} preguntas en seguimiento · examen en ${cola.diasRestantes} ${cola.diasRestantes === 1 ? 'día' : 'días'}</p>

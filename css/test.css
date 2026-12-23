@@ -565,6 +565,45 @@ html.modo-tema .test-column {
   padding: 6px;
 }
 
+.oxford-tarjeta .repaso-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.oxford-detalles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 18px;
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-2xl);
+}
+
+.oxford-detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.oxford-detalle dt {
+  color: var(--texto-secundario);
+  font-weight: var(--weight-semibold);
+}
+
+.oxford-detalle dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--texto-principal);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.oxford-audio-estado:empty {
+  display: none;
+}
+
 /* Opciones como tarjetas */
 .repaso-opciones {
   grid-area: opc;

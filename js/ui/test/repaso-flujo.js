@@ -8,9 +8,11 @@ import { plantillaFinal, plantillaResumenBloque } from './plantillas.js';
 /** Crea las acciones de flujo usadas por los listeners. @param {Object} deps Dependencias. */
 export function crearRepasoFlujo(deps) {
   const {
-    MODO, TEMA_ID, TEST_ID_REPASO, BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
+    MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO, OXFORD_TEST_ID,
+    BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
     aplicarParchesLocalesAlTest, asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki, registrarActividadRepasoInteligente,
+    inicializarMazoOxford3000, obtenerProgresoDesbloqueoOxford,
     getUltimaSincronizacionOk, obtenerColaRepasoHoy,
     obtenerCategoriasDebiles, necesitaInicializarMazo, inicializarMazoAnkiDesdeTests,
     sincronizarTestsSiToca, obtenerColaPorTema, obtenerTemaDGT, calcularMediana, barajarEnSitio,
@@ -21,6 +23,13 @@ export function crearRepasoFlujo(deps) {
     get sesion() { return getSesion(); }, set sesion(valor) { setSesion(valor); },
     get fase() { return getFase(); }, set fase(valor) { setFase(valor); }
   };
+  let mazoOxford = null;
+  function idMazoDeCola() {
+    return DECK_ID === 'oxford3000' ? OXFORD_TEST_ID : TEST_ID_REPASO;
+  }
+  function categoriasDeCola() {
+    return mazoOxford ? mazoOxford.nivelesDesbloqueados : null;
+  }
   function iniciarCronometro() { estadoTarjeta.inicioTarjeta = performance.now(); }
   function detenerCronometro() {
     if (estadoTarjeta.inicioTarjeta === null) return;
@@ -30,6 +39,10 @@ export function crearRepasoFlujo(deps) {
   function preguntaDeClave(clave) {
     const t = obtenerTarjetas()[clave];
     if (!t) return null;
+    if (DECK_ID === 'oxford3000' && Number(t.testId) === OXFORD_TEST_ID) {
+      const tarjetaOxford = cacheTests.get(OXFORD_TEST_ID)?.cards?.[t.preguntaIdx];
+      return tarjetaOxford ? { ...tarjetaOxford, deckId: 'oxford3000' } : null;
+    }
     const preguntas = preguntasDeDatosTest(cacheTests.get(t.testId)), p = preguntas ? preguntas[t.preguntaIdx] : null;
     return p && Array.isArray(p.opciones) && typeof p.correcta === 'number' ? p : null;
   }
@@ -69,7 +82,9 @@ export function crearRepasoFlujo(deps) {
       mostrarTarjeta();
       return;
     }
-    estadoTarjeta.numOpciones = estadoTarjeta.pregActual.opciones.length;
+    estadoTarjeta.numOpciones = estadoTarjeta.pregActual.deckId === 'oxford3000'
+      ? 1
+      : estadoTarjeta.pregActual.opciones.length;
     estado.fase = 'pregunta';
     if (!el('repasoStage')) vistas.montarShell();
     const stage = el('repasoStage'); stage.classList.remove('saliendo');
@@ -80,6 +95,11 @@ export function crearRepasoFlujo(deps) {
     window.scrollTo(0, 0); iniciarCronometro();
   }
   function generarOrdenVisual() {
+    if (estadoTarjeta.pregActual.deckId === 'oxford3000') {
+      estadoTarjeta.ordenVisual = [0];
+      estadoTarjeta.correctaVisual = 0;
+      return;
+    }
     const barajar = typeof obtenerConfigAnki === 'function' && obtenerConfigAnki().barajarOpciones === true;
     estadoTarjeta.ordenVisual = estadoTarjeta.pregActual.opciones.map((_, i) => i);
     if (barajar) barajarEnSitio(estadoTarjeta.ordenVisual);
@@ -96,7 +116,9 @@ export function crearRepasoFlujo(deps) {
     estadoTarjeta.aciertoActual = i === estadoTarjeta.correctaVisual;
     estadoTarjeta.rachaPrevia = sesion.racha; estadoTarjeta.rachaMaxPrevia = sesion.rachaMax;
     estadoTarjeta.tiemposPrevios = tiemposSesion.slice();
-    aplicarRacha(estadoTarjeta.aciertoActual, true);
+    if (estadoTarjeta.pregActual.deckId !== 'oxford3000') {
+      aplicarRacha(estadoTarjeta.aciertoActual, true);
+    }
     tiemposSesion.push(estadoTarjeta.tiempoActual);
     estadoTarjeta.primeraVezActual = !sesion.vistas.has(estadoTarjeta.claveActual);
     if (estadoTarjeta.primeraVezActual) {
@@ -197,14 +219,17 @@ export function crearRepasoFlujo(deps) {
     const panel = el('repasoConfianza');
     if (panel) panel.classList.add('guardando');
     cont.querySelectorAll('.repaso-btn-confianza').forEach((b) => { b.disabled = true; });
+    const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
+    const acierto = esOxford ? nivel !== 'again' : estadoTarjeta.aciertoActual;
     try {
-      await calificarTarjetaAnki(estadoTarjeta.claveActual, nivel, estadoTarjeta.tiempoActual, estadoTarjeta.aciertoActual);
+      await calificarTarjetaAnki(estadoTarjeta.claveActual, nivel, estadoTarjeta.tiempoActual, acierto);
     } catch (err) {
       console.error('Error calificando la tarjeta:', err);
     }
     const sesion = estado.sesion;
     sesion.contadores[nivel]++; sesion.respondidasBloque++;
-    if (estadoTarjeta.aciertoActual) sesion.correctasBloque++;
+    if (acierto) sesion.correctasBloque++;
+    if (esOxford) aplicarRacha(acierto, true);
     sesion.pendientes.shift();
     if (nivel === 'again' && MODO !== 'tema') {
       sesion.pendientes.splice(Math.min(sesion.pendientes.length, PUESTOS_REENCOLAR), 0, estadoTarjeta.claveActual);
@@ -271,7 +296,17 @@ export function crearRepasoFlujo(deps) {
 
   function mostrarFinal() {
     estado.fase = 'final';
-    const e = obtenerColaRepasoHoy(TEST_ID_REPASO);
+    if (DECK_ID === 'oxford3000' && mazoOxford) {
+      mazoOxford = {
+        ...mazoOxford,
+        ...obtenerProgresoDesbloqueoOxford(
+          mazoOxford.mazo.cards,
+          obtenerTarjetas(),
+          mazoOxford.mazo.unlockMatureThreshold
+        )
+      };
+    }
+    const e = obtenerColaRepasoHoy(idMazoDeCola(), categoriasDeCola());
     const sesion = estado.sesion;
     const c = sesion ? sesion.contadores : { hard: 0, medium: 0, easy: 0, again: 0 };
     const repasadas = sesion ? sesion.hechas : 0;
@@ -300,7 +335,7 @@ export function crearRepasoFlujo(deps) {
       modo: MODO, repasadas, temaTitulo: MODO === 'tema' ? tema.titulo : '',
       contadores: c, rachaMax, cola: e, tiempos, debiles,
       falloSincronizacionProgreso: false, falloSincronizacionFlags: false, hayMas,
-      testId: TEST_ID_REPASO
+      testId: TEST_ID_REPASO, deckId: DECK_ID, progresoOxford: mazoOxford
     });
   }
 
@@ -308,7 +343,11 @@ export function crearRepasoFlujo(deps) {
     vistas.pintarCarga('Cargando tu progreso...');
     try {
       await sincronizacionInicial;
-      if (MODO === 'tema') {
+      if (DECK_ID === 'oxford3000') {
+        vistas.pintarCarga('Preparando el mazo Oxford 3000...');
+        mazoOxford = await inicializarMazoOxford3000();
+        cacheTests.set(OXFORD_TEST_ID, mazoOxford.mazo);
+      } else if (MODO === 'tema') {
         if (!obtenerTemaDGT(TEMA_ID)) {
           vistas.pintarAviso('El tema indicado no existe o no está disponible.');
           return;
@@ -324,7 +363,7 @@ export function crearRepasoFlujo(deps) {
         : 'No se pudo preparar el mazo Anki. Comprueba tu conexión y que los tests estén en <code>data/</code>.');
       return;
     }
-    const estadoCola = obtenerColaRepasoHoy(TEST_ID_REPASO);
+    const estadoCola = obtenerColaRepasoHoy(idMazoDeCola(), categoriasDeCola());
     if (!estadoCola.totalMazo) {
       vistas.pintarAviso('No se encontró ningún test con respuestas en <code>data/</code>, así que el mazo está vacío.');
       return;
