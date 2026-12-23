@@ -20,9 +20,35 @@
  * @property {() => ResumenRachaEstudio} calcularRachaEstudio
  * @property {() => ResumenColaAnki} obtenerColaRepasoHoy
  * @property {() => boolean} necesitaInicializarMazo
+ * @property {() => Object<string, Object>} obtenerTarjetas
+ * @property {() => string} obtenerHoy
+ * @property {number[]} testIdsDeckIngles
  */
 
 import { formatearFechaEspanol } from '../comun/formato.js';
+
+/**
+ * Calcula el progreso de tarjetas de hoy a partir de las contestadas y pendientes.
+ * @param {Object<string, Object>} tarjetas Estado local de las tarjetas Anki.
+ * @param {Array<{colaHoy: Array}>} colas Colas pendientes de los decks activos.
+ * @param {string} hoy Fecha local AAAA-MM-DD.
+ * @param {number[]} testIds IDs de los decks incluidos en el objetivo.
+ * @returns {{completadas: number, objetivo: number, pendientes: number, porcentaje: number}}
+ */
+export function calcularObjetivoDiario(tarjetas, colas, hoy, testIds) {
+  const idsActivos = new Set(testIds);
+  const completadas = Object.values(tarjetas).filter((tarjeta) => (
+    idsActivos.has(Number(tarjeta.testId)) && tarjeta.ultimaRevision === hoy
+  )).length;
+  const pendientes = colas.reduce((total, cola) => total + cola.colaHoy.length, 0);
+  const objetivo = completadas + pendientes;
+  return {
+    completadas,
+    objetivo,
+    pendientes,
+    porcentaje: objetivo ? Math.round((completadas / objetivo) * 100) : 0
+  };
+}
 
 /**
  * Crea los renderizadores de los paneles y registra los listeners del editor de fecha.
@@ -30,7 +56,10 @@ import { formatearFechaEspanol } from '../comun/formato.js';
  * @returns {{
  *   renderContadorExamen: () => void,
  *   renderRachaEstudio: () => void,
- *   renderAnki: () => void
+ *   renderAnki: () => void,
+ *   renderObjetivoDiario: () => void,
+ *   actualizarNivelesOxford: (niveles: string[]) => void,
+ *   mostrarErrorObjetivoDiario: () => void
  * }}
  */
 export function crearPaneles({
@@ -38,8 +67,12 @@ export function crearPaneles({
   guardarFechaExamen,
   calcularRachaEstudio,
   obtenerColaRepasoHoy,
-  necesitaInicializarMazo
+  necesitaInicializarMazo,
+  obtenerTarjetas,
+  obtenerHoy,
+  testIdsDeckIngles
 }) {
+  let nivelesOxfordDesbloqueados = null;
   /**
    * Actualiza el contador y la fecha del examen en el panel.
    * @returns {void}
@@ -144,7 +177,7 @@ export function crearPaneles({
       : '';
     btnDetalle.hidden = estado.totalMazo === 0;
 
-    btn.href = 'test.html?modo=repaso';
+    btn.href = 'test.html?modo=repaso&deck=oxford3000';
 
     if (estado.totalMazo === 0 || necesitaInicializarMazo()) {
       // Mazo sin crear: el primer repaso carga los tests de data/ y lo inicializa
@@ -160,6 +193,60 @@ export function crearPaneles({
       badge.textContent = '¡Al día! 0 tarjetas pendientes';
       badge.hidden = false;
     }
+  }
+
+  /**
+   * Pinta el avance de las tarjetas que corresponden a los decks de inglés hoy.
+   * @returns {void}
+   */
+  function renderObjetivoDiario() {
+    const tarjeta = document.querySelector('.objetivo-diario');
+    const conteo = document.getElementById('objetivoDiarioConteo');
+    const barra = document.getElementById('objetivoDiarioBarra');
+    const relleno = document.getElementById('objetivoDiarioRelleno');
+    const estadoTexto = document.getElementById('objetivoDiarioEstado');
+    if (!tarjeta || !conteo || !barra || !relleno || !estadoTexto) return;
+
+    const tarjetas = obtenerTarjetas();
+    if (!Object.values(tarjetas).some((item) => (
+      testIdsDeckIngles.includes(Number(item.testId))
+    ))) return;
+
+    const categoriasPorTest = nivelesOxfordDesbloqueados
+      ? { [testIdsDeckIngles[0]]: nivelesOxfordDesbloqueados }
+      : {};
+    const cola = obtenerColaRepasoHoy(testIdsDeckIngles, categoriasPorTest);
+    const progreso = calcularObjetivoDiario(
+      tarjetas,
+      [cola],
+      obtenerHoy(),
+      testIdsDeckIngles
+    );
+    conteo.textContent = `${progreso.completadas} / ${progreso.objetivo}`;
+    relleno.style.width = `${progreso.porcentaje}%`;
+    barra.setAttribute('aria-valuemax', String(Math.max(1, progreso.objetivo)));
+    barra.setAttribute('aria-valuenow', String(progreso.completadas));
+    barra.setAttribute('aria-valuetext', progreso.objetivo
+      ? `${progreso.completadas} de ${progreso.objetivo} tarjetas completadas, ${progreso.porcentaje} %`
+      : 'No hay tarjetas pendientes para hoy');
+    estadoTexto.textContent = progreso.objetivo
+      ? (progreso.pendientes
+        ? `Te ${progreso.pendientes === 1 ? 'queda' : 'quedan'} ${progreso.pendientes} ${progreso.pendientes === 1 ? 'tarjeta' : 'tarjetas'} para completar tu objetivo.`
+        : '¡Objetivo de hoy completado!')
+      : 'Hoy no tienes tarjetas pendientes. ¡Estás al día!';
+    tarjeta.setAttribute('aria-busy', 'false');
+  }
+
+  function mostrarErrorObjetivoDiario() {
+    const tarjeta = document.querySelector('.objetivo-diario');
+    const estadoTexto = document.getElementById('objetivoDiarioEstado');
+    if (tarjeta) tarjeta.setAttribute('aria-busy', 'false');
+    if (estadoTexto) estadoTexto.textContent = 'No se pudo cargar el objetivo de hoy. Recarga el panel para intentarlo de nuevo.';
+  }
+
+  function actualizarNivelesOxford(niveles) {
+    nivelesOxfordDesbloqueados = Array.isArray(niveles) ? niveles : null;
+    renderObjetivoDiario();
   }
 
   const editorInline = document.getElementById('examenEditorInline');
@@ -202,5 +289,12 @@ export function crearPaneles({
     toggleEditorFecha(false);
   });
 
-  return { renderContadorExamen, renderRachaEstudio, renderAnki };
+  return {
+    renderContadorExamen,
+    renderRachaEstudio,
+    renderAnki,
+    renderObjetivoDiario,
+    actualizarNivelesOxford,
+    mostrarErrorObjetivoDiario
+  };
 }

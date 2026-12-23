@@ -243,6 +243,102 @@ html.home-skeleton-atomic-update .app-shell :where(*) {
   align-items: start;
 }
 
+.objetivo-diario {
+  margin-bottom: 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-2xl);
+  background: var(--bg-tarjeta);
+  box-shadow: var(--sombra-suave);
+}
+
+.objetivo-diario-encabezado,
+.objetivo-diario-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.objetivo-diario-etiqueta {
+  margin: 0 0 5px;
+  color: var(--texto-secundario);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.objetivo-diario-encabezado h2 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.03em;
+}
+
+.objetivo-diario-config {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-circulo);
+  background: var(--bg-pagina);
+  color: var(--texto-secundario);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.objetivo-diario-config:hover {
+  border-color: var(--primario);
+  background: var(--primario-fondo);
+  color: var(--primario);
+}
+
+.objetivo-diario-config svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.objetivo-diario-meta {
+  margin-top: 24px;
+  color: var(--texto-secundario);
+  font-size: var(--text-sm);
+}
+
+.objetivo-diario-meta strong {
+  color: var(--texto-principal);
+  font-variant-numeric: tabular-nums;
+}
+
+.objetivo-diario-barra {
+  height: 9px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--bg-suave);
+}
+
+.objetivo-diario-barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--exito);
+  transition: width 240ms ease;
+}
+
+.objetivo-diario-estado {
+  margin: 8px 0 0;
+  color: var(--texto-secundario);
+  font-size: var(--text-xs);
+}
+
 /* ================= COLUMNA IZQUIERDA (TESTS) ================= */
 .card-tests {
   padding: 20px;
@@ -883,6 +979,18 @@ html.home-skeleton-atomic-update .app-shell :where(*) {
   body {
       padding: 16px 12px 36px;
     }
+
+  .objetivo-diario {
+    padding: 18px 16px;
+  }
+
+  .objetivo-diario-encabezado {
+    gap: 10px;
+  }
+
+  .objetivo-diario-meta {
+    align-items: flex-start;
+  }
 
   .card-tests {
       padding: 14px 12px;

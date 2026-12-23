@@ -222,8 +222,8 @@ function muestrearPonderado(candidatas, cantidad, pesoBase, testPrevio, maxNueva
 /**
  * Construye la cola de hoy considerando vencimientos, configuración, cuotas y categorías débiles.
  * Si se indica un test, calcula la cola solo con sus tarjetas.
- * @param {?number} [testId=null] Limita la cola al test indicado.
- * @param {string[]|null} [categorias=null] Limita la cola a las categorías indicadas.
+ * @param {?number|number[]} [testId=null] Limita la cola a uno o varios tests.
+ * @param {string[]|Object<number, string[]>|null} [categorias=null] Limita por categoría, globalmente o por ID de test.
  * @returns {Object} Cola de tarjetas y resumen de madurez, cuota y días hasta el examen.
  * @mermaid
  * ```mermaid
@@ -241,16 +241,28 @@ function obtenerColaRepasoHoy(testId = null, categorias = null) {
   const diasRestantes = calcularDiasHastaExamen();
   const config = obtenerConfigAnki();
   const todasLasEntradas = Object.entries(obtenerTarjetas()).map(([clave, t]) => ({ clave, ...t }));
+  const idsTest = Array.isArray(testId) ? new Set(testId.map(Number)) : null;
   const entradas = testId === null
     ? todasLasEntradas
-    : todasLasEntradas.filter((tarjeta) => Number(tarjeta.testId) === testId);
+    : todasLasEntradas.filter((tarjeta) => idsTest
+      ? idsTest.has(Number(tarjeta.testId))
+      : Number(tarjeta.testId) === Number(testId));
   const entradasFiltradas = categorias === null
     ? entradas
-    : entradas.filter((tarjeta) => categorias.includes(tarjeta.categoria));
+    : entradas.filter((tarjeta) => {
+      const categoriasTest = Array.isArray(categorias)
+        ? categorias
+        : categorias[Number(tarjeta.testId)];
+      return !categoriasTest || categoriasTest.includes(tarjeta.categoria);
+    });
   const estadisticas = calcularEstadisticasCategorias(entradasFiltradas);
   return calcularColaRepasoHoy(
     entradasFiltradas, config, diasRestantes, hoy, estadisticas, Math.random, ahora.toISOString()
   );
+}
+
+function obtenerHoyISO() {
+  return hoyISO();
 }
 
 /**
@@ -293,6 +305,7 @@ export {
   barajarListaAnki,
   barajarEvitandoMismoTest,
   muestrearPonderado,
+  obtenerHoyISO,
   obtenerColaRepasoHoy,
   obtenerTarjetasDeTema,
   obtenerColaPorTema

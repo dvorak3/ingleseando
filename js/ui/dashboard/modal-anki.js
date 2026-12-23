@@ -14,8 +14,8 @@
  * @typedef {Object} DependenciasModalAnki
  * @property {() => ConfiguracionAnkiFormulario} obtenerConfigAnki
  * @property {(config: ConfiguracionAnkiFormulario) => Promise<boolean|void>} guardarConfigAnki
- * @property {() => Promise<{anadidas: number, testsNuevos: number, totalMazo: number, omitidas: number, guardadoLocal?: boolean}>} sincronizarNuevosTestsAlMazo
- * @property {() => Promise<{totalMazo: number}>} reiniciarProgresoAnki
+ * @property {() => Promise<{anadidas: number, testsNuevos: number, totalMazo: number, omitidas: number, guardadoLocal?: boolean}>} [sincronizarNuevosTestsAlMazo]
+ * @property {() => Promise<{totalMazo: number}>} [reiniciarProgresoAnki]
  * @property {() => void} alCambiar
  */
 
@@ -508,8 +508,8 @@ export function crearModalAnki({
   document.getElementById('btnCerrarModalAnki').addEventListener('click', cerrar);
   btnAnkiCancelar.addEventListener('click', cerrar);
   btnAnkiGuardar.addEventListener('click', guardarCambiosAnki);
-  btnAnkiSync.addEventListener('click', buscarNuevosTestsAnki);
-  btnAnkiReset.addEventListener('click', reiniciarAnki);
+  btnAnkiSync?.addEventListener('click', buscarNuevosTestsAnki);
+  btnAnkiReset?.addEventListener('click', reiniciarAnki);
   ankiRadiosModo.forEach(r => r.addEventListener('change', actualizarCamposAnki));
   ankiBotonesDiasFaciles.forEach((boton) => {
     boton.addEventListener('click', () => {

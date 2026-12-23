@@ -301,6 +301,38 @@
 
     <main class="dashboard-grid">
       <section aria-labelledby="mazosTitulo">
+        <section class="objetivo-diario" aria-labelledby="objetivoDiarioTitulo" aria-busy="true">
+          <div class="objetivo-diario-encabezado">
+            <div>
+              <p class="objetivo-diario-etiqueta">Tu objetivo de hoy</p>
+              <h2 id="objetivoDiarioTitulo">Hola Aday</h2>
+            </div>
+            <button class="objetivo-diario-config" id="btnConfigAnki" type="button" aria-label="Configurar el repaso Anki" title="Configurar el repaso Anki">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="objetivo-diario-meta">
+            <span>Revisiones y tarjetas nuevas</span>
+            <strong id="objetivoDiarioConteo">0 / 0</strong>
+          </div>
+          <div
+            class="objetivo-diario-barra"
+            id="objetivoDiarioBarra"
+            role="progressbar"
+            aria-label="Progreso de tu objetivo de hoy"
+            aria-valuemin="0"
+            aria-valuemax="1"
+            aria-valuenow="0"
+            aria-valuetext="Calculando el objetivo de hoy"
+          >
+            <span id="objetivoDiarioRelleno"></span>
+          </div>
+          <p class="objetivo-diario-estado" id="objetivoDiarioEstado" role="status" aria-live="polite">Calculando las tarjetas de hoy…</p>
+        </section>
+
         <div style="margin: 8px 0 20px;">
           <h1 class="tests-heading" id="mazosTitulo">Tus mazos de inglés</h1>
           <p style="color: var(--texto-secundario); margin-top: 6px;">Elige un tema y practica a tu ritmo.</p>
@@ -359,7 +391,111 @@
     </main>
   </div>
 
+  <div class="modal-overlay modal-anki-overlay" id="modalAnki" role="dialog" aria-modal="true" aria-labelledby="modalAnkiTitulo">
+    <div class="modal-contenido modal-anki">
+      <div class="modal-header">
+        <h2 class="modal-titulo" id="modalAnkiTitulo">Configuración de Anki</h2>
+        <button type="button" class="modal-cerrar" id="btnCerrarModalAnki" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="anki-cfg-cuerpo">
+        <section class="anki-cfg-seccion">
+          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">1</span> Máximo de revisiones al día</h3>
+          <div class="pill-grupo" role="radiogroup" aria-label="Máximo de revisiones al día">
+            <label class="opcion-pildora"><input type="radio" name="ankiModoLimite" value="auto" checked><span class="opcion opcion--pildora optical-left">Automático (según examen)</span></label>
+            <label class="opcion-pildora"><input type="radio" name="ankiModoLimite" value="personalizado"><span class="opcion opcion--pildora">Personalizado</span></label>
+            <label class="opcion-pildora"><input type="radio" name="ankiModoLimite" value="ilimitado"><span class="opcion opcion--pildora">Sin límite (&infin;)</span></label>
+          </div>
+          <div class="anki-cfg-extra" id="ankiCampoPersonalizado" hidden>
+            <div class="anki-cfg-fila">
+              <label class="anki-cfg-label" for="ankiLimiteDiario">Máximo de revisiones al día</label>
+              <input type="number" class="input-numero" id="ankiLimiteDiario" min="1" max="200" step="1" value="50" inputmode="numeric" aria-label="Máximo de revisiones al día personalizado">
+            </div>
+            <label class="check-simple"><input type="checkbox" id="ankiLimiteEstricto"><span>Respetar el límite exacto (las vencidas que sobren pasan a otro día)</span></label>
+          </div>
+          <p class="anki-cfg-ayuda" id="ankiAyudaModo">Reparte las tarjetas para mantener un ritmo diario sostenible.</p>
+        </section>
+        <section class="anki-cfg-seccion">
+          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">2</span> Máximo de tarjetas nuevas al día</h3>
+          <div class="anki-ritmo-control">
+            <div class="anki-ritmo-activo" aria-live="polite">
+              <span class="anki-ritmo-activo-valor"><strong id="ankiNuevasValor">10</strong><span>tarjetas/día</span></span>
+              <span class="anki-ritmo-badge anki-ritmo-badge--moderado" id="ankiNuevasEstado">Moderado</span>
+            </div>
+            <div class="anki-ritmo-slider">
+              <div class="anki-ritmo-slider-pista" aria-hidden="true">
+                <span class="anki-ritmo-relleno"></span>
+                <span class="anki-ritmo-marca" data-paso="0"></span><span class="anki-ritmo-marca" data-paso="1"></span>
+                <span class="anki-ritmo-marca" data-paso="2" data-recomendado="true"></span><span class="anki-ritmo-marca" data-paso="3" data-recomendado="true"></span>
+                <span class="anki-ritmo-marca" data-paso="4"></span><span class="anki-ritmo-marca" data-paso="5"></span><span class="anki-ritmo-marca" data-paso="6"></span>
+              </div>
+              <input type="range" id="ankiLimiteNuevasSlider" class="anki-ritmo-slider-input" min="0" max="6" step="1" value="1" aria-label="Máximo de tarjetas nuevas al día" aria-valuetext="10 tarjetas nuevas al día" aria-describedby="ankiRitmoFeedback">
+              <span class="anki-ritmo-thumb" aria-hidden="true"></span>
+              <div class="anki-ritmo-etiquetas" role="group" aria-label="Pasos del máximo de tarjetas nuevas al día">
+                <button type="button" data-paso="0" aria-label="5 tarjetas nuevas al día">5</button>
+                <button type="button" data-paso="1" aria-label="10 tarjetas nuevas al día">10</button>
+                <button type="button" data-paso="2" data-recomendado="true" aria-label="20 tarjetas nuevas al día">20</button>
+                <button type="button" data-paso="3" data-recomendado="true" aria-label="30 tarjetas nuevas al día">30</button>
+                <button type="button" data-paso="4" aria-label="50 tarjetas nuevas al día">50</button>
+                <button type="button" data-paso="5" aria-label="100 tarjetas nuevas al día">100</button>
+                <button type="button" data-paso="6" aria-label="200 tarjetas nuevas al día">200</button>
+              </div>
+            </div>
+            <div class="anki-ritmo-feedback anki-ritmo-feedback--moderado" id="ankiRitmoFeedback" aria-live="polite" aria-atomic="true">
+              <strong id="ankiRitmoTiempo"></strong><p id="ankiRitmoDescripcion"></p>
+            </div>
+          </div>
+        </section>
+        <section class="anki-cfg-seccion">
+          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">3</span> Orden de aparición</h3>
+          <div class="anki-dropdown">
+            <button type="button" class="select-anki anki-dropdown-trigger" id="ankiOrdenTrigger" aria-label="Orden de aparición" aria-haspopup="listbox" aria-expanded="false" aria-controls="ankiOrdenMenu"><span class="anki-dropdown-valor"></span></button>
+            <div class="anki-dropdown-menu" id="ankiOrdenMenu" role="listbox" aria-label="Orden de aparición" hidden>
+              <button type="button" class="anki-dropdown-opcion" role="option" data-value="prioridad" aria-selected="true">Priorizar falladas (Aprendiendo → Nuevas → Jóvenes)</button>
+              <button type="button" class="anki-dropdown-opcion" role="option" data-value="aleatorio" aria-selected="false">Aleatorio (mezclado)</button>
+              <button type="button" class="anki-dropdown-opcion" role="option" data-value="nuevas_primero" aria-selected="false">Nuevas primero</button>
+            </div>
+            <select class="anki-dropdown-nativo" id="ankiOrden" aria-hidden="true" tabindex="-1" hidden>
+              <option value="prioridad">Priorizar falladas (Aprendiendo → Nuevas → Jóvenes)</option>
+              <option value="aleatorio">Aleatorio (mezclado)</option>
+              <option value="nuevas_primero">Nuevas primero</option>
+            </select>
+          </div>
+        </section>
+        <section class="anki-cfg-seccion">
+          <h3 class="anki-cfg-titulo"><span class="anki-cfg-num">4</span> Respuestas</h3>
+          <label class="switch-fila">
+            <span class="switch-texto">Barajar orden de respuestas (a, b, c) en modo repaso<small>Evita memorizar la posición visual de la correcta.</small></span>
+            <span class="switch"><input type="checkbox" id="ankiBarajar"><span class="switch-pista"></span></span>
+          </label>
+        </section>
+        <section class="anki-cfg-seccion">
+          <div class="anki-dias-faciles-titulo"><h3 class="anki-cfg-titulo"><span class="anki-cfg-num">5</span> Días fáciles</h3><span class="anki-dias-faciles-instruccion">Pulsa un día para alternarlo</span></div>
+          <div class="anki-dias-faciles" id="ankiDiasFaciles" role="group" aria-label="Estado de cada día de la semana">
+            <button type="button" class="anki-dia-facil" data-dia-facil="0" data-estado="normal" aria-pressed="false" aria-label="Lunes: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">L</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="1" data-estado="normal" aria-pressed="false" aria-label="Martes: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">M</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="2" data-estado="normal" aria-pressed="false" aria-label="Miércoles: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">X</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="3" data-estado="normal" aria-pressed="false" aria-label="Jueves: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">J</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="4" data-estado="normal" aria-pressed="false" aria-label="Viernes: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">V</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="5" data-estado="normal" aria-pressed="false" aria-label="Sábado: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">S</span><span class="anki-dia-facil-estado">Normal</span></button>
+            <button type="button" class="anki-dia-facil" data-dia-facil="6" data-estado="normal" aria-pressed="false" aria-label="Domingo: Normal"><span class="anki-dia-facil-barra" aria-hidden="true"><span class="anki-dia-facil-progreso"></span></span><span class="anki-dia-facil-sigla" aria-hidden="true">D</span><span class="anki-dia-facil-estado">Normal</span></button>
+          </div>
+          <p class="anki-dias-faciles-leyenda">Normal: ritmo habitual · Suave: mitad de carga · Mínimo: solo repasos urgentes</p>
+        </section>
+        <p class="anki-mant-msg" id="ankiMantMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="anki-cfg-pie">
+        <p class="anki-estado-guardado" id="ankiEstadoGuardado" role="status" aria-live="polite"></p>
+        <div class="anki-cfg-acciones">
+          <button type="button" class="btn btn--secundario btn--sm" id="btnAnkiCancelar">Cancelar</button>
+          <button type="button" class="btn btn--primario btn--sm optical-right-soft" id="btnAnkiGuardar">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="js/ui/dashboard/notificaciones.js"></script>
   <script type="module" src="js/ui/comun/actividad-notificaciones.js"></script>
+  <script type="module" src="js/ui/dashboard/objetivo-diario.js"></script>
+  <script type="module" src="js/ui/dashboard/configuracion-anki.js"></script>
 </body>
 </html>

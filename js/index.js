@@ -31,6 +31,11 @@ import {
   sincronizarTestsSiToca
 } from './servicios/mazo.js';
 import { obtenerColaRepasoHoy, obtenerTarjetasDeTema, obtenerColaPorTema } from './servicios/revision.js';
+import { OXFORD_TEST_ID, inicializarMazoOxford3000 } from './servicios/mazo-oxford.js';
+import {
+  IRREGULAR_VERBS_TEST_ID,
+  inicializarMazoVerbosIrregulares
+} from './servicios/mazo-verbos-irregulares.js';
 import { sincronizarDesdeNube } from './servicios/parches.js';
 import { TEMAS_DGT } from './motor/categorias.js';
 import { iniciarTransicionEntrada, transicionarSalida } from './ui/comun/transiciones.js';
@@ -42,6 +47,9 @@ import { crearTabla } from './ui/dashboard/tabla.js';
 import { crearTemas } from './ui/dashboard/temas.js';
 import { crearPerfil } from './ui/dashboard/perfil.js';
 import { obtenerResumenPerfil, obtenerUsuario } from './servicios/perfil.js';
+import { hoyISO } from './motor/fechas.js';
+
+const TEST_IDS_DECK_INGLES = [OXFORD_TEST_ID, IRREGULAR_VERBS_TEST_ID];
 
 /**
  * Renderiza todos los componentes principales del panel.
@@ -52,6 +60,7 @@ function renderDashboard() {
   paneles.renderContadorExamen();
   paneles.renderRachaEstudio();
   paneles.renderAnki();
+  paneles.renderObjetivoDiario();
 }
 
 /* ================= VISTA DE TEMAS ================= */
@@ -82,7 +91,10 @@ const paneles = crearPaneles({
   guardarFechaExamen,
   calcularRachaEstudio,
   obtenerColaRepasoHoy,
-  necesitaInicializarMazo
+  necesitaInicializarMazo,
+  obtenerTarjetas,
+  obtenerHoy: hoyISO,
+  testIdsDeckIngles: TEST_IDS_DECK_INGLES
 });
 
 /* ================= RENDER DE LA TABLA DE TESTS ================= */
@@ -117,7 +129,10 @@ const modalAnki = crearModalAnki({
   guardarConfigAnki,
   sincronizarNuevosTestsAlMazo,
   reiniciarProgresoAnki,
-  alCambiar: paneles.renderAnki
+  alCambiar: () => {
+    paneles.renderAnki();
+    paneles.renderObjetivoDiario();
+  }
 });
 
 let perfil = null;
@@ -167,4 +182,14 @@ if (raizPanel.classList.contains('home-skeleton-loading')) {
     });
   });
 }
-copiaSeguridad.sincronizar();
+copiaSeguridad.sincronizar()
+  .then(async () => {
+    const oxford = await inicializarMazoOxford3000();
+    await inicializarMazoVerbosIrregulares();
+    paneles.actualizarNivelesOxford(oxford.nivelesDesbloqueados);
+    renderDashboard();
+  })
+  .catch((error) => {
+    console.error('No se pudo preparar el progreso diario de los mazos de inglés:', error);
+    paneles.mostrarErrorObjetivoDiario();
+  });
