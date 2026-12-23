@@ -106,14 +106,17 @@ export function crearRepasoFlujo(deps) {
     estadoTarjeta.correctaVisual = estadoTarjeta.ordenVisual.indexOf(estadoTarjeta.pregActual.correcta);
   }
 
-  function seleccionarOpcion(i) {
+  function seleccionarOpcion(i, aciertoVocabulario = null) {
     if (estado.fase !== 'pregunta' || i < 0 || i >= estadoTarjeta.numOpciones) return;
     estado.fase = 'confianza';
     detenerCronometro();
     estadoTarjeta.bloqueoHasta = Date.now() + 200; estadoTarjeta.seleccionVisual = i;
     const sesion = estado.sesion;
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
-    estadoTarjeta.aciertoActual = i === estadoTarjeta.correctaVisual;
+    estadoTarjeta.aciertoActual = estadoTarjeta.pregActual.deckId === 'oxford3000'
+      && typeof aciertoVocabulario === 'boolean'
+      ? aciertoVocabulario
+      : i === estadoTarjeta.correctaVisual;
     estadoTarjeta.rachaPrevia = sesion.racha; estadoTarjeta.rachaMaxPrevia = sesion.rachaMax;
     estadoTarjeta.tiemposPrevios = tiemposSesion.slice();
     if (estadoTarjeta.pregActual.deckId !== 'oxford3000') {
@@ -220,7 +223,9 @@ export function crearRepasoFlujo(deps) {
     if (panel) panel.classList.add('guardando');
     cont.querySelectorAll('.repaso-btn-confianza').forEach((b) => { b.disabled = true; });
     const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
-    const acierto = esOxford ? nivel !== 'again' : estadoTarjeta.aciertoActual;
+    const acierto = esOxford
+      ? estadoTarjeta.aciertoActual && nivel !== 'again'
+      : estadoTarjeta.aciertoActual;
     try {
       await calificarTarjetaAnki(estadoTarjeta.claveActual, nivel, estadoTarjeta.tiempoActual, acierto);
     } catch (err) {

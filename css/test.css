@@ -609,6 +609,39 @@ html.modo-tema .test-column {
   height: 22px;
 }
 
+.oxford-audio--pequeno {
+  width: 30px;
+  height: 30px;
+}
+
+.oxford-audio--pequeno svg {
+  width: 16px;
+  height: 16px;
+}
+
+.oxford-frase-ejemplo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oxford-feedback {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.oxford-feedback--correcto {
+  color: var(--exito);
+  background: var(--acierto-fondo);
+}
+
+.oxford-feedback--incorrecto {
+  color: var(--fallo);
+  background: var(--fallo-fondo);
+}
+
 .oxford-traduccion-form {
   display: grid;
   gap: 10px;

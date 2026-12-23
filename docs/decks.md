@@ -49,8 +49,11 @@ El botón Oxford 3000 del inicio abre `test.html?modo=repaso&deck=oxford3000`.
 el usuario empieza en A1. A2, B1 y B2 se habilitan sucesivamente cuando al menos
 el 90 % del nivel anterior está marcado como maduro en FSRS. La tarjeta muestra
 la palabra inglesa con un control de audio; antes de corregir, el usuario debe
-escribir su traducción al español. «Corregir» revela la solución y los botones
-Anki para calificar el recuerdo.
+escribir la traducción al español del JSON. La comparación ignora mayúsculas,
+acentos y puntuación; «Corregir» muestra feedback positivo/negativo, revela la
+solución y presenta los botones Anki para calificar el recuerdo. La categoría
+gramatical se presenta con su nombre en español, y el audio de la frase aparece
+junto a la frase de ejemplo.
 
 El APKG de origen es el mazo propio aportado para esta integración. El nivel CEFR
 se asigna a partir del `cefrj-vocabulary-profile-1.5.csv` proporcionado, buscando

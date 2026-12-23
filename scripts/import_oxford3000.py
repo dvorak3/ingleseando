@@ -42,6 +42,24 @@ POS_CODES = {
     "do": "do-verb",
     "have": "have-verb",
 }
+POS_LABELS_ES = {
+    "art": "Artículo",
+    "det": "Determinante",
+    "v": "Verbo",
+    "sus": "Sustantivo",
+    "adj": "Adjetivo",
+    "adj. posesivo": "Adjetivo posesivo",
+    "prep": "Preposición",
+    "adv": "Adverbio",
+    "pron": "Pronombre",
+    "conj": "Conjunción",
+    "num": "Número",
+    "interj": "Interjección",
+    "mod": "Verbo modal",
+    "be": "Verbo be",
+    "do": "Verbo do",
+    "have": "Verbo have",
+}
 
 
 class TextoVisible(HTMLParser):
@@ -109,7 +127,10 @@ def nivel_de_tarjeta(palabra, definicion, perfil):
 
 def parte_del_discurso(definicion):
     coincidencia = re.search(r"\(([^)]+)\)", definicion)
-    return coincidencia.group(1).strip() if coincidencia else ""
+    if not coincidencia:
+        return ""
+    codigo = coincidencia.group(1).strip().rstrip(".").casefold()
+    return POS_LABELS_ES.get(codigo, codigo.capitalize())
 
 
 def nombre_audio_seguro(nombre):

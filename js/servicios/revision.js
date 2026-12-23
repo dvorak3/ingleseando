@@ -79,7 +79,7 @@ function contextoFsrs(config, ahora = new Date()) {
 /**
  * Calcula los intervalos que mostrarían los botones de confianza para una tarjeta.
  * @param {string} clave Clave de tarjeta.
- * @returns {Object<string, number>|null} Intervalos por nivel o null si no existe.
+ * @returns {Object<string, {intervaloDias: number, proximaRevision: string}>|null} Intervalos y vencimientos por nivel o null si no existe.
  * @remarks Usa la retención configurada y el intervalo natural propuesto por FSRS.
  */
 function previsualizarIntervalosTarjeta(clave) {
@@ -92,13 +92,17 @@ function previsualizarIntervalosTarjeta(clave) {
   const resultado = {};
   ["hard", "medium", "easy", "again"].forEach((nivel) => {
     const contexto = contextoFsrs(config, ahora);
-    resultado[nivel] = calcularNuevoEstadoTarjeta(
+    const estado = calcularNuevoEstadoTarjeta(
       tarjeta,
       nivel,
       hoy,
       contexto,
       calcularSiguienteEstadoFsrs
-    ).intervaloDias;
+    );
+    resultado[nivel] = {
+      intervaloDias: estado.intervaloDias,
+      proximaRevision: estado.proximaRevision
+    };
   });
   return resultado;
 }

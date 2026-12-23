@@ -51,3 +51,10 @@ test('convierte niveles e intervalos en etiquetas localizadas', () => {
   assert.equal(etiquetaIntervalo('easy', 4), '4 días');
   assert.equal(etiquetaIntervalo('easy', 0), 'Hoy');
 });
+
+test('formatea los pasos FSRS intradía en minutos y horas', () => {
+  const ahora = new Date('2026-12-23T12:00:00.000Z');
+  assert.equal(etiquetaIntervalo('again', 0, '2026-12-23T12:01:00.000Z', ahora), '1 min');
+  assert.equal(etiquetaIntervalo('medium', 0, '2026-12-23T12:10:00.000Z', ahora), '10 min');
+  assert.equal(etiquetaIntervalo('hard', 0, '2026-12-23T13:30:00.000Z', ahora), '1 h 30 min');
+});

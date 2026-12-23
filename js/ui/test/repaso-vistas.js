@@ -16,6 +16,7 @@ import {
 } from './plantillas.js';
 import { crearControlNota } from './notas.js';
 import { guardarNotaTarjeta } from '../../servicios/notas.js';
+import { coincideRespuestaVocabulario } from '../../datos/vocabulario.js';
 
 /**
  * Crea las funciones de representación del repaso.
@@ -27,7 +28,7 @@ export function crearRepasoVistas(deps) {
     BANDERA_VISIBLE, cont, getSesion, setFase, estadoTarjeta,
     obtenerTarjetas, normalizarImagen, categoriaDePregunta,
     obtenerParchePregunta, getSeleccionarOpcion, getCalificar,
-    calcularReferencia, previsualizarIntervalosTarjeta, hoyISO, sumarDiasISO
+    calcularReferencia, previsualizarIntervalosTarjeta
   } = deps;
   let audioActivo = null;
 
@@ -182,7 +183,11 @@ export function crearRepasoVistas(deps) {
           return;
         }
         campoTraduccion.setCustomValidity('');
-        getSeleccionarOpcion()(0);
+        const esCorrecta = coincideRespuestaVocabulario(
+          campoTraduccion.value,
+          estadoTarjeta.pregActual.translation
+        );
+        getSeleccionarOpcion()(0, esCorrecta);
       });
       stage.querySelectorAll('.oxford-audio').forEach((boton) => {
         boton.addEventListener('click', () => reproducirAudioOxford(boton));
@@ -265,10 +270,18 @@ export function crearRepasoVistas(deps) {
       const campoTraduccion = el('oxfordTraduccion');
       const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
       const botonCorregir = el('oxfordCorregir');
+      const feedback = el('oxfordFeedback');
       if (respuesta) respuesta.hidden = false;
       if (campoTraduccion) campoTraduccion.readOnly = true;
       if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
       if (botonCorregir) botonCorregir.hidden = true;
+      if (feedback) {
+        feedback.classList.add(acierto ? 'oxford-feedback--correcto' : 'oxford-feedback--incorrecto');
+        feedback.textContent = acierto
+          ? '¡Correcto! Tu respuesta coincide con la traducción.'
+          : `No es correcto. La respuesta esperada es: ${estadoTarjeta.pregActual.translation}`;
+        feedback.hidden = false;
+      }
     }
 
     cont.querySelectorAll('.opcion--tarjeta').forEach((btn, idx) => {
@@ -294,15 +307,23 @@ export function crearRepasoVistas(deps) {
       falloPrevisualizacion = true;
     }
     const panel = el('repasoConfianza');
-    const hoyStr = hoyISO();
     const generarBotonHTML = (n) => {
-      const dias = intervalos[n.nivel];
-      const fecha = !falloPrevisualizacion && n.nivel !== 'again' && dias > 0
-        ? fechaCortaISO(sumarDiasISO(hoyStr, dias))
+      const intervalo = intervalos[n.nivel];
+      const dias = intervalo?.intervaloDias;
+      const vencimiento = intervalo?.proximaRevision;
+      const esVencimientoIntradia = typeof vencimiento === 'string' && vencimiento.includes('T');
+      const fechaVencimiento = esVencimientoIntradia
+        ? new Date(vencimiento)
+        : null;
+      const fecha = !falloPrevisualizacion && fechaVencimiento
+        && Number.isFinite(fechaVencimiento.getTime())
+        ? `hoy · ${fechaVencimiento.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`
+        : !falloPrevisualizacion && typeof vencimiento === 'string' && dias > 0
+          ? fechaCortaISO(vencimiento.slice(0, 10))
         : '';
       const textoIntervalo = falloPrevisualizacion
         ? 'No disponible'
-        : etiquetaIntervalo(n.nivel, dias);
+        : etiquetaIntervalo(n.nivel, dias, vencimiento);
       return botonHTML(n, textoIntervalo, fecha, sug.nivel);
     };
     const botones = NIVELES.filter((n) => n.nivel !== 'again').map(generarBotonHTML).join('')

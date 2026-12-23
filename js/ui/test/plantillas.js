@@ -76,8 +76,8 @@ export function plantillaTarjeta({
 export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
   const audioPalabra = tarjeta.audio?.word?.[0];
   const audioEjemplo = tarjeta.audio?.sentence?.[0];
-  const botonAudio = (ruta, etiqueta) => ruta
-    ? `<button type="button" class="oxford-audio" aria-label="${etiqueta}" data-oxford-audio="${escaparHTML(ruta)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`
+  const botonAudio = (ruta, etiqueta, pequeno = false) => ruta
+    ? `<button type="button" class="oxford-audio${pequeno ? " oxford-audio--pequeno" : ""}" aria-label="${etiqueta}" data-oxford-audio="${escaparHTML(ruta)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`
     : "";
   const detalle = (etiqueta, valor) => valor
     ? `<div class="oxford-detalle"><dt>${etiqueta}</dt><dd>${escaparHTML(valor)}</dd></div>`
@@ -105,14 +105,16 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
               </div>
             </form>
             <section class="oxford-respuesta" id="oxfordRespuesta" aria-live="polite" hidden>
+              <p class="oxford-feedback" id="oxfordFeedback" role="status" hidden></p>
               <dl class="oxford-detalles">
                 ${detalle("Traducción", tarjeta.translation)}
                 ${detalle("Categoría gramatical", tarjeta.partOfSpeech)}
                 ${detalle("Definición", tarjeta.definition)}
                 ${detalle("Formas irregulares", tarjeta.irregularForms)}
-                ${detalle("Ejemplo", tarjeta.sentence)}
+                ${tarjeta.sentence
+                  ? `<div class="oxford-detalle"><dt>Frase de ejemplo</dt><dd class="oxford-frase-ejemplo"><span>${escaparHTML(tarjeta.sentence)}</span>${botonAudio(audioEjemplo, "Escuchar frase de ejemplo", true)}</dd></div>`
+                  : ""}
               </dl>
-              ${botonAudio(audioEjemplo, "Escuchar ejemplo")}
             </section>
             <p class="oxford-audio-estado" id="oxfordAudioEstado" role="status" aria-live="polite"></p>
           </div>

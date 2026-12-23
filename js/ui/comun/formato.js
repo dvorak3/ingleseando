@@ -72,9 +72,23 @@ export function fechaCortaISO(iso) {
  * Convierte el intervalo de repetición en la etiqueta que se muestra en un botón.
  * @param {'hard'|'medium'|'easy'|'again'} nivel Nivel de confianza.
  * @param {number} dias Días hasta la siguiente repetición.
+ * @param {string} [vencimiento] Fecha o instante ISO que devuelve FSRS.
+ * @param {Date} [ahora] Instante de referencia para intervalos intradía.
  * @returns {string} Etiqueta localizada del intervalo.
  */
-export function etiquetaIntervalo(nivel, dias) {
+export function etiquetaIntervalo(nivel, dias, vencimiento, ahora = new Date()) {
+  if (typeof vencimiento === 'string' && vencimiento.includes('T')) {
+    const fechaVencimiento = new Date(vencimiento);
+    if (Number.isFinite(fechaVencimiento.getTime())) {
+      const minutos = Math.max(1, Math.ceil((fechaVencimiento.getTime() - ahora.getTime()) / 60_000));
+      if (minutos < 60) return `${minutos} min`;
+      if (minutos < 24 * 60) {
+        const horas = Math.floor(minutos / 60);
+        const minutosRestantes = minutos % 60;
+        return minutosRestantes ? `${horas} h ${minutosRestantes} min` : `${horas} h`;
+      }
+    }
+  }
   if (nivel === 'again' || !(dias > 0)) return 'Hoy';
   return dias === 1 ? '1 día' : `${dias} días`;
 }
