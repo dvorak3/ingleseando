@@ -30,7 +30,10 @@ export const test = base.extend({
       });
       targetPage.on('requestfailed', (request) => {
         if (isLocalhost(request.url())) {
-          diagnostics.requestFailures.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText || 'failed'}`);
+          const error = request.failure()?.errorText || 'failed';
+          if (error !== 'net::ERR_ABORTED') {
+            diagnostics.requestFailures.push(`${request.method()} ${request.url()}: ${error}`);
+          }
         }
       });
 
