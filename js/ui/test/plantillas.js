@@ -152,11 +152,14 @@ function markupTiempos(tiempos) {
  * @returns {string} Marcado final.
  */
 export function plantillaFinal({
-  modo, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
+  modo, testId, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
   falloSincronizacionProgreso, falloSincronizacionFlags, hayMas
 }) {
   const bloqueDebiles = markupCategoriasDebiles(debiles);
   const bloqueTiempos = markupTiempos(tiempos);
+  const urlContinuar = Number.isInteger(testId) && testId > 0
+    ? `test.html?id=${testId}&amp;modo=repaso`
+    : 'test.html?modo=repaso';
   const detalleAgain = modo === 'tema'
     ? `${contadores.again} respuestas «Again»`
     : `${contadores.again} ${contadores.again === 1 ? 'repetición' : 'repeticiones'} por «Again»`;
@@ -184,7 +187,7 @@ export function plantillaFinal({
           ${falloSincronizacionProgreso ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudo sincronizar todo el progreso; sigue guardado en este dispositivo.</p>' : ''}
           ${falloSincronizacionFlags ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudieron enviar todas las correcciones; siguen guardadas en este dispositivo.</p>' : ''}
           <p class="repaso-final-sub">${cola.totalMazo} preguntas en seguimiento · examen en ${cola.diasRestantes} ${cola.diasRestantes === 1 ? 'día' : 'días'}</p>
-          ${hayMas ? `<a class="btn btn--contorno btn--lg" href="test.html?modo=repaso">Seguir con ${cola.colaHoy.length} ${cola.colaHoy.length === 1 ? 'tarjeta más' : 'tarjetas más'}</a>` : ''}
+          ${hayMas ? `<a class="btn btn--contorno btn--lg" href="${urlContinuar}">Seguir con ${cola.colaHoy.length} ${cola.colaHoy.length === 1 ? 'tarjeta más' : 'tarjetas más'}</a>` : ''}
           <a class="btn btn--primario btn--lg" href="index.html">Volver al panel <kbd>Enter</kbd></a>
         </div>
       `;

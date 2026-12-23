@@ -242,6 +242,8 @@ function muestrearPonderado(candidatas, cantidad, pesoBase, testPrevio, maxNueva
 
 /**
  * Construye la cola de hoy considerando vencimientos, configuración, cuotas y categorías débiles.
+ * Si se indica un test, calcula la cola solo con sus tarjetas.
+ * @param {?number} [testId=null] Limita la cola al test indicado.
  * @returns {Object} Cola de tarjetas y resumen de madurez, cuota y días hasta el examen.
  * @mermaid
  * ```mermaid
@@ -253,12 +255,15 @@ function muestrearPonderado(candidatas, cantidad, pesoBase, testPrevio, maxNueva
  *   E --> F[Devolver cola y estadísticas]
  * ```
  */
-function obtenerColaRepasoHoy() {
+function obtenerColaRepasoHoy(testId = null) {
   const ahora = new Date();
   const hoy = hoyISO(ahora);
   const diasRestantes = calcularDiasHastaExamen();
   const config = obtenerConfigAnki();
-  const entradas = Object.entries(obtenerTarjetas()).map(([clave, t]) => ({ clave, ...t }));
+  const todasLasEntradas = Object.entries(obtenerTarjetas()).map(([clave, t]) => ({ clave, ...t }));
+  const entradas = testId === null
+    ? todasLasEntradas
+    : todasLasEntradas.filter((tarjeta) => Number(tarjeta.testId) === testId);
   const estadisticas = calcularEstadisticasCategorias(entradas);
   return calcularColaRepasoHoy(
     entradas, config, diasRestantes, hoy, estadisticas, Math.random, ahora.toISOString()

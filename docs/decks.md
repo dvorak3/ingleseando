@@ -34,8 +34,9 @@ Ejemplo mínimo:
 
 `correcta` empieza en `0`: en el ejemplo la respuesta válida es la segunda
 opción. Para iniciar el deck de gramática incluido, la tarjeta del inicio abre
-`test.html?id=91&modo=estudio`; en modo estudio la aplicación muestra la
-corrección al seleccionar una respuesta.
+`test.html?id=91&modo=repaso`. El modo de repaso inteligente limita la cola a ese
+deck, muestra la corrección al seleccionar una respuesta y pide calificarla para
+programar la siguiente revisión.
 
 Los decks 1–90 siguen siendo los tests publicados del proyecto anterior. El
 deck 91 es el primer contenido de inglés y reutiliza su formato y el motor de

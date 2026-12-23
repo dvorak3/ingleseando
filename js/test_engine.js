@@ -274,6 +274,8 @@ import { crearRepaso } from './ui/test/repaso.js';
     return n >= 1 ? n : null;
   }
 
+  const ID_TEST_REPASO = MODO === 'repaso' ? obtenerIdTest() : null;
+
   // Usa el cargador compartido: prueba data/test_070.json y luego data/test_70.json
   /**
    * Carga el JSON de un test mediante el cargador compartido.
@@ -300,7 +302,7 @@ import { crearRepaso } from './ui/test/repaso.js';
   });
 
   const iniciarRepaso = crearRepaso({
-    MODO, TEMA_ID, BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
+    MODO, TEMA_ID, TEST_ID_REPASO: ID_TEST_REPASO, BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
     sincronizacionInicial, mensajeErrorSincronizacion, modalCorreccion,
     asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki,

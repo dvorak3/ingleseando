@@ -8,7 +8,7 @@ import { plantillaFinal, plantillaResumenBloque } from './plantillas.js';
 /** Crea las acciones de flujo usadas por los listeners. @param {Object} deps Dependencias. */
 export function crearRepasoFlujo(deps) {
   const {
-    MODO, TEMA_ID, BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
+    MODO, TEMA_ID, TEST_ID_REPASO, BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
     aplicarParchesLocalesAlTest, asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki, registrarActividadRepasoInteligente,
     getUltimaSincronizacionOk, obtenerColaRepasoHoy,
@@ -271,7 +271,7 @@ export function crearRepasoFlujo(deps) {
 
   function mostrarFinal() {
     estado.fase = 'final';
-    const e = obtenerColaRepasoHoy();
+    const e = obtenerColaRepasoHoy(TEST_ID_REPASO);
     const sesion = estado.sesion;
     const c = sesion ? sesion.contadores : { hard: 0, medium: 0, easy: 0, again: 0 };
     const repasadas = sesion ? sesion.hechas : 0;
@@ -299,7 +299,8 @@ export function crearRepasoFlujo(deps) {
     cont.innerHTML = plantillaFinal({
       modo: MODO, repasadas, temaTitulo: MODO === 'tema' ? tema.titulo : '',
       contadores: c, rachaMax, cola: e, tiempos, debiles,
-      falloSincronizacionProgreso: false, falloSincronizacionFlags: false, hayMas
+      falloSincronizacionProgreso: false, falloSincronizacionFlags: false, hayMas,
+      testId: TEST_ID_REPASO
     });
   }
 
@@ -323,7 +324,7 @@ export function crearRepasoFlujo(deps) {
         : 'No se pudo preparar el mazo Anki. Comprueba tu conexión y que los tests estén en <code>data/</code>.');
       return;
     }
-    const estadoCola = obtenerColaRepasoHoy();
+    const estadoCola = obtenerColaRepasoHoy(TEST_ID_REPASO);
     if (!estadoCola.totalMazo) {
       vistas.pintarAviso('No se encontró ningún test con respuestas en <code>data/</code>, así que el mazo está vacío.');
       return;

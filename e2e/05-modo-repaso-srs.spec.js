@@ -44,6 +44,31 @@ test('inicializa el mazo desde los JSON locales al abrir el modo repaso', async 
   expect(mazo._tarjetas['001_01']).toBeDefined();
 });
 
+test('el deck Gramática usa Anki, limita la cola a sus preguntas y solicita dificultad', async ({ page, app }) => {
+  const hoy = localDate();
+  const tarjetaNueva = (testId, categoria) => ({
+    testId, preguntaIdx: 0, madurez: 'nueva', fallos: 0,
+    aciertosSeguidos: 0, intervaloDias: 0, proximaRevision: hoy, categoria
+  });
+  await app.seedProgress({
+    _meta: { ankiInicializado: true, fechaExamen: localDate(30) },
+    _tarjetas: {
+      '091_01': tarjetaNueva(91, 'Gramática'),
+      '001_01': tarjetaNueva(1, 'Velocidad')
+    }
+  }, { anki_sync_tests: '1' });
+
+  await page.goto('index.html');
+  await page.getByRole('link', { name: 'Practicar Gramática' }).click();
+  await expect(page).toHaveURL(/test\.html\?id=91&modo=repaso/);
+  await expect(page.locator('#repasoContador')).toHaveText('1 / 1');
+  await expect(page.locator('.repaso-enunciado')).toContainText('She ___ to work by train every day.');
+
+  await page.locator('.opcion--tarjeta').first().click();
+  await expect(page.locator('.repaso-btn-confianza[data-nivel="again"]')).toBeVisible();
+  await expect(page.locator('.repaso-btn-confianza[data-nivel="medium"]')).toBeVisible();
+});
+
 test('la práctica por tema respeta el cooldown y no reencola Again antes de tiempo', async ({ page, app }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const hoy = localDate();
