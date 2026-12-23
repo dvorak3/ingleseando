@@ -15,6 +15,41 @@ test('el registro solicita el correo y espera su confirmación', async ({ page, 
   await expect(page).toHaveURL(/login\.html$/);
 });
 
+test('el acceso y el registro respetan los márgenes de la tarjeta y usan el icono de la app', async ({ page, app }) => {
+  void app;
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('login.html');
+  await expect(page.locator('.auth-brand-icon')).toHaveJSProperty('tagName', 'svg');
+
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+
+    for (const tab of ['Iniciar sesión', 'Crear cuenta']) {
+      await page.getByRole('tab', { name: tab }).click();
+      const bounds = await page.locator('.auth-card').evaluate((card) => {
+        const style = getComputedStyle(card);
+        const cardRect = card.getBoundingClientRect();
+        const contentLeft = cardRect.left + parseFloat(style.paddingLeft);
+        const contentRight = cardRect.right - parseFloat(style.paddingRight);
+        const inputs = [...card.querySelectorAll('[role="tabpanel"]:not([hidden]) input')];
+
+        return inputs.map((input) => {
+          const rect = input.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, contentLeft, contentRight };
+        });
+      });
+
+      expect(bounds.length).toBeGreaterThan(0);
+      for (const input of bounds) {
+        expect(input.left).toBeGreaterThanOrEqual(input.contentLeft);
+        expect(input.left - input.contentLeft).toBeLessThanOrEqual(1);
+        expect(input.right).toBeLessThanOrEqual(input.contentRight);
+        expect(input.contentRight - input.right).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});
+
 test('el acceso sin sesión redirige el test a la página de login', async ({ page, app }) => {
   void app;
   await page.evaluate(() => localStorage.clear());

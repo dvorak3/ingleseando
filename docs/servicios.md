@@ -38,7 +38,7 @@ El estado funcional se guarda principalmente en el objeto `progreso_tests` de `l
 
 Hay dos operaciones de sincronización distintas y complementarias:
 
-1. **Progreso completo:** `guardarProgreso` escribe inmediatamente en `localStorage` y deja una sincronización pendiente. `esperarGuardadoProgreso` intenta vaciarla a Supabase; al abandonar la página también se intenta con `keepalive`. La navegación no espera la confirmación remota: la marca pendiente se conserva localmente si la red falla o se interrumpe la petición. Esta persistencia y sus conflictos se implementan en `infra/almacen-local.js`.
+1. **Progreso completo:** `guardarProgreso` escribe inmediatamente en `localStorage` y agrupa la subida a Supabase tras una breve pausa; también se reintenta al recuperar la conexión y al abandonar la página con `keepalive`. Cada fila remota se identifica por el `auth.uid()` de la cuenta. El caché local registra qué cuenta lo posee y se descarta al cambiar de usuario para no mezclar datos entre cuentas. Al iniciar sesión, el panel descarga y fusiona el progreso remoto antes de cargar los módulos; los cambios locales pendientes se conservan y se reintentan si falla la red. Esta persistencia y sus conflictos se implementan en `infra/almacen-local.js`.
 2. **Lote de correcciones:** `flags.js` conserva una cola aparte en `localStorage` y envía sus filas a `flags_preguntas`, seguidas de un marcador en `flags_sesiones`. Este flujo activa el procesamiento automatizado documentado en [`supabase/README.md`](../supabase/README.md).
 
 Por tanto, una corrección puede existir a la vez como parche local dentro del progreso y como fila pendiente/enviada del sistema de flags. La cola de flags no sustituye al guardado del progreso.

@@ -23,6 +23,9 @@ function crearAlmacen(datos) {
     },
     setItem(clave, valor) {
       valores.set(clave, String(valor));
+    },
+    removeItem(clave) {
+      valores.delete(clave);
     }
   };
 }
@@ -54,6 +57,7 @@ test("la sincronización conserva notas y resultados locales más recientes", as
       }
     }
   };
+  const subidas = [];
   supabaseClient.from = () => {
     let columnas;
     return {
@@ -71,17 +75,27 @@ test("la sincronización conserva notas y resultados locales más recientes", as
             : filaRemota,
           error: null
         };
+      },
+      async upsert(datos) {
+        subidas.push(datos);
+        return { error: null };
       }
     };
   };
 
   await import("../js/servicios/progreso.js");
   const { sincronizarDesdeNube } = await import("../js/servicios/parches.js");
+  const { esperarGuardadoProgreso } = await import("../js/infra/almacen-local.js");
   await sincronizarDesdeNube();
+  assert.equal(await esperarGuardadoProgreso(), true);
 
   const guardado = JSON.parse(storage.getItem(STORAGE_KEY));
   assert.equal(guardado._tarjetas["001_01"].nota, "local");
   assert.equal(guardado.test_017.intentos, 2);
   assert.equal(guardado.test_017.aciertos, 25);
-  assert.equal(storage.getItem(STORAGE_SYNC_KEY), filaRemota.updated_at);
+  assert.equal(subidas.length, 1);
+  assert.equal(subidas[0].datos.test_017.intentos, 2);
+  assert.equal(subidas[0].datos._tarjetas["001_01"].nota, "local");
+  assert.ok(Date.parse(subidas[0].updated_at) > Date.parse(filaRemota.updated_at));
+  assert.equal(storage.getItem(STORAGE_SYNC_KEY), subidas[0].updated_at);
 });

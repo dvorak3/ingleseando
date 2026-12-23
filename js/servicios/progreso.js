@@ -1,7 +1,7 @@
 /**
  * @module
  * @remarks
- * Guardado local y operaciones de progreso del usuario.
+ * Guardado local y operaciones de progreso de la cuenta.
  */
 
 /**

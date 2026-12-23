@@ -1,7 +1,7 @@
 /**
  * @module
  * @remarks
- * Persistencia local del progreso y sincronización explícita con Supabase.
+ * Persistencia local del progreso y sincronización por cuenta con Supabase.
  */
 
 import { SUPABASE_KEY, SUPABASE_URL, asegurarSesionAnonima, supabaseClient } from "./supabase.js";
@@ -15,6 +15,7 @@ import { CLAVE_PROGRESO_LOCAL } from "./actividad-local.js";
 const STORAGE_KEY = CLAVE_PROGRESO_LOCAL;
 const STORAGE_SYNC_KEY = "progreso_tests_ultima_sincronizacion";
 const STORAGE_PENDING_KEY = "progreso_tests_pendiente";
+const STORAGE_OWNER_KEY = "progreso_tests_usuario";
 let fusionarProgresoConfigurado = null;
 
 /**
@@ -39,7 +40,10 @@ function crearAlmacenLocal({
   getSesion = () => asegurarSesionAnonima(getSupabaseClient()),
   getLocalStorage = () => globalThis.localStorage,
   getFetch = () => globalThis.fetch,
+  getSetTimeout = () => globalThis.setTimeout,
+  getClearTimeout = () => globalThis.clearTimeout,
   getNow = () => Date.now(),
+  syncDelayMs = 500,
   getWindow = () => globalThis.window,
   getFusionarProgreso = () => fusionarProgresoConfigurado,
   onSyncState = () => {},
@@ -50,6 +54,7 @@ function crearAlmacenLocal({
   let hayPendiente = false;
   let sincronizacionEnCurso = null;
   let sincronizacionNubeEnCurso = null;
+  let temporizadorSincronizacion = null;
 
   /**
    * Actualiza el estado de sincronización y notifica a la interfaz.
@@ -124,6 +129,30 @@ function crearAlmacenLocal({
   }
 
   /**
+   * Cancela una subida diferida al iniciarse una sincronización inmediata.
+   * @returns {void}
+   */
+  function cancelarSincronizacionProgramada() {
+    if (temporizadorSincronizacion === null) return;
+    getClearTimeout()(temporizadorSincronizacion);
+    temporizadorSincronizacion = null;
+  }
+
+  /**
+   * Programa una subida agrupada para sincronizar los cambios entre dispositivos.
+   * @returns {void}
+   */
+  function programarSincronizacion() {
+    if (temporizadorSincronizacion !== null) return;
+    temporizadorSincronizacion = getSetTimeout()(() => {
+      temporizadorSincronizacion = null;
+      void vaciarProgreso().catch((error) => {
+        logError("Error sincronizando el progreso en segundo plano:", error);
+      });
+    }, syncDelayMs);
+  }
+
+  /**
    * Restaura el estado pendiente desde el almacenamiento al iniciar.
    * @returns {boolean} Si se restauró un cambio pendiente.
    */
@@ -132,6 +161,25 @@ function crearAlmacenLocal({
     hayPendiente = true;
     revision += 1;
     return true;
+  }
+
+  /**
+   * Aísla la copia local para que nunca se fusione con la de otra cuenta.
+   * @param {string} userId Identidad autenticada actual.
+   * @returns {void}
+   */
+  function asegurarPropietarioLocal(userId) {
+    const almacen = leerAlmacen();
+    const propietario = almacen.getItem(STORAGE_OWNER_KEY);
+    if (propietario && propietario !== userId) {
+      for (const clave of [STORAGE_KEY, STORAGE_SYNC_KEY, STORAGE_PENDING_KEY]) {
+        if (typeof almacen.removeItem === "function") almacen.removeItem(clave);
+        else almacen.setItem(clave, "");
+      }
+      hayPendiente = false;
+      revision += 1;
+    }
+    almacen.setItem(STORAGE_OWNER_KEY, userId);
   }
 
   /**
@@ -221,6 +269,16 @@ function crearAlmacenLocal({
     if (sincronizacionNubeEnCurso) return sincronizacionNubeEnCurso;
     const tarea = (async () => {
       try {
+        const sesion = await getSesion();
+        const userId = sesion?.user?.id;
+        if (!userId) throw new Error("No se pudo determinar el usuario de Supabase.");
+        asegurarPropietarioLocal(userId);
+        restaurarPendiente();
+        if (hayPendiente) {
+          programarSincronizacion();
+          return false;
+        }
+
         const { existe } = leerLocal();
         if (!existe) {
           const fila = await descargarFilaNube();
@@ -228,11 +286,26 @@ function crearAlmacenLocal({
         }
 
         const marcaNube = await consultarMarcaNube();
+        if (!marcaNube) {
+          if (Object.keys(leerLocal().progreso).length === 0) return false;
+          marcarPendientePersistido();
+          hayPendiente = true;
+          revision += 1;
+          return await vaciarProgreso();
+        }
+
         const marcaLocal = leerAlmacen().getItem(STORAGE_SYNC_KEY);
-        if (!marcaNube || !marcaEsMasNueva(marcaNube, marcaLocal)) return false;
+        if (!marcaEsMasNueva(marcaNube, marcaLocal)) return false;
         if (!getFusionarProgreso()) return false;
         const fila = await descargarFilaNube();
-        return await fusionarFilaNube(fila);
+        const fusionada = await fusionarFilaNube(fila);
+        if (fusionada && existe) {
+          marcarPendientePersistido();
+          hayPendiente = true;
+          revision += 1;
+          programarSincronizacion();
+        }
+        return fusionada;
       } catch (error) {
         logError("Error leyendo progreso de Supabase:", error);
         return false;
@@ -402,6 +475,7 @@ function crearAlmacenLocal({
    * @returns {Promise<boolean>} Si no quedan cambios pendientes.
    */
   function vaciarProgreso({ keepalive = false } = {}) {
+    cancelarSincronizacionProgramada();
     restaurarPendiente();
     if (sincronizacionEnCurso) {
       return sincronizacionEnCurso.then((resultado) => (
@@ -430,6 +504,7 @@ function crearAlmacenLocal({
     marcarPendientePersistido();
     hayPendiente = true;
     revision += 1;
+    programarSincronizacion();
     return Promise.resolve(true);
   }
 
@@ -443,6 +518,10 @@ function crearAlmacenLocal({
 
   const ventana = getWindow();
   if (ventana && typeof ventana.addEventListener === "function") {
+    ventana.addEventListener("online", () => {
+      restaurarPendiente();
+      if (hayPendiente) programarSincronizacion();
+    });
     ventana.addEventListener("pagehide", () => {
       void vaciarProgreso({ keepalive: true }).catch((error) => {
         logError("Error guardando el progreso al salir:", error);
@@ -506,6 +585,7 @@ export {
   STORAGE_KEY,
   STORAGE_SYNC_KEY,
   STORAGE_PENDING_KEY,
+  STORAGE_OWNER_KEY,
   crearAlmacenLocal,
   configurarFusionProgreso,
   obtenerProgreso,

@@ -8,6 +8,7 @@ const USER_ID = "usuario-test";
 const {
   crearAlmacenLocal,
   STORAGE_KEY,
+  STORAGE_OWNER_KEY,
   STORAGE_PENDING_KEY,
   STORAGE_SYNC_KEY
 } = await import("../js/infra/almacen-local.js");
@@ -47,6 +48,7 @@ function crearEventos() {
 
 function crearCliente({
   fila = null,
+  userId = USER_ID,
   sesion = { access_token: "token-test", user: { id: USER_ID } },
   erroresSubida = [],
   alFallarSubida = () => {},
@@ -62,7 +64,7 @@ function crearCliente({
       },
       async signInAnonymously() {
         iniciosAnonimos += 1;
-        sesion = { access_token: "token-test", user: { id: USER_ID } };
+        sesion = { access_token: "token-test", user: { id: userId } };
         return { data: { session: sesion }, error: null };
       }
     },
@@ -76,7 +78,7 @@ function crearCliente({
         eq(columna, valor) {
           assert.equal(tabla, "progreso");
           assert.equal(columna, "user_id");
-          assert.equal(valor, USER_ID);
+          assert.equal(valor, userId);
           return this;
         },
         async maybeSingle() {
@@ -118,6 +120,7 @@ function crearPrueba({
   datosLocales = {},
   filaNube = null,
   sesionInicial,
+  userId = USER_ID,
   erroresSubida = [],
   alFallarSubida,
   antesDeSubir,
@@ -127,8 +130,9 @@ function crearPrueba({
   const reloj = crearReloj();
   const nube = crearCliente({
     fila: filaNube,
+    userId,
     sesion: sesionInicial === undefined
-      ? { access_token: "token-test", user: { id: USER_ID } }
+      ? { access_token: "token-test", user: { id: userId } }
       : sesionInicial,
     erroresSubida,
     alFallarSubida,
@@ -137,6 +141,8 @@ function crearPrueba({
   const ventana = crearEventos();
   const solicitudesKeepalive = [];
   const errores = [];
+  const temporizadores = new Map();
+  let siguienteTemporizador = 0;
   const api = crearAlmacenLocal({
     getSupabaseClient: () => nube.cliente,
     getLocalStorage: () => almacen,
@@ -144,12 +150,35 @@ function crearPrueba({
       solicitudesKeepalive.push({ url, opciones });
       return { ok: true, status: 204 };
     },
+    getSetTimeout: () => (callback) => {
+      siguienteTemporizador += 1;
+      temporizadores.set(siguienteTemporizador, callback);
+      return siguienteTemporizador;
+    },
+    getClearTimeout: () => (id) => temporizadores.delete(id),
     getNow: reloj.getNow,
     getWindow: () => ventana,
     getFusionarProgreso,
     logError: (...args) => errores.push(args)
   });
-  return { almacen, reloj, nube, ventana, api, solicitudesKeepalive, errores };
+  return {
+    almacen,
+    reloj,
+    nube,
+    ventana,
+    api,
+    solicitudesKeepalive,
+    errores,
+    temporizadores,
+    async ejecutarSincronizacionProgramada() {
+      const entrada = temporizadores.entries().next().value;
+      if (!entrada) return false;
+      const [id, callback] = entrada;
+      temporizadores.delete(id);
+      callback();
+      return await api.esperarGuardadoProgreso();
+    }
+  };
 }
 
 async function asentarPromesas() {
@@ -163,7 +192,7 @@ function datosLocales(progreso, marca = "2026-12-02T12:00:00.000Z") {
   };
 }
 
-test("guardarProgreso conserva los cambios localmente sin sincronizar", async () => {
+test("guardarProgreso conserva localmente y programa una sincronización agrupada", async () => {
   const prueba = crearPrueba({
     datosLocales: datosLocales({ valor: 0 }),
     filaNube: { updated_at: "2026-12-02T12:00:00.000Z", datos: {} }
@@ -171,8 +200,13 @@ test("guardarProgreso conserva los cambios localmente sin sincronizar", async ()
   assert.equal(await prueba.api.guardarProgreso({ valor: 1 }), true);
   assert.equal(await prueba.api.guardarProgreso({ valor: 2 }), true);
   assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), { valor: 2 });
+  assert.equal(prueba.temporizadores.size, 1);
   assert.deepEqual(prueba.nube.consultas, []);
   assert.equal(prueba.nube.subidas.length, 0);
+
+  assert.equal(await prueba.ejecutarSincronizacionProgramada(), true);
+  assert.equal(prueba.nube.subidas.length, 1);
+  assert.deepEqual(prueba.nube.subidas[0].datos, { valor: 2 });
 });
 
 test("esperarGuardadoProgreso sincroniza los cambios locales pendientes", async () => {
@@ -269,6 +303,41 @@ test("sin progreso local descarga y guarda el documento remoto", async () => {
   assert.deepEqual(prueba.nube.consultas, ["datos, updated_at"]);
   assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), fila.datos);
   assert.equal(prueba.almacen.getItem(STORAGE_SYNC_KEY), fila.updated_at);
+});
+
+test("un progreso local sin fila remota se sube a la cuenta actual", async () => {
+  const prueba = crearPrueba({
+    datosLocales: datosLocales({ valor: "histórico local" })
+  });
+
+  await prueba.api.sincronizarDesdeNube();
+
+  assert.equal(prueba.nube.subidas.length, 1);
+  assert.equal(prueba.nube.subidas[0].user_id, USER_ID);
+  assert.deepEqual(prueba.nube.subidas[0].datos, { valor: "histórico local" });
+});
+
+test("al cambiar de cuenta descarta el caché previo y descarga el progreso propio", async () => {
+  const filaCuentaActual = {
+    updated_at: "2026-12-02T13:00:00.000Z",
+    datos: { valor: "progreso de la cuenta actual" }
+  };
+  const prueba = crearPrueba({
+    datosLocales: {
+      ...datosLocales({ valor: "progreso de otra cuenta" }),
+      [STORAGE_OWNER_KEY]: "cuenta-anterior",
+      [STORAGE_PENDING_KEY]: "true"
+    },
+    filaNube: filaCuentaActual,
+    userId: "cuenta-actual"
+  });
+
+  await prueba.api.sincronizarDesdeNube();
+
+  assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), filaCuentaActual.datos);
+  assert.equal(prueba.almacen.getItem(STORAGE_OWNER_KEY), "cuenta-actual");
+  assert.equal(prueba.almacen.getItem(STORAGE_PENDING_KEY), null);
+  assert.equal(prueba.nube.subidas.length, 0);
 });
 
 test("sin sesión crea una identidad anónima y usa su UID para leer el progreso", async () => {

@@ -19,18 +19,28 @@ async function iniciarPanelProtegido() {
   const saludo = document.getElementById('objetivoDiarioTitulo');
   if (saludo) saludo.textContent = `Hola ${nombre}`;
 
+  await import('../../servicios/progreso.js');
+  const { sincronizarDesdeNube, esperarGuardadoProgreso } = await import('../../infra/almacen-local.js');
+  await sincronizarDesdeNube();
+  await esperarGuardadoProgreso();
+
   const btnCerrarSesion = document.getElementById('btnCerrarSesion');
   const mensajeSesion = document.getElementById('authSesionMensaje');
   btnCerrarSesion?.addEventListener('click', async () => {
     btnCerrarSesion.disabled = true;
     try {
+      if (!await esperarGuardadoProgreso()) {
+        throw new Error('No se pudo sincronizar el progreso antes de cerrar sesión.');
+      }
       await servicioAutenticacion.cerrarSesion();
       window.location.replace('./login.html');
     } catch (error) {
       console.error('No se pudo cerrar la sesión:', error);
       if (mensajeSesion) {
         mensajeSesion.hidden = false;
-        mensajeSesion.textContent = 'No se pudo cerrar la sesión. Inténtalo de nuevo.';
+        mensajeSesion.textContent = error.message.includes('sincronizar')
+          ? 'No se pudo sincronizar tu progreso. Revisa la conexión antes de cerrar sesión.'
+          : 'No se pudo cerrar la sesión. Inténtalo de nuevo.';
       }
       btnCerrarSesion.disabled = false;
     }

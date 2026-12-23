@@ -23,13 +23,10 @@
 }
 
 .auth-brand-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--primario);
-  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 22%;
+  flex-shrink: 0;
 }
 
 .auth-brand strong,
@@ -123,6 +120,7 @@
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
+  box-sizing: border-box;
   border: 1px solid var(--borde-fuerte);
   border-radius: var(--radius-md);
   background: var(--bg-pagina);
@@ -178,5 +176,12 @@
 
   .auth-card {
     padding: 22px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-brand-icon {
+    width: 34px;
+    height: 34px;
   }
 }
