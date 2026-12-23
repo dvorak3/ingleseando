@@ -1,15 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { coincideRespuestaVocabulario } from "../js/datos/vocabulario.js";
+import {
+  coincideRespuestaVocabulario,
+  respuestasDesdeDefinicion
+} from "../js/datos/vocabulario.js";
 
-test("compara traducciones ignorando mayúsculas, acentos y puntuación", () => {
+test("compara con los significados de la definición e ignora mayúsculas, acentos y puntuación", () => {
   assert.equal(coincideRespuestaVocabulario(
-    "¿POR QUE estas tan enojado!",
-    "¿Por qué estás tan enojado?"
+    "ENFADADO!",
+    "1. (adj.) Enojado, enfadado."
   ), true);
 });
 
 test("rechaza respuestas distintas y entradas vacías", () => {
-  assert.equal(coincideRespuestaVocabulario("enfadado", "enojado"), false);
-  assert.equal(coincideRespuestaVocabulario("   ", "enojado"), false);
+  const definicion = "1. (sus.) Banco (institución financiera).";
+  assert.equal(coincideRespuestaVocabulario("financiera", definicion), false);
+  assert.equal(coincideRespuestaVocabulario("   ", definicion), false);
+});
+
+test("extrae sinónimos de todos los sentidos sin incluir notas aclaratorias", () => {
+  const definicion = "1. (adj.) Enojado, enfadado.\n2. (sus.) Banco (institución financiera).";
+  assert.deepEqual(respuestasDesdeDefinicion(definicion), [
+    "Enojado",
+    "enfadado",
+    "Banco"
+  ]);
+  assert.equal(coincideRespuestaVocabulario("banco", definicion), true);
 });

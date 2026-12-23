@@ -8,10 +8,26 @@ function normalizarRespuestaVocabulario(texto) {
     .replace(/\s+/g, " ");
 }
 
-function coincideRespuestaVocabulario(respuesta, traduccion) {
-  const respuestaNormalizada = normalizarRespuestaVocabulario(respuesta);
-  return Boolean(respuestaNormalizada)
-    && respuestaNormalizada === normalizarRespuestaVocabulario(traduccion);
+function respuestasDesdeDefinicion(definicion) {
+  return String(definicion ?? "")
+    .split(/\r?\n/)
+    .flatMap((sentido) => sentido
+      .replace(/^\s*\d+\.\s*/, "")
+      .replace(/^\([^)]*\)\s*/, "")
+      .replace(/\([^)]*\)/g, "")
+      .split(/[,;/]/))
+    .map((respuesta) => respuesta.trim().replace(/[.!?]+$/, "").trim())
+    .filter(Boolean);
 }
 
-export { normalizarRespuestaVocabulario, coincideRespuestaVocabulario };
+function coincideRespuestaVocabulario(respuesta, definicion) {
+  const respuestaNormalizada = normalizarRespuestaVocabulario(respuesta);
+  return Boolean(respuestaNormalizada) && respuestasDesdeDefinicion(definicion)
+    .some((respuestaValida) => respuestaNormalizada === normalizarRespuestaVocabulario(respuestaValida));
+}
+
+export {
+  normalizarRespuestaVocabulario,
+  respuestasDesdeDefinicion,
+  coincideRespuestaVocabulario
+};

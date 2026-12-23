@@ -44,7 +44,7 @@ test('inicializa el mazo desde los JSON locales al abrir el modo repaso', async 
   expect(mazo._tarjetas['001_01']).toBeDefined();
 });
 
-test('Oxford 3000 exige traducción, reproduce audio y luego permite calificar en Anki', async ({ page, app }) => {
+test('Oxford 3000 exige el significado, reproduce audio y luego permite calificar en Anki', async ({ page, app }) => {
   const hoy = localDate();
   await app.seedProgress({
     _meta: { ankiInicializado: true, fechaExamen: localDate(30) },
@@ -82,7 +82,14 @@ test('Oxford 3000 exige traducción, reproduce audio y luego permite calificar e
   const traduccion = await page.evaluate(async () => {
     const mazo = await (await fetch('data/oxford3000.json')).json();
     const palabra = document.querySelector('.oxford-palabra .repaso-enunciado').textContent;
-    return mazo.cards.find((card) => card.word === palabra).translation;
+    const definicion = mazo.cards.find((card) => card.word === palabra).definition;
+    return definicion.split(/\r?\n/)[0]
+      .replace(/^\s*\d+\.\s*/, '')
+      .replace(/^\([^)]*\)\s*/, '')
+      .replace(/\([^)]*\)/g, '')
+      .split(/[,;/]/)[0]
+      .replace(/[.!?]+$/, '')
+      .trim();
   });
   await page.locator('#oxfordTraduccion').fill(traduccion.toUpperCase().replace(/[.!¿?¡]/g, ''));
   await page.getByRole('button', { name: 'Corregir' }).click();
@@ -107,7 +114,7 @@ test('Oxford 3000 muestra feedback negativo si la traducción no coincide con el
   await page.locator('#oxfordTraduccion').fill('respuesta que no coincide');
   await page.getByRole('button', { name: 'Corregir' }).click();
   await expect(page.locator('#oxfordFeedback')).toContainText('No es correcto.');
-  await expect(page.locator('#oxfordFeedback')).toContainText('La respuesta esperada es:');
+  await expect(page.locator('#oxfordFeedback')).toContainText('según la definición:');
   await expect(page.locator('.repaso-btn-confianza')).toHaveCount(4);
 });
 

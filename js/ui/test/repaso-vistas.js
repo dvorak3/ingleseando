@@ -16,7 +16,10 @@ import {
 } from './plantillas.js';
 import { crearControlNota } from './notas.js';
 import { guardarNotaTarjeta } from '../../servicios/notas.js';
-import { coincideRespuestaVocabulario } from '../../datos/vocabulario.js';
+import {
+  coincideRespuestaVocabulario,
+  respuestasDesdeDefinicion
+} from '../../datos/vocabulario.js';
 
 /**
  * Crea las funciones de representación del repaso.
@@ -178,14 +181,14 @@ export function crearRepasoVistas(deps) {
       formulario.addEventListener('submit', (event) => {
         event.preventDefault();
         if (!campoTraduccion.value.trim()) {
-          campoTraduccion.setCustomValidity('Escribe la traducción en español antes de corregir.');
+          campoTraduccion.setCustomValidity('Escribe el significado en español antes de corregir.');
           campoTraduccion.reportValidity();
           return;
         }
         campoTraduccion.setCustomValidity('');
         const esCorrecta = coincideRespuestaVocabulario(
           campoTraduccion.value,
-          estadoTarjeta.pregActual.translation
+          estadoTarjeta.pregActual.definition
         );
         getSeleccionarOpcion()(0, esCorrecta);
       });
@@ -271,6 +274,7 @@ export function crearRepasoVistas(deps) {
       const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
       const botonCorregir = el('oxfordCorregir');
       const feedback = el('oxfordFeedback');
+      const respuestasValidas = respuestasDesdeDefinicion(estadoTarjeta.pregActual.definition);
       if (respuesta) respuesta.hidden = false;
       if (campoTraduccion) campoTraduccion.readOnly = true;
       if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
@@ -278,8 +282,8 @@ export function crearRepasoVistas(deps) {
       if (feedback) {
         feedback.classList.add(acierto ? 'oxford-feedback--correcto' : 'oxford-feedback--incorrecto');
         feedback.textContent = acierto
-          ? '¡Correcto! Tu respuesta coincide con la traducción.'
-          : `No es correcto. La respuesta esperada es: ${estadoTarjeta.pregActual.translation}`;
+          ? '¡Correcto! Tu respuesta coincide con un significado de la definición.'
+          : `No es correcto. ${respuestasValidas.length > 1 ? 'Respuestas válidas' : 'Respuesta válida'} según la definición: ${respuestasValidas.join(', ')}.`;
         feedback.hidden = false;
       }
     }

@@ -98,7 +98,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
               ${botonAudio(audioPalabra, "Escuchar palabra")}
             </div>
             <form class="oxford-traduccion-form" id="oxfordTraduccionForm">
-              <label for="oxfordTraduccion">Escribe la traducción en español</label>
+              <label for="oxfordTraduccion">Escribe el significado en español</label>
               <div class="oxford-traduccion-control">
                 <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" required>
                 <button class="btn btn--primario" id="oxfordCorregir" type="submit">Corregir</button>
@@ -107,12 +107,12 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
             <section class="oxford-respuesta" id="oxfordRespuesta" aria-live="polite" hidden>
               <p class="oxford-feedback" id="oxfordFeedback" role="status" hidden></p>
               <dl class="oxford-detalles">
-                ${detalle("Traducción", tarjeta.translation)}
+                ${detalle("Frase de ejemplo en español", tarjeta.translation)}
                 ${detalle("Categoría gramatical", tarjeta.partOfSpeech)}
                 ${detalle("Definición", tarjeta.definition)}
                 ${detalle("Formas irregulares", tarjeta.irregularForms)}
                 ${tarjeta.sentence
-                  ? `<div class="oxford-detalle"><dt>Frase de ejemplo</dt><dd class="oxford-frase-ejemplo"><span>${escaparHTML(tarjeta.sentence)}</span>${botonAudio(audioEjemplo, "Escuchar frase de ejemplo", true)}</dd></div>`
+                  ? `<div class="oxford-detalle"><dt>Frase de ejemplo en inglés</dt><dd class="oxford-frase-ejemplo"><span>${escaparHTML(tarjeta.sentence)}</span>${botonAudio(audioEjemplo, "Escuchar frase de ejemplo", true)}</dd></div>`
                   : ""}
               </dl>
             </section>
