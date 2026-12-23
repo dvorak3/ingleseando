@@ -818,6 +818,67 @@ html.modo-tema .test-column {
   background: var(--aviso-fondo);
 }
 
+.grammar-correccion {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--bg-pagina);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-xl);
+}
+
+.grammar-correccion--exacta {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.grammar-correccion-etiqueta {
+  color: var(--texto-secundario);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.grammar-correccion-frase {
+  margin: 0;
+  color: var(--texto-principal);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.grammar-palabra-corregida {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0 2px;
+}
+
+.grammar-palabra-corregida del {
+  color: var(--fallo);
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+.grammar-palabra-corregida ins {
+  color: var(--exito);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.grammar-cambio-flecha {
+  color: var(--texto-secundario);
+  font-size: 0.8em;
+}
+
+.grammar-separador {
+  padding: 0 6px;
+  color: var(--texto-secundario);
+}
+
 #oxfordCorregir {
   transition: opacity 180ms ease;
 }

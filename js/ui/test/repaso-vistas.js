@@ -4,7 +4,7 @@
  * Vistas DOM de la experiencia de repaso Anki.
  */
 
-import { el, prefiereMovimientoReducido } from '../comun/dom.js';
+import { el, escaparHTML, prefiereMovimientoReducido } from '../comun/dom.js';
 import { etiquetaIntervalo, fechaCortaISO, fmtSeg } from '../comun/formato.js';
 import { ICONO_BANDERA, ICONO_CHECK, ICONO_ASPA, NIVELES } from './presentacion.js';
 import {
@@ -28,23 +28,59 @@ import {
 
 function textoFeedbackTraduccion(evaluacion) {
   if (evaluacion.tipo === 'exacta') return '¡Correcto!';
-  const detalles = evaluacion.diferencias.map((diferencia) => {
-    if (diferencia.tipo === 'segmento') {
-      return `revisa el segmento de respuesta ${diferencia.segmento}`;
+  return evaluacion.tipo === 'errata' ? 'Casi correcta' : 'Revisa las palabras marcadas';
+}
+
+function markupSegmentoTraduccion(texto, diferencias) {
+  const partes = texto.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*|[^\p{L}\p{N}]+/gu) || [];
+  const totalPalabras = (texto.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length;
+  const marcadas = [];
+  const colaPuntuacion = [];
+  let palabra = 0;
+  for (const parte of partes) {
+    if (!/^[\p{L}\p{N}]/u.test(parte)) {
+      const faltanAlFinal = diferencias.some((item) => (
+        item.tipo === 'ausente' && item.palabra > totalPalabras
+      ));
+      (faltanAlFinal && palabra === totalPalabras ? colaPuntuacion : marcadas)
+        .push(escaparHTML(parte));
+      continue;
     }
-    const posicion = `palabra ${diferencia.palabra}`;
-    if (diferencia.tipo === 'sobrante') {
-      return `en la ${posicion} sobra «${diferencia.escrita}»`;
+    palabra += 1;
+    for (const diferencia of diferencias.filter((item) => (
+      item.tipo === 'ausente' && item.palabra === palabra
+    ))) {
+      marcadas.push(`<span class="grammar-palabra-corregida"><ins>${escaparHTML(diferencia.esperada)}</ins></span> `);
     }
-    if (diferencia.tipo === 'ausente') {
-      return `falta «${diferencia.esperada}» en la ${posicion}`;
+    const diferencia = diferencias.find((item) => (
+      item.escrita && item.palabra === palabra
+    ));
+    if (!diferencia) {
+      marcadas.push(escaparHTML(parte));
+      continue;
     }
-    return `en la ${posicion} «${diferencia.escrita}» debería ser «${diferencia.esperada}»`;
-  });
-  if (evaluacion.tipo === 'errata') {
-    return `Casi correcta: ${detalles[0]}.`;
+    const escrita = diferencia.escrita ? `<del>${escaparHTML(parte)}</del>` : '';
+    const esperada = diferencia.esperada ? `<ins>${escaparHTML(diferencia.esperada)}</ins>` : '';
+    const separador = escrita && esperada
+      ? '<span class="grammar-cambio-flecha" aria-label="se corrige a">→</span>'
+      : '';
+    marcadas.push(`<span class="grammar-palabra-corregida">${escrita}${separador}${esperada}</span>`);
   }
-  return `No es correcto: ${detalles.join('; ')}.`;
+  for (const diferencia of diferencias.filter((item) => (
+    item.tipo === 'ausente' && item.palabra > palabra
+  ))) {
+    marcadas.push(` <span class="grammar-palabra-corregida"><ins>${escaparHTML(diferencia.esperada)}</ins></span>`);
+  }
+  marcadas.push(...colaPuntuacion);
+  return marcadas.join('');
+}
+
+function markupCorreccionTraduccion(respuestas, evaluacion) {
+  return respuestas.map((respuesta, indice) => {
+    const segmento = indice + 1;
+    const diferencias = evaluacion.diferencias.filter((item) => item.segmento === segmento);
+    return markupSegmentoTraduccion(respuesta, diferencias);
+  }).join(' <span class="grammar-separador">/</span> ');
 }
 
 /**
@@ -384,6 +420,7 @@ export function crearRepasoVistas(deps) {
       const respuesta = el('grammarRespuesta');
       const feedback = el('grammarFeedback');
       const respuestaCorrecta = el('grammarRespuestaCorrecta');
+      const correccion = el('grammarCorreccion');
       const campos = [...cont.querySelectorAll('.grammar-respuesta')];
       const esTraduccion = estadoTarjeta.pregActual.type === 'translation_es_en';
       const evaluacionTraduccion = esTraduccion
@@ -419,6 +456,16 @@ export function crearRepasoVistas(deps) {
           : acierto ? '¡Correcto!' : 'No es correcto.';
         if (casiCorrecta) feedback.classList.remove('oxford-feedback--sr-only');
         feedback.hidden = false;
+      }
+      if (correccion && evaluacionTraduccion) {
+        correccion.innerHTML = `
+          <span class="grammar-correccion-etiqueta">Tu respuesta</span>
+          <p class="grammar-correccion-frase">${markupCorreccionTraduccion(
+            campos.map((campo) => campo.value),
+            evaluacionTraduccion
+          )}</p>`;
+        correccion.hidden = false;
+        correccion.classList.toggle('grammar-correccion--exacta', evaluacionTraduccion.tipo === 'exacta');
       }
       if (respuestaCorrecta) {
         respuestaCorrecta.textContent = `Respuesta: ${estadoTarjeta.pregActual.last_instance.answer_template}`;

@@ -71,11 +71,14 @@ test('la traducción tolera una errata y señala exactamente dónde está', asyn
   await page.locator('#grammarRespuesta0').fill('He can plau football very well.');
   await page.getByRole('button', { name: 'Corregir' }).click();
 
-  await expect(page.locator('#grammarFeedback')).toHaveText(
-    'Casi correcta: en la palabra 3 «plau» debería ser «play».'
-  );
+  await expect(page.locator('#grammarFeedback')).toHaveText('Casi correcta');
   await expect(page.locator('#grammarFeedback')).toHaveClass(/grammar-feedback--casi/);
   await expect(page.locator('#grammarRespuesta0')).toHaveClass(/grammar-respuesta--casi/);
+  await expect(page.locator('#grammarCorreccion')).toContainText('He can');
+  await expect(page.locator('#grammarCorreccion del')).toHaveText('plau');
+  await expect(page.locator('#grammarCorreccion ins')).toHaveText('play');
+  await expect(page.locator('#grammarCorreccion')).toContainText('football very well.');
+  await expect(page.locator('#grammarCorreccion del')).toHaveCSS('text-decoration-line', 'line-through');
   await expect(page.locator('.repaso-confianza-cab .badge')).toContainText('Sugerida: Medium');
   await expect(page.locator('#grammarRespuestaCorrecta')).toHaveText(
     'Respuesta: He can play football very well.'
@@ -85,4 +88,15 @@ test('la traducción tolera una errata y señala exactamente dónde está', asyn
     const tarjetasGuardadas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
     return tarjetasGuardadas[clave]?.revisiones;
   }, claveTarjeta)).toBe(1);
+});
+
+test('la corrección inserta visualmente las palabras omitidas antes de la puntuación', async ({ page, app }) => {
+  await abrirRegla({ page, app }, 'pingpong_es_en_ps');
+  await page.locator('#grammarRespuesta0').fill('He can play football.');
+  await page.getByRole('button', { name: 'Corregir' }).click();
+
+  const fraseCorregida = page.locator('#grammarCorreccion .grammar-correccion-frase');
+  await expect(fraseCorregida.locator('ins')).toHaveText(['very', 'well']);
+  await expect(fraseCorregida).toContainText('football very well.');
+  await expect(fraseCorregida.locator('ins').last()).toHaveText('well');
 });

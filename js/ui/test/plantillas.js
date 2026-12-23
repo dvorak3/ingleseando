@@ -185,6 +185,7 @@ export function plantillaTarjetaDeckPlantillas({
             </form>
             <section class="oxford-respuesta" id="grammarRespuesta" aria-live="polite" hidden>
               <p class="oxford-feedback" id="grammarFeedback" role="status" hidden></p>
+              <div class="grammar-correccion" id="grammarCorreccion" hidden></div>
               <p class="grammar-respuesta-correcta" id="grammarRespuestaCorrecta" hidden></p>
             </section>
           </div>
