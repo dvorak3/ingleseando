@@ -176,7 +176,6 @@ export function plantillaTarjetaDeckPlantillas({
           </div>
           <div class="repaso-cuerpo">
             <form class="oxford-traduccion-form grammar-form" id="grammarForm">
-              <label for="grammarRespuesta0">${tieneHuecos ? "Completa la frase" : "Escribe la respuesta en inglés"}</label>
               <p class="repaso-enunciado grammar-enunciado">${enunciado}</p>
               ${camposSueltos}
               <div class="oxford-traduccion-control">

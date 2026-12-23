@@ -722,17 +722,37 @@ html.modo-tema .test-column {
 }
 
 .grammar-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
   min-width: 0;
 }
 
+.grammar-tarjeta .repaso-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .grammar-enunciado {
+  width: 100%;
+  margin: 0;
+  grid-area: auto;
+  text-align: center;
   overflow-wrap: anywhere;
+}
+
+.grammar-form .oxford-traduccion-control {
+  justify-content: center;
 }
 
 .grammar-respuestas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -781,6 +801,21 @@ html.modo-tema .test-column {
   margin: 10px 0 0;
   color: var(--texto-principal);
   font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.grammar-respuesta--casi {
+  border-color: var(--aviso);
+  background: var(--aviso-fondo);
+}
+
+.grammar-check--casi {
+  color: var(--aviso);
+}
+
+.grammar-feedback--casi {
+  color: var(--aviso);
+  background: var(--aviso-fondo);
 }
 
 #oxfordCorregir {

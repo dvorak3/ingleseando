@@ -171,4 +171,155 @@ export function coincideRespuestaDeck(respuestas, instancia) {
   });
 }
 
+function palabrasDeFrase(texto) {
+  return normalizarRespuestaDeck(texto)
+    .replace(/[’]/g, "'")
+    .match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || [];
+}
+
+function distanciaEdicionUno(a, b) {
+  const izquierda = [...a];
+  const derecha = [...b];
+  if (Math.abs(izquierda.length - derecha.length) > 1) return false;
+
+  const matriz = Array.from({ length: izquierda.length + 1 }, () => (
+    Array(derecha.length + 1).fill(0)
+  ));
+  for (let i = 0; i <= izquierda.length; i += 1) matriz[i][0] = i;
+  for (let j = 0; j <= derecha.length; j += 1) matriz[0][j] = j;
+  for (let i = 1; i <= izquierda.length; i += 1) {
+    for (let j = 1; j <= derecha.length; j += 1) {
+      const coste = izquierda[i - 1] === derecha[j - 1] ? 0 : 1;
+      matriz[i][j] = Math.min(
+        matriz[i - 1][j] + 1,
+        matriz[i][j - 1] + 1,
+        matriz[i - 1][j - 1] + coste
+      );
+      if (
+        i > 1 && j > 1
+        && izquierda[i - 1] === derecha[j - 2]
+        && izquierda[i - 2] === derecha[j - 1]
+      ) {
+        matriz[i][j] = Math.min(matriz[i][j], matriz[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return matriz[izquierda.length][derecha.length] <= 1;
+}
+
+function diferenciasPalabras(escrita, esperada, numeroSegmento) {
+  const palabrasEscritas = palabrasDeFrase(escrita);
+  const palabrasEsperadas = palabrasDeFrase(esperada);
+  const filas = palabrasEscritas.length + 1;
+  const columnas = palabrasEsperadas.length + 1;
+  const matriz = Array.from({ length: filas }, () => Array(columnas).fill(0));
+  for (let i = 0; i < filas; i += 1) matriz[i][0] = i;
+  for (let j = 0; j < columnas; j += 1) matriz[0][j] = j;
+  for (let i = 1; i < filas; i += 1) {
+    for (let j = 1; j < columnas; j += 1) {
+      const coste = palabrasEscritas[i - 1] === palabrasEsperadas[j - 1] ? 0 : 1;
+      matriz[i][j] = Math.min(
+        matriz[i - 1][j] + 1,
+        matriz[i][j - 1] + 1,
+        matriz[i - 1][j - 1] + coste
+      );
+    }
+  }
+
+  const diferencias = [];
+  let i = palabrasEscritas.length;
+  let j = palabrasEsperadas.length;
+  while (i > 0 || j > 0) {
+    if (
+      i > 0 && j > 0
+      && palabrasEscritas[i - 1] === palabrasEsperadas[j - 1]
+      && matriz[i][j] === matriz[i - 1][j - 1]
+    ) {
+      i -= 1;
+      j -= 1;
+    } else if (i > 0 && matriz[i][j] === matriz[i - 1][j] + 1) {
+      diferencias.push({
+        segmento: numeroSegmento,
+        palabra: j + 1,
+        escrita: palabrasEscritas[i - 1],
+        esperada: null,
+        tipo: "sobrante"
+      });
+      i -= 1;
+    } else if (j > 0 && matriz[i][j] === matriz[i][j - 1] + 1) {
+      diferencias.push({
+        segmento: numeroSegmento,
+        palabra: j,
+        escrita: null,
+        esperada: palabrasEsperadas[j - 1],
+        tipo: "ausente"
+      });
+      j -= 1;
+    } else {
+      diferencias.push({
+        segmento: numeroSegmento,
+        palabra: j,
+        escrita: palabrasEscritas[i - 1],
+        esperada: palabrasEsperadas[j - 1],
+        tipo: "errata"
+      });
+      i -= 1;
+      j -= 1;
+    }
+  }
+  return diferencias.reverse();
+}
+
+/**
+ * Evalúa una frase traducida por palabras y tolera una única errata de un carácter.
+ * @param {string[]} respuestas Frases escritas por el alumno.
+ * @param {Object} instancia Instancia efímera de la tarjeta.
+ * @returns {{correcta: boolean, tipo: string, diferencias: Object[]}} Resultado detallado.
+ */
+export function evaluarTraduccionDeck(respuestas, instancia) {
+  const candidatas = [instancia.answer_template, ...(instancia.accepted_alternatives || [])]
+    .map(segmentosRespuesta);
+  const resultados = candidatas.map((segmentos) => {
+    const diferencias = [];
+    if (segmentos.length !== respuestas.length) {
+      return {
+        correcta: false,
+        tipo: "incorrecta",
+        diferencias: [{
+          segmento: Math.min(respuestas.length, segmentos.length) + 1,
+          palabra: 1,
+          escrita: null,
+          esperada: segmentos[respuestas.length] || null,
+          tipo: "segmento"
+        }]
+      };
+    }
+    respuestas.forEach((respuesta, indice) => {
+      diferencias.push(...diferenciasPalabras(respuesta, segmentos[indice], indice + 1));
+    });
+    return { correcta: diferencias.length === 0, tipo: "incorrecta", diferencias };
+  });
+  const exacta = resultados.find((resultado) => resultado.correcta);
+  if (exacta) return { ...exacta, tipo: "exacta" };
+
+  const masCercana = resultados.reduce((mejor, resultado) => (
+    resultado.diferencias.length < mejor.diferencias.length ? resultado : mejor
+  ));
+  const esErrataUnica = masCercana.diferencias.length === 1
+    && masCercana.diferencias[0].tipo === "errata"
+    && Math.min(
+      masCercana.diferencias[0].escrita.length,
+      masCercana.diferencias[0].esperada.length
+    ) >= 4
+    && distanciaEdicionUno(
+      masCercana.diferencias[0].escrita,
+      masCercana.diferencias[0].esperada
+    );
+  return {
+    correcta: esErrataUnica,
+    tipo: esErrataUnica ? "errata" : "incorrecta",
+    diferencias: masCercana.diferencias
+  };
+}
+
 export { contarHuecos, segmentosRespuesta };

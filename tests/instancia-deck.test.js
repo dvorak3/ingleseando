@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   coincideRespuestaDeck,
   crearInstanciaDeck,
+  evaluarTraduccionDeck,
   validarDeckPlantillas
 } from "../js/datos/instancia-deck.js";
 
@@ -64,6 +65,53 @@ test("una respuesta segmentada puede mostrarse en un solo hueco", () => {
   const deckPrueba = { ...deck, cards: [regla] };
 
   assert.equal(validarDeckPlantillas(deckPrueba), deckPrueba);
+});
+
+test("las traducciones aceptan una errata aislada y devuelven su palabra y posición", () => {
+  const evaluacion = evaluarTraduccionDeck(
+    ["He can plau football very well"],
+    {
+      answer_template: "He can play football very well.",
+      accepted_alternatives: []
+    }
+  );
+
+  assert.deepEqual(evaluacion, {
+    correcta: true,
+    tipo: "errata",
+    diferencias: [{
+      segmento: 1,
+      palabra: 3,
+      escrita: "plau",
+      esperada: "play",
+      tipo: "errata"
+    }]
+  });
+});
+
+test("las traducciones no aceptan frases con varios errores e indican cada palabra", () => {
+  const evaluacion = evaluarTraduccionDeck(
+    ["She can run fast"],
+    {
+      answer_template: "He can play football very well.",
+      accepted_alternatives: []
+    }
+  );
+
+  assert.equal(evaluacion.correcta, false);
+  assert.equal(evaluacion.tipo, "incorrecta");
+  assert.deepEqual(
+    evaluacion.diferencias.map(({ palabra, escrita, esperada, tipo }) => (
+      { palabra, escrita, esperada, tipo }
+    )),
+    [
+      { palabra: 1, escrita: "she", esperada: "he", tipo: "errata" },
+      { palabra: 3, escrita: "run", esperada: "play", tipo: "errata" },
+      { palabra: 4, escrita: "fast", esperada: "football", tipo: "errata" },
+      { palabra: 5, escrita: null, esperada: "very", tipo: "ausente" },
+      { palabra: 6, escrita: null, esperada: "well", tipo: "ausente" }
+    ]
+  );
 });
 
 test("las plantillas normalizan espacios cuando el verbo no tiene objeto", () => {

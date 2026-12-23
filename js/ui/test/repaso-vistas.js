@@ -21,7 +21,31 @@ import {
   coincideRespuestaVocabulario,
   respuestasDesdeDefinicion
 } from '../../datos/vocabulario.js';
-import { coincideRespuestaDeck } from '../../datos/instancia-deck.js';
+import {
+  coincideRespuestaDeck,
+  evaluarTraduccionDeck
+} from '../../datos/instancia-deck.js';
+
+function textoFeedbackTraduccion(evaluacion) {
+  if (evaluacion.tipo === 'exacta') return '¡Correcto!';
+  const detalles = evaluacion.diferencias.map((diferencia) => {
+    if (diferencia.tipo === 'segmento') {
+      return `revisa el segmento de respuesta ${diferencia.segmento}`;
+    }
+    const posicion = `palabra ${diferencia.palabra}`;
+    if (diferencia.tipo === 'sobrante') {
+      return `en la ${posicion} sobra «${diferencia.escrita}»`;
+    }
+    if (diferencia.tipo === 'ausente') {
+      return `falta «${diferencia.esperada}» en la ${posicion}`;
+    }
+    return `en la ${posicion} «${diferencia.escrita}» debería ser «${diferencia.esperada}»`;
+  });
+  if (evaluacion.tipo === 'errata') {
+    return `Casi correcta: ${detalles[0]}.`;
+  }
+  return `No es correcto: ${detalles.join('; ')}.`;
+}
 
 /**
  * Crea las funciones de representación del repaso.
@@ -210,12 +234,18 @@ export function crearRepasoVistas(deps) {
           mostrarRespuesta();
           return;
         }
+        const instancia = estadoTarjeta.pregActual.last_instance;
+        const evaluacion = estadoTarjeta.pregActual.type === 'translation_es_en'
+          ? evaluarTraduccionDeck(campos.map((campo) => campo.value), instancia)
+          : {
+            correcta: coincideRespuestaDeck(
+              campos.map((campo) => campo.value),
+              instancia
+            )
+          };
         getSeleccionarOpcion()(
           0,
-          coincideRespuestaDeck(
-            campos.map((campo) => campo.value),
-            estadoTarjeta.pregActual.last_instance
-          )
+          evaluacion.correcta
         );
       });
       stage.querySelector('#grammarMostrarRespuesta').addEventListener('click', mostrarRespuesta);
@@ -355,17 +385,27 @@ export function crearRepasoVistas(deps) {
       const feedback = el('grammarFeedback');
       const respuestaCorrecta = el('grammarRespuestaCorrecta');
       const campos = [...cont.querySelectorAll('.grammar-respuesta')];
+      const esTraduccion = estadoTarjeta.pregActual.type === 'translation_es_en';
+      const evaluacionTraduccion = esTraduccion
+        ? evaluarTraduccionDeck(
+          campos.map((campo) => campo.value),
+          estadoTarjeta.pregActual.last_instance
+        )
+        : null;
+      const casiCorrecta = evaluacionTraduccion?.tipo === 'errata';
       if (respuesta) respuesta.hidden = false;
       campos.forEach((campo, indice) => {
         campo.readOnly = true;
-        campo.classList.toggle('oxford-traduccion--correcta', acierto);
+        campo.classList.toggle('oxford-traduccion--correcta', acierto && !casiCorrecta);
         campo.classList.toggle('oxford-traduccion--incorrecta', !acierto);
+        campo.classList.toggle('grammar-respuesta--casi', casiCorrecta);
         campo.setAttribute('aria-invalid', String(!acierto));
         const check = el(`grammarCheck${indice}`);
         if (check) {
           check.hidden = false;
-          check.textContent = acierto ? '✓' : '×';
+          check.textContent = casiCorrecta ? '!' : acierto ? '✓' : '×';
           check.classList.toggle('oxford-traduccion-check--incorrecta', !acierto);
+          check.classList.toggle('grammar-check--casi', casiCorrecta);
         }
       });
       el('grammarCorregir').hidden = true;
@@ -373,7 +413,11 @@ export function crearRepasoVistas(deps) {
       if (feedback) {
         feedback.classList.toggle('oxford-feedback--sr-only', acierto);
         feedback.classList.toggle('oxford-feedback--incorrecto', !acierto);
-        feedback.textContent = acierto ? '¡Correcto!' : 'No es correcto.';
+        feedback.classList.toggle('grammar-feedback--casi', casiCorrecta);
+        feedback.textContent = evaluacionTraduccion
+          ? textoFeedbackTraduccion(evaluacionTraduccion)
+          : acierto ? '¡Correcto!' : 'No es correcto.';
+        if (casiCorrecta) feedback.classList.remove('oxford-feedback--sr-only');
         feedback.hidden = false;
       }
       if (respuestaCorrecta) {

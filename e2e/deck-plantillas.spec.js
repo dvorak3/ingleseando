@@ -6,8 +6,8 @@ const deck = JSON.parse(
   await readFile(new URL('../deck_survival_motores.json', import.meta.url), 'utf8')
 );
 
-test('Present Simple vs Continuous mantiene dos respuestas inline y las califica por regla', async ({ page, app }) => {
-  const indice = deck.cards.findIndex((card) => card.rule_id === 'contrast_ps_vs_pc');
+async function abrirRegla({ page, app }, ruleId) {
+  const indice = deck.cards.findIndex((card) => card.rule_id === ruleId);
   const claveTarjeta = `9400_${String(indice + 1).padStart(2, '0')}`;
   const hoy = localDate();
   const tarjetas = Object.fromEntries(deck.cards.map((_, preguntaIdx) => {
@@ -37,9 +37,19 @@ test('Present Simple vs Continuous mantiene dos respuestas inline y las califica
   });
   await page.addInitScript(() => { Math.random = () => 0; });
   await page.goto('test.html?modo=repaso&deck=survival_motores_a1_a2');
+  return claveTarjeta;
+}
 
+test('Present Simple vs Continuous centra la frase y muestra dos respuestas inline', async ({ page, app }) => {
+  const claveTarjeta = await abrirRegla({ page, app }, 'contrast_ps_vs_pc');
   await expect(page.locator('.repaso-contexto')).toContainText('Present Simple vs Continuous');
+  await expect(page.getByText('Completa la frase')).toHaveCount(0);
   await expect(page.locator('.grammar-respuesta')).toHaveCount(2);
+  await expect(page.locator('.grammar-enunciado')).toHaveCSS('text-align', 'center');
+  const posicionEnunciado = await page.locator('.grammar-enunciado').boundingBox();
+  const posicionBotones = await page.locator('.grammar-form .oxford-traduccion-control').boundingBox();
+  expect(posicionBotones.y).toBeGreaterThanOrEqual(posicionEnunciado.y + posicionEnunciado.height);
+  await expect(page.locator('.grammar-form .oxford-traduccion-control')).toHaveCSS('justify-content', 'center');
   await page.locator('#grammarRespuesta0').fill(' PLAYS ');
   await page.locator('#grammarRespuesta1').fill(" ISN'T   PLAYING ");
   await page.getByRole('button', { name: 'Corregir' }).click();
@@ -47,6 +57,29 @@ test('Present Simple vs Continuous mantiene dos respuestas inline y las califica
   await expect(page.locator('#grammarFeedback')).toHaveText('¡Correcto!');
   await expect(page.locator('.grammar-respuesta').first()).toHaveClass(/oxford-traduccion--correcta/);
   await expect(page.locator('#grammarRespuestaCorrecta')).toHaveText("Respuesta: plays / isn't playing");
+  await page.locator('.repaso-btn-confianza[data-nivel="medium"]').click();
+  await expect.poll(() => page.evaluate((clave) => {
+    const tarjetasGuardadas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
+    return tarjetasGuardadas[clave]?.revisiones;
+  }, claveTarjeta)).toBe(1);
+});
+
+test('la traducción tolera una errata y señala exactamente dónde está', async ({ page, app }) => {
+  const claveTarjeta = await abrirRegla({ page, app }, 'pingpong_es_en_ps');
+  await expect(page.locator('#grammarRespuesta0')).toBeVisible();
+  await expect(page.locator('.grammar-enunciado')).toContainText('sabe jugar al fútbol');
+  await page.locator('#grammarRespuesta0').fill('He can plau football very well.');
+  await page.getByRole('button', { name: 'Corregir' }).click();
+
+  await expect(page.locator('#grammarFeedback')).toHaveText(
+    'Casi correcta: en la palabra 3 «plau» debería ser «play».'
+  );
+  await expect(page.locator('#grammarFeedback')).toHaveClass(/grammar-feedback--casi/);
+  await expect(page.locator('#grammarRespuesta0')).toHaveClass(/grammar-respuesta--casi/);
+  await expect(page.locator('.repaso-confianza-cab .badge')).toContainText('Sugerida: Medium');
+  await expect(page.locator('#grammarRespuestaCorrecta')).toHaveText(
+    'Respuesta: He can play football very well.'
+  );
   await page.locator('.repaso-btn-confianza[data-nivel="medium"]').click();
   await expect.poll(() => page.evaluate((clave) => {
     const tarjetasGuardadas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
