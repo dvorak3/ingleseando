@@ -135,7 +135,7 @@ export function plantillaResultado({
 }) {
   const titulo = esVocabulario ? "Califica cuánto recordabas" : "Calibrar confianza";
   const estado = esVocabulario
-    ? "Respuesta revelada"
+    ? `Sugerida: ${ETIQUETA_NIVEL[nivelSugerido]}`
     : acierto ? "¡Correcto!" : "Incorrecta";
   const claseEstado = esVocabulario
     ? "badge--neutro"
@@ -146,7 +146,7 @@ export function plantillaResultado({
           <span class="badge ${claseEstado} optical-right">${estado}</span>
         </div>
         <p class="repaso-sugerencia nivel-${nivelSugerido}">
-          <span class="repaso-sugerencia-tag optical-left">Sugerida: ${escaparHTML(ETIQUETA_NIVEL[nivelSugerido])}</span>
+          ${esVocabulario ? '' : `<span class="repaso-sugerencia-tag optical-left">Sugerida: ${escaparHTML(ETIQUETA_NIVEL[nivelSugerido])}</span>`}
           <span class="repaso-sugerencia-texto">${escaparHTML(textoSugerencia)}</span>
         </p>
         <div class="repaso-confianza-botones">

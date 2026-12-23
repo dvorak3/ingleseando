@@ -233,6 +233,20 @@ test('plantillaResultado mantiene el HTML anterior en ambos casos', () => {
   }
 });
 
+test('plantillaResultado muestra la dificultad sugerida en el encabezado del modo vocabulario', () => {
+  const html = plantillaResultado({
+    acierto: true,
+    nivelSugerido: 'medium',
+    textoSugerencia: 'Elige la dificultad que mejor refleje cuánto recordabas.',
+    botonesHTML: '<button>Medium</button>',
+    esVocabulario: true
+  });
+
+  assert.match(html, /class="badge badge--neutro optical-right">Sugerida: Medium<\/span>/);
+  assert.doesNotMatch(html, /Respuesta revelada/);
+  assert.doesNotMatch(html, /repaso-sugerencia-tag/);
+});
+
 test('plantillaResumenBloque mantiene el HTML anterior en ambos casos', () => {
   const casos = [
     { numeroBloque: 1, correctas: 7, respondidas: 10, titulo: '¡Muy bien!', textoBoton: 'Continuar' },
