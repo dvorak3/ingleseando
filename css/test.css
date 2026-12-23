@@ -571,6 +571,75 @@ html.modo-tema .test-column {
   gap: 18px;
 }
 
+.oxford-palabra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oxford-palabra .repaso-enunciado {
+  margin: 0;
+}
+
+.oxford-audio {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  color: var(--primario);
+  background: var(--primario-fondo);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.oxford-audio:hover {
+  border-color: var(--primario);
+}
+
+.oxford-audio:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 3px;
+}
+
+.oxford-audio svg {
+  width: 22px;
+  height: 22px;
+}
+
+.oxford-traduccion-form {
+  display: grid;
+  gap: 10px;
+}
+
+.oxford-traduccion-form label {
+  color: var(--texto-principal);
+  font-weight: var(--weight-semibold);
+}
+
+.oxford-traduccion-control {
+  display: flex;
+  gap: 10px;
+}
+
+.oxford-traduccion-control input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  color: var(--texto-principal);
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radius-xl);
+  font: inherit;
+}
+
+.oxford-traduccion-control input:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
 .oxford-detalles {
   display: grid;
   gap: 12px;
@@ -602,6 +671,16 @@ html.modo-tema .test-column {
 
 .oxford-audio-estado:empty {
   display: none;
+}
+
+@media (max-width: 520px) {
+  .oxford-traduccion-control {
+    flex-direction: column;
+  }
+
+  .oxford-traduccion-control .btn {
+    align-self: flex-start;
+  }
 }
 
 /* Opciones como tarjetas */

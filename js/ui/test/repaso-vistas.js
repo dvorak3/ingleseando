@@ -171,11 +171,23 @@ export function crearRepasoVistas(deps) {
         madurez: tarjeta.madurez,
         repeticion
       });
-      stage.querySelector('#oxfordMostrarRespuesta')
-        .addEventListener('click', () => getSeleccionarOpcion()(0));
+      const formulario = stage.querySelector('#oxfordTraduccionForm');
+      const campoTraduccion = stage.querySelector('#oxfordTraduccion');
+      campoTraduccion.addEventListener('input', () => campoTraduccion.setCustomValidity(''));
+      formulario.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!campoTraduccion.value.trim()) {
+          campoTraduccion.setCustomValidity('Escribe la traducción en español antes de corregir.');
+          campoTraduccion.reportValidity();
+          return;
+        }
+        campoTraduccion.setCustomValidity('');
+        getSeleccionarOpcion()(0);
+      });
       stage.querySelectorAll('.oxford-audio').forEach((boton) => {
         boton.addEventListener('click', () => reproducirAudioOxford(boton));
       });
+      campoTraduccion.focus();
     } else {
       stage.innerHTML = plantillaTarjeta({
         imagenSrc,
@@ -250,9 +262,13 @@ export function crearRepasoVistas(deps) {
     estadoTarjeta.nivelSugerido = sug.nivel;
     if (esOxford) {
       const respuesta = el('oxfordRespuesta');
-      const botonMostrar = el('oxfordMostrarRespuesta');
+      const campoTraduccion = el('oxfordTraduccion');
+      const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
+      const botonCorregir = el('oxfordCorregir');
       if (respuesta) respuesta.hidden = false;
-      if (botonMostrar) botonMostrar.hidden = true;
+      if (campoTraduccion) campoTraduccion.readOnly = true;
+      if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
+      if (botonCorregir) botonCorregir.hidden = true;
     }
 
     cont.querySelectorAll('.opcion--tarjeta').forEach((btn, idx) => {
@@ -310,6 +326,9 @@ export function crearRepasoVistas(deps) {
     panel.querySelectorAll('.repaso-btn-confianza').forEach((btn) => {
       btn.addEventListener('click', () => getCalificar()(btn.dataset.nivel));
     });
+    if (esOxford) {
+      panel.querySelector(`.repaso-btn-confianza[data-nivel="${sug.nivel}"]`)?.focus();
+    }
     const stage = el('repasoStage');
     const controlNotaAnterior = stage.querySelector('.nota-tarjeta');
     if (controlNotaAnterior) controlNotaAnterior.remove();

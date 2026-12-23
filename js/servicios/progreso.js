@@ -175,7 +175,6 @@ async function persistirResultadoTest(claveTest, aciertos, fallos, total, indice
   const testId = parseInt(String(claveTest).replace(/\D/g, ""), 10);
   const hayFallosRegistrables = Number.isFinite(testId) && indicesFallados && indicesFallados.length;
   const hoy = hoyISO();
-  const dias = hayFallosRegistrables ? calcularDiasHastaExamen() : 1;
   /** @type {Object<string, string>} */
   const categoriasPorIndice = {};
   if (hayFallosRegistrables) {
@@ -194,7 +193,6 @@ async function persistirResultadoTest(claveTest, aciertos, fallos, total, indice
       indicesFallados,
       preguntas,
       hoy,
-      dias,
       categoriasPorIndice,
       calcularSiguienteEstadoFsrs
     )
@@ -207,7 +205,6 @@ async function persistirResultadoTest(claveTest, aciertos, fallos, total, indice
       indicesFallados,
       preguntas,
       hoy,
-      dias,
       categoriasPorIndice,
       calcularSiguienteEstadoFsrs,
       fechaActividad

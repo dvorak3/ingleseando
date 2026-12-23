@@ -44,7 +44,7 @@ test('inicializa el mazo desde los JSON locales al abrir el modo repaso', async 
   expect(mazo._tarjetas['001_01']).toBeDefined();
 });
 
-test('Oxford 3000 abre desde Gramática, empieza en A1, reproduce audio y usa calificación Anki', async ({ page, app }) => {
+test('Oxford 3000 exige traducción, reproduce audio y luego permite calificar en Anki', async ({ page, app }) => {
   const hoy = localDate();
   await app.seedProgress({
     _meta: { ankiInicializado: true, fechaExamen: localDate(30) },
@@ -68,7 +68,14 @@ test('Oxford 3000 abre desde Gramática, empieza en A1, reproduce audio y usa ca
   );
   await page.getByRole('button', { name: 'Escuchar palabra' }).click();
   await respuestaAudio;
-  await page.getByRole('button', { name: 'Mostrar respuesta' }).click();
+  await expect(page.locator('#oxfordRespuesta')).toBeHidden();
+  await expect(page.locator('.repaso-btn-confianza')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Corregir' }).click();
+  await expect(page.locator('#oxfordTraduccion')).toBeFocused();
+  await expect(page.locator('#oxfordRespuesta')).toBeHidden();
+  await expect(page.locator('.repaso-btn-confianza')).toHaveCount(0);
+  await page.locator('#oxfordTraduccion').fill('respuesta en español');
+  await page.getByRole('button', { name: 'Corregir' }).click();
   await expect(page.locator('#oxfordRespuesta')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="again"]')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="medium"]')).toBeVisible();

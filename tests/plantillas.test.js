@@ -188,7 +188,7 @@ test('plantillaTarjeta mantiene el HTML anterior en ambos casos', () => {
   }
 });
 
-test('plantillaTarjetaOxford muestra la respuesta y escapa sus datos y audios', () => {
+test('plantillaTarjetaOxford pide traducción y muestra el audio junto a la palabra', () => {
   const html = plantillaTarjetaOxford({
     tarjeta: {
       level: 'A1',
@@ -210,7 +210,11 @@ test('plantillaTarjetaOxford muestra la respuesta y escapa sus datos y audios', 
   assert.match(html, /Oxford 3000/);
   assert.match(html, /apple &lt;script&gt;/);
   assert.match(html, /manzana &amp; pera/);
-  assert.match(html, /id="oxfordMostrarRespuesta"/);
+  assert.match(html, /id="oxfordTraduccion"[^>]*required/);
+  assert.match(html, /id="oxfordCorregir" type="submit">Corregir/);
+  assert.match(html, /aria-label="Escuchar palabra"/);
+  assert.match(html, /class="oxford-palabra"[\s\S]*class="oxford-audio"/);
+  assert.match(html, /id="oxfordRespuesta" aria-live="polite" hidden/);
   assert.match(html, /data-oxford-audio="audio\/oxford3000\/apple\.mp3"/);
   assert.doesNotMatch(html, /<script>/);
 });

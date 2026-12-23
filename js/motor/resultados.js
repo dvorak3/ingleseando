@@ -53,7 +53,6 @@ function fusionarResultadosTests(local, nube, preferirLocal = false) {
  * @param {number[]|null} indicesFallados Índices de preguntas incorrectas.
  * @param {Object[]|null} preguntas Preguntas para registrar categoría en el mazo.
  * @param {string} hoy Fecha de referencia AAAA-MM-DD.
- * @param {number} diasRestantes Días que faltan para el examen.
  * @param {Object<string, string>} categoriasPorIndice Categorías calculadas fuera del motor.
  * @param {(tarjeta: Object<string, *>, ahora: Date, nivel: string, requestRetention: number) => Object<string, *>} calcularSiguienteEstadoFsrs Adaptador FSRS inyectado.
  * @param {string} [fechaActividad] Fecha que se guarda en el historial.
@@ -68,7 +67,6 @@ function calcularProgresoGuardarResultadoTest(
   indicesFallados,
   preguntas,
   hoy,
-  diasRestantes,
   categoriasPorIndice,
   calcularSiguienteEstadoFsrs,
   fechaActividad = fechaActividadDesdeISO(hoy)
@@ -112,7 +110,6 @@ function calcularProgresoGuardarResultadoTest(
       indicesFallados,
       preguntas,
       hoy,
-      diasRestantes,
       categoriasPorIndice,
       calcularSiguienteEstadoFsrs
     );
@@ -131,7 +128,6 @@ function calcularProgresoGuardarResultadoTest(
  * @param {number[]|null} indicesFallados Índices de preguntas incorrectas.
  * @param {Object[]|null} preguntas Preguntas para registrar categoría en el mazo.
  * @param {string} hoy Fecha de referencia AAAA-MM-DD.
- * @param {number} diasRestantes Días que faltan para el examen.
  * @param {Object<string, string>} categoriasPorIndice Categorías calculadas fuera del motor.
  * @param {(tarjeta: Object<string, *>, ahora: Date, nivel: string, requestRetention: number) => Object<string, *>} calcularSiguienteEstadoFsrs Adaptador FSRS inyectado.
  * @returns {ProgresoUsuario} Copia actualizada del progreso.
@@ -145,7 +141,6 @@ function calcularProgresoActualizarResultadoTest(
   indicesFallados,
   preguntas,
   hoy,
-  diasRestantes,
   categoriasPorIndice,
   calcularSiguienteEstadoFsrs
 ) {
@@ -160,7 +155,6 @@ function calcularProgresoActualizarResultadoTest(
       indicesFallados,
       preguntas,
       hoy,
-      diasRestantes,
       categoriasPorIndice,
       calcularSiguienteEstadoFsrs
     );
@@ -200,7 +194,6 @@ function calcularProgresoActualizarResultadoTest(
       indicesFallados,
       preguntas,
       hoy,
-      diasRestantes,
       categoriasPorIndice,
       calcularSiguienteEstadoFsrs
     );

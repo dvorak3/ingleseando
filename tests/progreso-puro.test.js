@@ -9,7 +9,6 @@ import {
 } from '../js/motor/resultados.js';
 
 const HOY = '2026-12-02';
-const DIAS_EXAMEN = 8;
 
 function sinProgramacionFsrs(progreso) {
   const normalizado = JSON.parse(JSON.stringify(progreso));
@@ -68,9 +67,7 @@ function ejecutarCalificacion(entrada, nivel, tiempo, acierto) {
     nivel,
     tiempo,
     acierto,
-    DIAS_EXAMEN,
     HOY,
-    null,
     null,
     calcularSiguienteEstadoFsrs
   );
@@ -115,7 +112,6 @@ function ejecutarRegistro(entrada, testId, indices, preguntas, categorias) {
     indices,
     preguntas,
     HOY,
-    DIAS_EXAMEN,
     categorias,
     calcularSiguienteEstadoFsrs
   );
@@ -197,7 +193,6 @@ function ejecutarResultado(entrada, claveTest, aciertos, fallos, total, indices,
     indices,
     preguntas,
     HOY,
-    DIAS_EXAMEN,
     categorias,
     calcularSiguienteEstadoFsrs,
     fechaActividad
@@ -305,7 +300,6 @@ test('actualizar resultado corrige el último intento sin duplicarlo y registra 
     [1, 4],
     [null, { categoria: 'Velocidad' }, null, null, { categoria: 'Señales' }],
     HOY,
-    DIAS_EXAMEN,
     { 1: 'Velocidad', 4: 'Señales' },
     calcularSiguienteEstadoFsrs
   );

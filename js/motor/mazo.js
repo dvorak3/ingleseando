@@ -30,12 +30,11 @@ import { calcularNuevoEstadoTarjeta } from "./srs.js";
  * @param {number[]} indicesFallados Índices de preguntas falladas desde cero.
  * @param {Object[]|null} preguntas Preguntas que pueden aportar categoría.
  * @param {string} hoy Fecha de referencia AAAA-MM-DD.
- * @param {number} diasRestantes Días que faltan para el examen.
  * @param {Object<string, string>} categoriasPorIndice Categorías calculadas fuera del motor.
  * @param {(tarjeta: Object<string, *>, ahora: Date, nivel: string, requestRetention: number) => Object<string, *>} calcularSiguienteEstadoFsrs Adaptador FSRS inyectado.
  * @returns {ProgresoUsuario} Copia actualizada del progreso.
  */
-function calcularProgresoRegistrarFallosEnMazo(progreso, testId, indicesFallados, preguntas, hoy, diasRestantes, categoriasPorIndice, calcularSiguienteEstadoFsrs) {
+function calcularProgresoRegistrarFallosEnMazo(progreso, testId, indicesFallados, preguntas, hoy, categoriasPorIndice, calcularSiguienteEstadoFsrs) {
   if (!indicesFallados || !indicesFallados.length) return { ...progreso };
 
   const tarjetasActuales = progreso._tarjetas && typeof progreso._tarjetas === "object"
@@ -69,7 +68,6 @@ function calcularProgresoRegistrarFallosEnMazo(progreso, testId, indicesFallados
     tarjetas[clave] = calcularNuevoEstadoTarjeta(
       tarjeta,
       "again",
-      diasRestantes,
       hoy,
       null,
       calcularSiguienteEstadoFsrs

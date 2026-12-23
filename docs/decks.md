@@ -46,10 +46,11 @@ El archivo de publicación es `data/oxford3000.json`; la UI lo carga con
 `level` (`A1`, `A2`, `B1` o `B2`) y las rutas de audio opcionales en `audio`.
 
 El botón Oxford 3000 del inicio abre `test.html?modo=repaso&deck=oxford3000`.
-El usuario empieza en A1. A2, B1 y B2 se habilitan sucesivamente cuando al menos
-el 90 % del nivel anterior está marcado como maduro en FSRS. La tarjeta primero
-muestra la palabra; «Mostrar respuesta» revela traducción, definición y ejemplo.
-Después se califica el recuerdo con los botones Anki habituales.
+el usuario empieza en A1. A2, B1 y B2 se habilitan sucesivamente cuando al menos
+el 90 % del nivel anterior está marcado como maduro en FSRS. La tarjeta muestra
+la palabra inglesa con un control de audio; antes de corregir, el usuario debe
+escribir su traducción al español. «Corregir» revela la solución y los botones
+Anki para calificar el recuerdo.
 
 El APKG de origen es el mazo propio aportado para esta integración. El nivel CEFR
 se asigna a partir del `cefrj-vocabulary-profile-1.5.csv` proporcionado, buscando

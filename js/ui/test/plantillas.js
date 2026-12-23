@@ -77,7 +77,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
   const audioPalabra = tarjeta.audio?.word?.[0];
   const audioEjemplo = tarjeta.audio?.sentence?.[0];
   const botonAudio = (ruta, etiqueta) => ruta
-    ? `<button type="button" class="btn btn--suave oxford-audio" data-oxford-audio="${escaparHTML(ruta)}">${etiqueta}</button>`
+    ? `<button type="button" class="oxford-audio" aria-label="${etiqueta}" data-oxford-audio="${escaparHTML(ruta)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`
     : "";
   const detalle = (etiqueta, valor) => valor
     ? `<div class="oxford-detalle"><dt>${etiqueta}</dt><dd>${escaparHTML(valor)}</dd></div>`
@@ -93,9 +93,17 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
             </span>
           </div>
           <div class="repaso-cuerpo">
-            <h2 class="repaso-enunciado">${escaparHTML(tarjeta.word)}</h2>
-            ${botonAudio(audioPalabra, "Escuchar palabra")}
-            <button type="button" class="btn btn--primario oxford-revelar" id="oxfordMostrarRespuesta">Mostrar respuesta</button>
+            <div class="oxford-palabra">
+              <h2 class="repaso-enunciado">${escaparHTML(tarjeta.word)}</h2>
+              ${botonAudio(audioPalabra, "Escuchar palabra")}
+            </div>
+            <form class="oxford-traduccion-form" id="oxfordTraduccionForm">
+              <label for="oxfordTraduccion">Escribe la traducción en español</label>
+              <div class="oxford-traduccion-control">
+                <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" required>
+                <button class="btn btn--primario" id="oxfordCorregir" type="submit">Corregir</button>
+              </div>
+            </form>
             <section class="oxford-respuesta" id="oxfordRespuesta" aria-live="polite" hidden>
               <dl class="oxford-detalles">
                 ${detalle("Traducción", tarjeta.translation)}
@@ -110,7 +118,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
           </div>
         </article>
         <section class="repaso-confianza" id="repasoConfianza" aria-label="Calificar recuerdo" hidden></section>
-        <p class="repaso-ayuda" id="repasoAyuda">Intenta recordar el significado antes de mostrar la respuesta.</p>
+        <p class="repaso-ayuda" id="repasoAyuda">Escribe la traducción en español y pulsa «Corregir» para ver la respuesta.</p>
         <p class="repaso-aviso-nube" id="repasoAvisoNube" hidden>⚠ No se pudo sincronizar con la nube; el avance está guardado en este dispositivo.</p>
       `;
 }

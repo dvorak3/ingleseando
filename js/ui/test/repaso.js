@@ -97,7 +97,7 @@ export function crearRepaso(deps) {
 
     document.addEventListener('keydown', (e) => {
       if (modalCorreccion.estaAbierto()) return;
-      if (e.target instanceof HTMLTextAreaElement) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
 
       if (fase === 'pregunta') {

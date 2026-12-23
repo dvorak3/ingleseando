@@ -42,11 +42,9 @@ import {
   calcularProgresoRegistrarFallosEnMazo
 } from "../motor/mazo.js";
 import {
-  calcularRetencionHastaExamen,
   calcularNuevoEstadoTarjeta,
   calcularProgresoCalificarTarjetaAnki
 } from "../motor/srs.js";
-import { crearAzarSembrado } from "../motor/azar.js";
 import {
   estadisticasPorCategoria,
   categoriasDebiles
@@ -72,22 +70,13 @@ import { categoriaDePregunta, obtenerTarjetas } from "./mazo.js";
  * @param {string} hoy Fecha local ISO de la operación.
  * @param {Object<string, *>} tarjetas Estado actual del mazo.
  * @param {Object<string, *>} config Configuración Anki normalizada.
- * @param {number} diasRestantes Días naturales hasta el examen.
  * @param {Date} [ahora] Instante que usa FSRS para programar pasos intradiarios.
- * @returns {Object<string, *>} Opciones de planificación con retención ajustada y azar sembrado.
+ * @returns {Object<string, *>} Opciones de FSRS.
  */
-function contextoProgramacionDiaFacil(clave, nivel, hoy, tarjetas, config, diasRestantes, ahora = new Date()) {
-  const tarjeta = tarjetas[clave];
-  const revisiones = tarjeta ? Number(tarjeta.revisiones) || 0 : 0;
+function contextoFsrs(config, ahora = new Date()) {
   return {
-    diasFaciles: config.diasFaciles,
-    tarjetas,
-    clave,
     ahora,
-    azar: crearAzarSembrado(`${clave}|${revisiones}|${hoy}|${nivel}`),
-    ...(Number.isFinite(config.requestRetention)
-      ? { requestRetention: calcularRetencionHastaExamen(config.requestRetention, diasRestantes) }
-      : {})
+    requestRetention: config.requestRetention
   };
 }
 
@@ -95,7 +84,7 @@ function contextoProgramacionDiaFacil(clave, nivel, hoy, tarjetas, config, diasR
  * Calcula los intervalos que mostrarían los botones de confianza para una tarjeta.
  * @param {string} clave Clave de tarjeta.
  * @returns {Object<string, number>|null} Intervalos por nivel o null si no existe.
- * @remarks Usa el mismo FSRS, retención dinámica, tope preexamen y distribución por días fáciles que la calificación.
+ * @remarks Usa la retención configurada y el intervalo natural propuesto por FSRS.
  */
 function previsualizarIntervalosTarjeta(clave) {
   const tarjetas = obtenerTarjetas();
@@ -103,15 +92,13 @@ function previsualizarIntervalosTarjeta(clave) {
   if (!tarjeta) return null;
   const ahora = new Date();
   const hoy = hoyISO(ahora);
-  const dias = calcularDiasHastaExamen();
   const config = obtenerConfigAnki();
   const resultado = {};
   ["hard", "medium", "easy", "again"].forEach((nivel) => {
-    const contexto = contextoProgramacionDiaFacil(clave, nivel, hoy, tarjetas, config, dias, ahora);
+    const contexto = contextoFsrs(config, ahora);
     resultado[nivel] = calcularNuevoEstadoTarjeta(
       tarjeta,
       nivel,
-      dias,
       hoy,
       contexto,
       calcularSiguienteEstadoFsrs
@@ -134,22 +121,16 @@ function calificarTarjetaAnki(clave, nivelConfianza, tiempoSegundos, acierto) {
   const ahora = new Date();
   const hoy = hoyISO(ahora);
   const config = obtenerConfigAnki();
-  const diasRestantes = calcularDiasHastaExamen();
-  const contexto = contextoProgramacionDiaFacil(
-    clave, nivelConfianza, hoy, progreso._tarjetas || {}, config, diasRestantes, ahora
-  );
   const nuevoProgreso = calcularProgresoCalificarTarjetaAnki(
     progreso,
     clave,
     nivelConfianza,
     tiempoSegundos,
     acierto,
-    diasRestantes,
     hoy,
     config,
-    contexto.azar,
     calcularSiguienteEstadoFsrs,
-    contexto.ahora
+    ahora
   );
   guardarProgreso(nuevoProgreso);
   return nuevoProgreso._tarjetas[clave];
@@ -168,7 +149,6 @@ function registrarFallosEnMazo(progreso, testId, indicesFallados, preguntas = nu
   if (!progreso._tarjetas || typeof progreso._tarjetas !== "object") progreso._tarjetas = {};
   const tarjetasActuales = progreso._tarjetas;
   const hoy = hoyISO();
-  const dias = calcularDiasHastaExamen();
   /** @type {Object<string, string>} */
   const categoriasPorIndice = {};
   indicesFallados.forEach((idx) => {
@@ -181,7 +161,6 @@ function registrarFallosEnMazo(progreso, testId, indicesFallados, preguntas = nu
     indicesFallados,
     preguntas,
     hoy,
-    dias,
     categoriasPorIndice,
     calcularSiguienteEstadoFsrs
   );

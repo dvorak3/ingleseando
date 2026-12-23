@@ -88,7 +88,6 @@ test("tarjetas nuevas y antiguas sin opcionales tienen la misma forma", () => {
     [0],
     null,
     HOY,
-    8,
     {},
     calcularSiguienteEstadoFsrs
   );
