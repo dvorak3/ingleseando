@@ -64,11 +64,7 @@ import { obtenerConfigAnki, calcularDiasHastaExamen } from "./progreso.js";
 import { categoriaDePregunta, obtenerTarjetas } from "./mazo.js";
 
 /**
- * Crea el contexto reproducible compartido por la previsualización y la calificación.
- * @param {string} clave Clave estable de la tarjeta.
- * @param {'again'|'hard'|'medium'|'easy'} nivel Calificación que se previsualiza o guarda.
- * @param {string} hoy Fecha local ISO de la operación.
- * @param {Object<string, *>} tarjetas Estado actual del mazo.
+ * Crea las opciones de FSRS compartidas por la previsualización y la calificación.
  * @param {Object<string, *>} config Configuración Anki normalizada.
  * @param {Date} [ahora] Instante que usa FSRS para programar pasos intradiarios.
  * @returns {Object<string, *>} Opciones de FSRS.

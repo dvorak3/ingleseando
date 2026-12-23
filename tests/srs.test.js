@@ -176,7 +176,7 @@ test('conserva el intervalo natural FSRS aunque exceda el tiempo hasta el examen
   assert.equal(resultado.proximaRevision, '2026-12-16');
 });
 
-test('las fechas naturales de FSRS no se redistribuyen según los días fáciles', () => {
+test('la fecha de revisión se deriva del intervalo natural de FSRS', () => {
   const tarjeta = {
     madurez: 'madura',
     fallos: 0,
@@ -197,7 +197,7 @@ test('las fechas naturales de FSRS no se redistribuyen según los días fáciles
   );
   assert.equal(resultado.scheduled_days, resultado.intervaloDias);
   assert.equal(resultado.proximaRevision, `2026-12-${String(2 + resultado.intervaloDias).padStart(2, '0')}`);
-  assert.equal(resultado.stability > tarjeta.stability, true);
+  assert.equal(resultado.state, 'Review');
 
   const aprendizaje = calcularNuevoEstadoTarjeta(
     { madurez: 'nueva', fallos: 0, aciertosSeguidos: 0, intervaloDias: 0, proximaRevision: HOY },

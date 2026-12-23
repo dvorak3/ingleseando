@@ -129,7 +129,7 @@ El módulo exporta `categoriaDePregunta` (reexportada desde `progreso.js`), `cre
 ### Programación y calificación
 
 - `previsualizarIntervalosTarjeta(clave)` devuelve `null` si no existe la tarjeta; en caso contrario calcula los intervalos propuestos para `hard`, `medium`, `easy` y `again`.
-- Previsualización y calificación usan la misma tarjeta, configuración, fecha, retención preexamen y contexto de días fáciles. El azar se siembra con clave, número de revisiones, fecha y nivel; así se mantienen estables las propuestas que se muestran.
+- Previsualización y calificación usan la misma tarjeta, configuración y fecha. FSRS recibe la retención configurada; los intervalos no se ajustan a la fecha del examen ni a los días fáciles.
 - `calificarTarjetaAnki(clave, nivelConfianza, tiempoSegundos, acierto?)` calcula la transición mediante `motor/srs.js` y `infra/fsrs.js`, guarda el progreso y devuelve la tarjeta actualizada. Si la tarjeta no existe o el nivel no es válido, el motor genera un error. El guardado del progreso es local; no es una llamada directa a Supabase.
 - `registrarFallosEnMazo(progreso, testId, indicesFallados, preguntas?)` actualiza las tarjetas falladas **en el objeto de progreso recibido**, sin guardarlo por sí mismo. Se usa al registrar un resultado de test; la operación que invoca el servicio debe persistir el progreso resultante.
 

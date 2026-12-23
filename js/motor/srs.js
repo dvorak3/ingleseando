@@ -178,7 +178,7 @@ function normalizarTiempoSeg(tiempoSegundos) {
  * @param {(tarjeta: Object<string, *>, ahora: Date, nivel: string, requestRetention: number) => Object<string, *>} calcularSiguienteEstadoFsrs Adaptador FSRS inyectado.
  * @param {Date|null} [ahora=null] Instante de la respuesta para pasos de aprendizaje intradiarios.
  * @returns {Object<string, *>} Copia actualizada del progreso.
- * @throws {Error} Si la tarjeta no existe o el nivel, los días o la configuración son inválidos.
+ * @throws {Error} Si la tarjeta no existe o el nivel no es válido.
  */
 function calcularProgresoCalificarTarjetaAnki(progreso, clave, nivelConfianza, tiempoSegundos, acierto, hoy, config = null, calcularSiguienteEstadoFsrs, ahora = null) {
   const tarjeta = progreso._tarjetas && progreso._tarjetas[clave];
