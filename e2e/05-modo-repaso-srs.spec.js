@@ -44,7 +44,7 @@ test('inicializa el mazo desde los JSON locales al abrir el modo repaso', async 
   expect(mazo._tarjetas['001_01']).toBeDefined();
 });
 
-test('Oxford 3000 exige el significado, reproduce audio y luego permite calificar en Anki', async ({ page, app }) => {
+test('Oxford 3000 pide el significado, reproduce audio y luego permite calificar en Anki', async ({ page, app }) => {
   const hoy = localDate();
   await app.seedProgress({
     _meta: { ankiInicializado: true, fechaExamen: localDate(30) },
@@ -63,10 +63,10 @@ test('Oxford 3000 exige el significado, reproduce audio y luego permite califica
   await expect(page.locator('.repaso-contexto')).toContainText('A1');
   await expect(page.locator('.repaso-contexto')).not.toContainText(/A2|B1|B2/);
   await expect(page.locator('.oxford-frase-ejemplo .oxford-audio')).toHaveClass(/oxford-audio--pequeno/);
-  const categoriaGramatical = page.locator('.oxford-detalle')
-    .filter({ has: page.locator('dt', { hasText: 'Categoría gramatical' }) })
-    .locator('dd');
-  await expect(categoriaGramatical).toHaveText(/^(Artículo|Determinante|Verbo|Sustantivo|Adjetivo|Adjetivo posesivo|Preposición|Adverbio|Pronombre|Conjunción|Número|Interjección|Verbo modal|Verbo be|Verbo do|Verbo have)$/);
+  await expect(page.locator('.oxford-detalle dt', { hasText: 'Categoría gramatical' })).toHaveCount(0);
+  await expect(page.locator('.oxford-detalle dt').last()).toHaveText('Frase de ejemplo en español');
+  await expect(page.locator('.oxford-detalles')).toContainText(/\((Sustantivo|Verbo|Adjetivo|Adverbio|Artículo|Preposición|Pronombre|Conjunción)/);
+  await expect(page.locator('#oxfordTraduccion')).toBeFocused();
 
   const respuestaAudio = page.waitForResponse((response) =>
     response.url().includes('/audio/oxford3000/') && response.status() < 400
@@ -75,8 +75,7 @@ test('Oxford 3000 exige el significado, reproduce audio y luego permite califica
   await respuestaAudio;
   await expect(page.locator('#oxfordRespuesta')).toBeHidden();
   await expect(page.locator('.repaso-btn-confianza')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Corregir' }).click();
-  await expect(page.locator('#oxfordTraduccion')).toBeFocused();
+  await expect(page.locator('#oxfordTraduccion')).toHaveAttribute('placeholder', 'Escribe la traducción en español...');
   await expect(page.locator('#oxfordRespuesta')).toBeHidden();
   await expect(page.locator('.repaso-btn-confianza')).toHaveCount(0);
   const traduccion = await page.evaluate(async () => {
@@ -94,14 +93,54 @@ test('Oxford 3000 exige el significado, reproduce audio y luego permite califica
   await page.locator('#oxfordTraduccion').fill(traduccion.toUpperCase().replace(/[.!¿?¡]/g, ''));
   await page.getByRole('button', { name: 'Corregir' }).click();
   await expect(page.locator('#oxfordRespuesta')).toBeVisible();
-  await expect(page.locator('#oxfordFeedback')).toContainText('¡Correcto!');
+  await expect(page.locator('#oxfordFeedback')).toHaveText('¡Correcto!');
+  await expect(page.locator('#oxfordFeedback')).toHaveClass(/oxford-feedback--sr-only/);
+  await expect(page.locator('#oxfordTraduccion')).toHaveClass(/oxford-traduccion--correcta/);
+  await expect(page.locator('#oxfordTraduccion')).toHaveCSS('border-color', 'rgb(16, 185, 129)');
+  await expect(page.locator('#oxfordTraduccion')).toHaveCSS('background-color', 'rgb(236, 253, 245)');
+  await expect(page.locator('#oxfordTraduccionCheck')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="again"]')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="medium"]')).toBeVisible();
+  await expect(page.locator('.repaso-confianza-cab .badge')).toContainText('Sugerida: Medium');
+  await expect(page.locator('.repaso-sugerencia')).toHaveCount(0);
+  await expect(page.locator('.repaso-btn-fecha')).toHaveCount(0);
+  await expect(page.locator('.repaso-btn-dias').first()).toBeVisible();
+  await expect(page.locator('.repaso-btn-confianza.sugerido')).not.toBeFocused();
+  await expect(page.locator('.nota-tarjeta')).toHaveCount(0);
   await page.locator('.repaso-btn-confianza[data-nivel="medium"]').click();
   await expect.poll(() => page.evaluate(() => {
     const tarjetas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
     return Object.values(tarjetas).some((tarjeta) => tarjeta.testId === 92 && tarjeta.revisiones === 1);
   })).toBe(true);
+});
+
+test('Oxford revela la respuesta con Enter vacío y deja Again como calificación sugerida', async ({ page, app }) => {
+  await app.seedProgress({
+    _meta: { fechaExamen: localDate(30) },
+    _tarjetas: {}
+  });
+  await page.goto('test.html?modo=repaso&deck=oxford3000');
+
+  const campo = page.locator('#oxfordTraduccion');
+  await expect(campo).toBeFocused();
+  await campo.press('Enter');
+
+  await expect(page.locator('#oxfordRespuesta')).toBeVisible();
+  await expect(campo).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('.repaso-confianza-cab .badge')).toContainText('Sugerida: Again');
+  await expect(page.locator('#oxfordMostrarRespuesta')).toBeHidden();
+});
+
+test('Oxford muestra la respuesta al pulsar Mostrar respuesta y permite elegir Again', async ({ page, app }) => {
+  await app.seedProgress({
+    _meta: { fechaExamen: localDate(30) },
+    _tarjetas: {}
+  });
+  await page.goto('test.html?modo=repaso&deck=oxford3000');
+  await page.getByRole('button', { name: 'Mostrar respuesta' }).click();
+
+  await expect(page.locator('#oxfordRespuesta')).toBeVisible();
+  await expect(page.locator('.repaso-btn-confianza.sugerido')).toHaveAttribute('data-nivel', 'again');
 });
 
 test('Oxford 3000 muestra feedback negativo si la traducción no coincide con el JSON', async ({ page, app }) => {
@@ -114,6 +153,9 @@ test('Oxford 3000 muestra feedback negativo si la traducción no coincide con el
   await page.locator('#oxfordTraduccion').fill('respuesta que no coincide');
   await page.getByRole('button', { name: 'Corregir' }).click();
   await expect(page.locator('#oxfordFeedback')).toContainText('No es correcto.');
+  await expect(page.locator('#oxfordFeedback')).toBeVisible();
+  await expect(page.locator('#oxfordTraduccion')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#oxfordTraduccionCheck')).toBeHidden();
   await expect(page.locator('#oxfordFeedback')).toContainText('según la definición:');
   await expect(page.locator('.repaso-btn-confianza')).toHaveCount(4);
 });

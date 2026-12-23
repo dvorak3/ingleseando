@@ -133,6 +133,15 @@ def parte_del_discurso(definicion):
     return POS_LABELS_ES.get(codigo, codigo.capitalize())
 
 
+def expandir_categorias_definicion(definicion):
+    def reemplazar(coincidencia):
+        codigo = coincidencia.group(1).strip().rstrip(".").casefold()
+        etiqueta = POS_LABELS_ES.get(codigo)
+        return f"({etiqueta})" if etiqueta else coincidencia.group(0)
+
+    return re.sub(r"\(([^)]+)\)", reemplazar, definicion)
+
+
 def nombre_audio_seguro(nombre):
     if (
         not nombre
@@ -241,7 +250,7 @@ def importar(apkg_path, csv_path, json_path, audio_dir):
                 "id": str(guid),
                 "word": palabra,
                 "partOfSpeech": parte_del_discurso(definicion),
-                "definition": definicion,
+                "definition": expandir_categorias_definicion(definicion),
                 "irregularForms": texto_limpio(valores.get("irregularForms", "")),
                 "sentence": texto_limpio(valores["sentence"]),
                 "translation": texto_limpio(valores["translation"]),

@@ -79,6 +79,8 @@ class ImportOxford3000Tests(unittest.TestCase):
             self.assertEqual(document["cards"][0]["word"], "apple")
             self.assertEqual(document["cards"][0]["partOfSpeech"], "Sustantivo")
             self.assertEqual(document["cards"][1]["partOfSpeech"], "Verbo")
+            self.assertIn("(Sustantivo) Manzana.", document["cards"][0]["definition"])
+            self.assertIn("(Verbo) Correr.", document["cards"][1]["definition"])
             self.assertEqual(document["cards"][0]["audio"]["word"], [
                 "audio/oxford3000/apple.mp3"
             ])

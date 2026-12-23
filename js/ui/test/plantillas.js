@@ -98,29 +98,32 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
               ${botonAudio(audioPalabra, "Escuchar palabra")}
             </div>
             <form class="oxford-traduccion-form" id="oxfordTraduccionForm">
-              <label for="oxfordTraduccion">Escribe el significado en español</label>
+              <label for="oxfordTraduccion">Tu traducción</label>
               <div class="oxford-traduccion-control">
-                <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" required>
+                <span class="oxford-traduccion-input-wrap">
+                  <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" placeholder="Escribe la traducción en español..." autofocus>
+                  <span class="oxford-traduccion-check" id="oxfordTraduccionCheck" aria-hidden="true" hidden>✓</span>
+                </span>
                 <button class="btn btn--primario" id="oxfordCorregir" type="submit">Corregir</button>
+                <button class="btn btn--secundario" id="oxfordMostrarRespuesta" type="button">Mostrar respuesta</button>
               </div>
             </form>
             <section class="oxford-respuesta" id="oxfordRespuesta" aria-live="polite" hidden>
               <p class="oxford-feedback" id="oxfordFeedback" role="status" hidden></p>
               <dl class="oxford-detalles">
-                ${detalle("Frase de ejemplo en español", tarjeta.translation)}
-                ${detalle("Categoría gramatical", tarjeta.partOfSpeech)}
                 ${detalle("Definición", tarjeta.definition)}
                 ${detalle("Formas irregulares", tarjeta.irregularForms)}
                 ${tarjeta.sentence
                   ? `<div class="oxford-detalle"><dt>Frase de ejemplo en inglés</dt><dd class="oxford-frase-ejemplo"><span>${escaparHTML(tarjeta.sentence)}</span>${botonAudio(audioEjemplo, "Escuchar frase de ejemplo", true)}</dd></div>`
                   : ""}
+                ${detalle("Frase de ejemplo en español", tarjeta.translation)}
               </dl>
             </section>
             <p class="oxford-audio-estado" id="oxfordAudioEstado" role="status" aria-live="polite"></p>
           </div>
         </article>
         <section class="repaso-confianza" id="repasoConfianza" aria-label="Calificar recuerdo" hidden></section>
-        <p class="repaso-ayuda" id="repasoAyuda">Escribe la traducción en español y pulsa «Corregir» para ver la respuesta.</p>
+        <p class="repaso-ayuda" id="repasoAyuda"><kbd>Enter</kbd> comprobar · vacío: mostrar respuesta · botón <kbd>🔊</kbd> + <kbd>Enter</kbd> escuchar</p>
         <p class="repaso-aviso-nube" id="repasoAvisoNube" hidden>⚠ No se pudo sincronizar con la nube; el avance está guardado en este dispositivo.</p>
       `;
 }
@@ -144,11 +147,11 @@ export function plantillaResultado({
         <div class="repaso-confianza-cab">
           <span class="repaso-confianza-titulo">${titulo}</span>
           <span class="badge ${claseEstado} optical-right">${estado}</span>
-        </div>
+        </div>${esVocabulario ? '' : `
         <p class="repaso-sugerencia nivel-${nivelSugerido}">
-          ${esVocabulario ? '' : `<span class="repaso-sugerencia-tag optical-left">Sugerida: ${escaparHTML(ETIQUETA_NIVEL[nivelSugerido])}</span>`}
+          <span class="repaso-sugerencia-tag optical-left">Sugerida: ${escaparHTML(ETIQUETA_NIVEL[nivelSugerido])}</span>
           <span class="repaso-sugerencia-texto">${escaparHTML(textoSugerencia)}</span>
-        </p>
+        </p>`}
         <div class="repaso-confianza-botones">
           ${botones}
         </div>

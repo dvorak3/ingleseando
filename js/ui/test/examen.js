@@ -753,7 +753,7 @@ export function crearExamen(deps) {
   async function iniciarExamen() {
     const n = obtenerIdTest();
     if (n === null) {
-      document.title = 'Test · Vadavia';
+      document.title = 'ingleseando';
       if (tituloNum) tituloNum.textContent = '';
       mostrarAviso('<strong>No se ha indicado qué test abrir.</strong><br>' +
         'Falta el parámetro <code>id</code> en la URL (por ejemplo <code>test.html?id=070&amp;modo=examen</code>).');
@@ -761,7 +761,7 @@ export function crearExamen(deps) {
     }
 
     window.TEST_ID = n;
-    document.title = `Test nº ${n}`;
+    document.title = 'ingleseando';
     if (tituloNum) tituloNum.textContent = `nº ${n}`;
 
     try {

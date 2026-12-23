@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="ingleseando">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/ingleseando-180.png">
-  <title>ingleseando · Mazos de inglés</title>
+  <title>ingleseando</title>
 
   <!-- Hojas de estilo · orden obligatorio: 1º variables.css · 2º componentes.css · 3º CSS de la página -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +24,20 @@
       display: grid;
       grid-template-columns: 24px minmax(0, 1fr) 32px;
       gap: 12px;
-      margin-bottom: 24px;
+      margin: 0;
       padding: 16px;
       border: 1px solid var(--borde);
       border-radius: var(--radius-xl);
       background: var(--bg-pagina);
+    }
+
+    .sidebar-widgets .aviso-notificaciones {
+      width: 100%;
+    }
+
+    .sidebar-widgets .aviso-notificaciones-acciones {
+      grid-template-columns: 1fr;
+      grid-column: 1 / -1;
     }
 
     .aviso-notificaciones[hidden] {
@@ -221,24 +230,6 @@
       </span>
     </header>
 
-    <section class="aviso-notificaciones" id="avisoNotificaciones" aria-labelledby="tituloAvisoNotificaciones">
-      <span class="aviso-notificaciones-icono" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/>
-        </svg>
-      </span>
-      <div>
-        <h2 class="aviso-notificaciones-titulo" id="tituloAvisoNotificaciones">¿Quieres recibir avisos para cuidar tu racha?</h2>
-        <p class="aviso-notificaciones-descripcion">Te enviaremos una única notificación a las 12:00 (hora local) cuando hoy sea el segundo día seguido sin actividad. No recibirás avisos repetidos.</p>
-        <p class="aviso-notificaciones-estado" id="estadoNotificaciones" role="status" aria-live="polite" hidden></p>
-      </div>
-      <button class="aviso-notificaciones-cerrar" type="button" id="btnCerrarAvisoNotificaciones" aria-label="Cerrar aviso">×</button>
-      <div class="aviso-notificaciones-acciones">
-        <button class="btn btn--secundario" type="button" id="btnActivarNotificaciones">Sí, quiero recibir avisos</button>
-        <button class="btn btn--secundario" type="button" id="btnRechazarNotificaciones">Ahora no</button>
-      </div>
-    </section>
-
     <main class="dashboard-grid">
       <section aria-labelledby="mazosTitulo">
         <div style="margin: 8px 0 20px;">
@@ -285,6 +276,22 @@
             <li class="rastreador-dia"><span>S</span><span class="rastreador-circulo" data-actividad-dia="5" role="img" aria-label="Sábado: sin actividad"></span></li>
             <li class="rastreador-dia"><span>D</span><span class="rastreador-circulo" data-actividad-dia="6" role="img" aria-label="Domingo: sin actividad"></span></li>
           </ul>
+        </section>
+        <section class="aviso-notificaciones" id="avisoNotificaciones" aria-labelledby="tituloAvisoNotificaciones">
+          <span class="aviso-notificaciones-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/>
+            </svg>
+          </span>
+          <div>
+            <h2 class="aviso-notificaciones-titulo" id="tituloAvisoNotificaciones">¿Quieres recibir avisos para cuidar tu racha?</h2>
+            <p class="aviso-notificaciones-estado" id="estadoNotificaciones" role="status" aria-live="polite" hidden></p>
+          </div>
+          <button class="aviso-notificaciones-cerrar" type="button" id="btnCerrarAvisoNotificaciones" aria-label="Cerrar aviso">×</button>
+          <div class="aviso-notificaciones-acciones">
+            <button class="btn btn--secundario" type="button" id="btnActivarNotificaciones">Sí, quiero recibir avisos</button>
+            <button class="btn btn--secundario" type="button" id="btnRechazarNotificaciones">Ahora no</button>
+          </div>
         </section>
       </aside>
     </main>

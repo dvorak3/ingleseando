@@ -25,7 +25,7 @@ export function crearRepaso(deps) {
     document.documentElement.classList.add(`modo-${MODO}`);
     form.style.display = 'none';
     cont.style.display = 'flex';
-    document.title = MODO === 'falladas' ? 'Repaso de falladas · Vadavia' : 'Repaso · Vadavia';
+    document.title = 'ingleseando';
 
     const cacheTests = new Map();
     let sesion = null;

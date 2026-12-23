@@ -177,12 +177,21 @@ export function crearRepasoVistas(deps) {
       });
       const formulario = stage.querySelector('#oxfordTraduccionForm');
       const campoTraduccion = stage.querySelector('#oxfordTraduccion');
+      const mostrarRespuesta = () => {
+        campoTraduccion.setCustomValidity('');
+        getSeleccionarOpcion()(0, false);
+      };
       campoTraduccion.addEventListener('input', () => campoTraduccion.setCustomValidity(''));
+      campoTraduccion.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        if (campoTraduccion.value.trim()) formulario.requestSubmit();
+        else mostrarRespuesta();
+      });
       formulario.addEventListener('submit', (event) => {
         event.preventDefault();
         if (!campoTraduccion.value.trim()) {
-          campoTraduccion.setCustomValidity('Escribe el significado en español antes de corregir.');
-          campoTraduccion.reportValidity();
+          mostrarRespuesta();
           return;
         }
         campoTraduccion.setCustomValidity('');
@@ -192,6 +201,7 @@ export function crearRepasoVistas(deps) {
         );
         getSeleccionarOpcion()(0, esCorrecta);
       });
+      stage.querySelector('#oxfordMostrarRespuesta').addEventListener('click', mostrarRespuesta);
       stage.querySelectorAll('.oxford-audio').forEach((boton) => {
         boton.addEventListener('click', () => reproducirAudioOxford(boton));
       });
@@ -265,7 +275,9 @@ export function crearRepasoVistas(deps) {
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
     const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
     const sug = esOxford
-      ? { nivel: 'medium', texto: 'Elige la dificultad que mejor refleje cuánto recordabas.' }
+      ? acierto
+        ? { nivel: 'medium', texto: 'Elige la dificultad que mejor refleje cuánto recordabas.' }
+        : { nivel: 'again', texto: 'Respuesta no recordada · Again sugerida.' }
       : sugerirConfianza(acierto, estadoTarjeta.tiempoActual, estadoTarjeta.tiemposPrevios, tarjetaAntes.tiempoMedioSeg);
     estadoTarjeta.nivelSugerido = sug.nivel;
     if (esOxford) {
@@ -273,16 +285,26 @@ export function crearRepasoVistas(deps) {
       const campoTraduccion = el('oxfordTraduccion');
       const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
       const botonCorregir = el('oxfordCorregir');
+      const botonMostrarRespuesta = el('oxfordMostrarRespuesta');
       const feedback = el('oxfordFeedback');
+      const checkTraduccion = el('oxfordTraduccionCheck');
       const respuestasValidas = respuestasDesdeDefinicion(estadoTarjeta.pregActual.definition);
       if (respuesta) respuesta.hidden = false;
-      if (campoTraduccion) campoTraduccion.readOnly = true;
+      if (campoTraduccion) {
+        campoTraduccion.readOnly = true;
+        campoTraduccion.classList.toggle('oxford-traduccion--correcta', acierto);
+        campoTraduccion.classList.toggle('oxford-traduccion--incorrecta', !acierto);
+        campoTraduccion.setAttribute('aria-invalid', String(!acierto));
+      }
       if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
       if (botonCorregir) botonCorregir.hidden = true;
+      if (botonMostrarRespuesta) botonMostrarRespuesta.hidden = true;
+      if (checkTraduccion) checkTraduccion.hidden = !acierto;
       if (feedback) {
-        feedback.classList.add(acierto ? 'oxford-feedback--correcto' : 'oxford-feedback--incorrecto');
+        feedback.classList.toggle('oxford-feedback--sr-only', acierto);
+        feedback.classList.toggle('oxford-feedback--incorrecto', !acierto);
         feedback.textContent = acierto
-          ? '¡Correcto! Tu respuesta coincide con un significado de la definición.'
+          ? '¡Correcto!'
           : `No es correcto. ${respuestasValidas.length > 1 ? 'Respuestas válidas' : 'Respuesta válida'} según la definición: ${respuestasValidas.join(', ')}.`;
         feedback.hidden = false;
       }
@@ -328,7 +350,7 @@ export function crearRepasoVistas(deps) {
       const textoIntervalo = falloPrevisualizacion
         ? 'No disponible'
         : etiquetaIntervalo(n.nivel, dias, vencimiento);
-      return botonHTML(n, textoIntervalo, fecha, sug.nivel);
+      return botonHTML(n, textoIntervalo, esOxford ? '' : fecha, sug.nivel);
     };
     const botones = NIVELES.filter((n) => n.nivel !== 'again').map(generarBotonHTML).join('')
       + '\n          <span class="repaso-confianza-sep" aria-hidden="true"></span>\n          '
@@ -351,14 +373,11 @@ export function crearRepasoVistas(deps) {
     panel.querySelectorAll('.repaso-btn-confianza').forEach((btn) => {
       btn.addEventListener('click', () => getCalificar()(btn.dataset.nivel));
     });
-    if (esOxford) {
-      panel.querySelector(`.repaso-btn-confianza[data-nivel="${sug.nivel}"]`)?.focus();
-    }
     const stage = el('repasoStage');
     const controlNotaAnterior = stage.querySelector('.nota-tarjeta');
     if (controlNotaAnterior) controlNotaAnterior.remove();
     const tarjeta = obtenerTarjetas()[estadoTarjeta.claveActual];
-    if (tarjeta) {
+    if (tarjeta && !esOxford) {
       panel.appendChild(crearControlNota({
         tarjeta,
         claveTarjeta: estadoTarjeta.claveActual,
@@ -367,7 +386,11 @@ export function crearRepasoVistas(deps) {
     }
 
     const ayuda = el('repasoAyuda');
-    if (ayuda) ayuda.innerHTML = '<kbd>Espacio</kbd>/<kbd>Enter</kbd> acepta la sugerida y pasa a la siguiente';
+    if (ayuda) {
+      ayuda.innerHTML = esOxford
+        ? '<kbd>Enter</kbd> acepta Again sugerida · pulsa <kbd>1–4</kbd> para elegir otra opción'
+        : '<kbd>Espacio</kbd>/<kbd>Enter</kbd> acepta la sugerida y pasa a la siguiente';
+    }
 
     // En pantallas pequeñas asegura que el panel de confianza quede a la vista
     if (primera) {

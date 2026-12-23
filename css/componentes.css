@@ -1801,10 +1801,6 @@ html.transicion-entrada-pendiente .test-column {
   color: var(--fallo);
 }
 
-.repaso-btn-confianza.sugerido {
-  box-shadow: var(--anillo-again);
-}
-
 .repaso-ayuda kbd {
   display: inline-grid;
   place-items: center;
@@ -2135,14 +2131,6 @@ html.transicion-entrada-pendiente .test-column {
 .repaso-sugerencia.nivel-hard .repaso-sugerencia-tag   { background: var(--aviso-fondo); color: var(--aviso); }
 
 .repaso-sugerencia.nivel-again .repaso-sugerencia-tag  { background: var(--fallo-fondo);  color: var(--fallo); }
-
-/* Anillo del botón sugerido con el color de su nivel (again conserva el rojo de arriba) */
-
-.repaso-btn-confianza.btn-hard.sugerido   { box-shadow: var(--anillo-hard); }
-
-.repaso-btn-confianza.btn-medium.sugerido { box-shadow: var(--anillo-medium); }
-
-.repaso-btn-confianza.btn-easy.sugerido   { box-shadow: var(--anillo-easy); }
 
 .repaso-btn-fecha {
   font-size: var(--text-rem-70);

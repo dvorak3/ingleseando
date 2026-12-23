@@ -195,7 +195,7 @@ test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el au
       word: 'apple <script>',
       translation: 'manzana & pera',
       partOfSpeech: 'Sustantivo',
-      definition: 'A fruit\nFresh and sweet',
+      definition: '1. (Sustantivo) Fruta.',
       irregularForms: '',
       sentence: 'I ate an apple.',
       audio: {
@@ -210,15 +210,20 @@ test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el au
   assert.match(html, /Oxford 3000/);
   assert.match(html, /apple &lt;script&gt;/);
   assert.match(html, /manzana &amp; pera/);
-  assert.match(html, /id="oxfordTraduccion"[^>]*required/);
+  assert.match(html, /id="oxfordTraduccion"[^>]*placeholder="Escribe la traducción en español\.\.\."[^>]*autofocus/);
+  assert.match(html, /id="oxfordMostrarRespuesta" type="button">Mostrar respuesta/);
+  assert.match(html, /Enter<\/kbd> comprobar · vacío: mostrar respuesta/);
+  assert.match(html, /id="oxfordTraduccionCheck"[^>]*aria-hidden="true" hidden>✓<\/span>/);
   assert.match(html, /id="oxfordCorregir" type="submit">Corregir/);
   assert.match(html, /aria-label="Escuchar palabra"/);
   assert.match(html, /class="oxford-palabra"[\s\S]*class="oxford-audio"/);
   assert.match(html, /id="oxfordRespuesta" aria-live="polite" hidden/);
+  assert.match(html, /<dt>Definición<\/dt><dd>1\. \(Sustantivo\) Fruta\.<\/dd>/);
   assert.match(html, /<dt>Frase de ejemplo en inglés<\/dt><dd class="oxford-frase-ejemplo"><span>I ate an apple\.<\/span><button[^>]*oxford-audio--pequeno/);
-  assert.match(html, /<dt>Frase de ejemplo en español<\/dt>/);
+  assert.match(html, /<dt>Frase de ejemplo en español<\/dt>[\s\S]*<\/dl>/);
+  assert.ok(html.indexOf('Frase de ejemplo en español') > html.indexOf('Frase de ejemplo en inglés'));
   assert.doesNotMatch(html, /<dt>Traducción<\/dt>/);
-  assert.match(html, /<dt>Categoría gramatical<\/dt><dd>Sustantivo<\/dd>/);
+  assert.doesNotMatch(html, /Categoría gramatical/);
   assert.match(html, /data-oxford-audio="audio\/oxford3000\/apple\.mp3"/);
   assert.doesNotMatch(html, /<script>/);
 });
@@ -245,6 +250,8 @@ test('plantillaResultado muestra la dificultad sugerida en el encabezado del mod
   assert.match(html, /class="badge badge--neutro optical-right">Sugerida: Medium<\/span>/);
   assert.doesNotMatch(html, /Respuesta revelada/);
   assert.doesNotMatch(html, /repaso-sugerencia-tag/);
+  assert.doesNotMatch(html, /Elige la dificultad que mejor refleje cuánto recordabas/);
+  assert.doesNotMatch(html, /repaso-sugerencia-texto/);
 });
 
 test('plantillaResumenBloque mantiene el HTML anterior en ambos casos', () => {
