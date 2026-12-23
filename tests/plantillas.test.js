@@ -231,6 +231,7 @@ test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el au
 test('plantillaTarjetaOxford permite presentar el mazo de verbos irregulares y sus audios', () => {
   const html = plantillaTarjetaOxford({
     tarjeta: {
+      deckId: 'English_Irregular_verbs',
       word: 'fall',
       translation: 'Una manzana cayó.',
       definition: 'caer',
@@ -254,6 +255,24 @@ test('plantillaTarjetaOxford permite presentar el mazo de verbos irregulares y s
   assert.match(html, /aria-label="Escuchar pasado"/);
   assert.match(html, /aria-label="Escuchar participio"/);
   assert.match(html, /data-oxford-audio="audio\/irregular-verbs\/word_fall\.mp3"/);
+});
+
+test('plantillaTarjetaOxford pide una forma inglesa para el deck de verbos', () => {
+  const html = plantillaTarjetaOxford({
+    tarjeta: {
+      deckId: 'English_Irregular_verbs',
+      word: 'fall',
+      definition: 'caer',
+      irregularForms: 'fell (pasado) / fallen (participio)'
+    },
+    madurez: 'nueva',
+    repeticion: '',
+    tituloMazo: 'English Irregular Verbs'
+  });
+
+  assert.match(html, /Tu forma irregular/);
+  assert.match(html, /lang="en"/);
+  assert.match(html, /Escribe el pasado o participio en inglés/);
 });
 
 test('plantillaResultado mantiene el HTML anterior en ambos casos', () => {
@@ -313,4 +332,44 @@ test('plantillaFinal mantiene el HTML anterior en ambos casos', () => {
   for (const datos of casos) {
     assert.equal(plantillaFinal(datos), salidaAnteriorFinal(datos));
   }
+});
+
+test('plantillaFinal omite los datos DGT en los mazos de inglés', () => {
+  const html = plantillaFinal({
+    modo: 'repaso',
+    testId: null,
+    deckId: 'English_Irregular_verbs',
+    repasadas: 10,
+    temaTitulo: '',
+    contadores: { again: 3 },
+    rachaMax: 0,
+    cola: {
+      nuevas: 130,
+      aprendiendo: 8,
+      jovenes: 2,
+      maduras: 0,
+      totalMazo: 140,
+      diasRestantes: 1,
+      colaHoy: []
+    },
+    tiempos: {
+      nMejoradas: 0,
+      textoMejora: 'Aún no hay tiempos previos.',
+      mediana: '2.8s',
+      media: '4.7s',
+      pct: 8,
+      cantidad: 13,
+      limite: 60
+    },
+    debiles: [{ categoria: 'Velocidad', tasaFallo: 0.65 }],
+    falloSincronizacionProgreso: false,
+    falloSincronizacionFlags: false,
+    hayMas: false
+  });
+
+  assert.doesNotMatch(html, /Velocidad|Categorías a reforzar|Límite DGT|Usas de media|examen en/);
+  assert.match(html, /repaso-tiempos-fila--compacta/);
+  assert.match(html, /Mediana de hoy/);
+  assert.match(html, /Media por pregunta/);
+  assert.match(html, /140 tarjetas en seguimiento/);
 });

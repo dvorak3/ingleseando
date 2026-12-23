@@ -76,6 +76,7 @@ export function plantillaTarjeta({
 export function plantillaTarjetaOxford({
   tarjeta, madurez, repeticion, tituloMazo = "Oxford 3000"
 }) {
+  const esMazoVerbos = tarjeta.deckId === "English_Irregular_verbs";
   const audioPalabra = tarjeta.audio?.word?.[0];
   const audioEjemplo = tarjeta.audio?.sentence?.[0];
   const botonAudio = (ruta, etiqueta, pequeno = false) => ruta
@@ -103,10 +104,10 @@ export function plantillaTarjetaOxford({
               ${botonAudio(audioPalabra, "Escuchar palabra")}
             </div>
             <form class="oxford-traduccion-form" id="oxfordTraduccionForm">
-              <label for="oxfordTraduccion">Tu traducción</label>
+              <label for="oxfordTraduccion">${esMazoVerbos ? "Tu forma irregular" : "Tu traducción"}</label>
               <div class="oxford-traduccion-control">
                 <span class="oxford-traduccion-input-wrap">
-                  <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" placeholder="Escribe la traducción en español..." autofocus>
+                  <input id="oxfordTraduccion" name="traduccion" type="text" lang="${esMazoVerbos ? "en" : "es"}" autocomplete="off" placeholder="${esMazoVerbos ? "Escribe el pasado o participio en inglés..." : "Escribe la traducción en español..."}" autofocus>
                   <span class="oxford-traduccion-check" id="oxfordTraduccionCheck" aria-hidden="true" hidden>✓</span>
                 </span>
                 <button class="btn btn--primario oxford-corregir--vacio" id="oxfordCorregir" type="submit">Corregir</button>
@@ -205,18 +206,18 @@ function markupCategoriasDebiles(debiles) {
         </div>` : '';
 }
 
-function markupTiempos(tiempos) {
+function markupTiempos(tiempos, esDeckIngles = false) {
   if (!tiempos) return '';
   return `
           <div class="repaso-tiempos">
-            <div class="repaso-tiempos-fila">
+            <div class="repaso-tiempos-fila${esDeckIngles ? ' repaso-tiempos-fila--compacta' : ''}">
               <div class="repaso-tiempo-item"><strong>${tiempos.mediana}</strong><span>Mediana de hoy</span></div>
               <div class="repaso-tiempo-item"><strong>${tiempos.media}</strong><span>Media por pregunta</span></div>
-              <div class="repaso-tiempo-item limite"><strong>${tiempos.limite}s</strong><span>Límite DGT</span></div>
+              ${esDeckIngles ? '' : `<div class="repaso-tiempo-item limite"><strong>${tiempos.limite}s</strong><span>Límite DGT</span></div>`}
             </div>
-            <div class="repaso-tiempos-barra" aria-hidden="true"><div class="repaso-tiempos-relleno" style="width:${tiempos.pct}%"></div></div>
+            ${esDeckIngles ? '' : `<div class="repaso-tiempos-barra" aria-hidden="true"><div class="repaso-tiempos-relleno" style="width:${tiempos.pct}%"></div></div>`}
             <p class="repaso-tiempos-mejora ${tiempos.nMejoradas > 0 ? 'hay-mejora' : ''}">${tiempos.textoMejora}</p>
-            <p class="repaso-tiempos-nota">Usas de media el ${tiempos.pct} % del tiempo por pregunta del examen (${tiempos.cantidad} ${tiempos.cantidad === 1 ? 'respuesta' : 'respuestas'} cronometradas).</p>
+            ${esDeckIngles ? '' : `<p class="repaso-tiempos-nota">Usas de media el ${tiempos.pct} % del tiempo por pregunta del examen (${tiempos.cantidad} ${tiempos.cantidad === 1 ? 'respuesta' : 'respuestas'} cronometradas).</p>`}
           </div>`;
 }
 
@@ -229,8 +230,9 @@ export function plantillaFinal({
   modo, testId, deckId, progresoOxford, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
   falloSincronizacionProgreso, falloSincronizacionFlags, hayMas
 }) {
-  const bloqueDebiles = markupCategoriasDebiles(debiles);
-  const bloqueTiempos = markupTiempos(tiempos);
+  const esDeckIngles = ["oxford3000", "English_Irregular_verbs"].includes(deckId);
+  const bloqueDebiles = markupCategoriasDebiles(esDeckIngles ? [] : debiles);
+  const bloqueTiempos = markupTiempos(tiempos, esDeckIngles);
   const urlContinuar = ["oxford3000", "English_Irregular_verbs"].includes(deckId)
     ? `test.html?modo=repaso&amp;deck=${encodeURIComponent(deckId)}`
     : Number.isInteger(testId) && testId > 0
@@ -267,7 +269,7 @@ export function plantillaFinal({
           ${bloqueDebiles}${progresoOxfordHTML ? `\n          ${progresoOxfordHTML}` : ""}
           ${falloSincronizacionProgreso ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudo sincronizar todo el progreso; sigue guardado en este dispositivo.</p>' : ''}
           ${falloSincronizacionFlags ? '<p class="repaso-aviso-nube" role="status">⚠ No se pudieron enviar todas las correcciones; siguen guardadas en este dispositivo.</p>' : ''}
-          <p class="repaso-final-sub">${cola.totalMazo} preguntas en seguimiento · examen en ${cola.diasRestantes} ${cola.diasRestantes === 1 ? 'día' : 'días'}</p>
+          <p class="repaso-final-sub">${cola.totalMazo} ${esDeckIngles ? 'tarjetas' : 'preguntas'} en seguimiento${esDeckIngles ? '' : ` · examen en ${cola.diasRestantes} ${cola.diasRestantes === 1 ? 'día' : 'días'}`}</p>
           ${hayMas ? `<a class="btn btn--contorno btn--lg" href="${urlContinuar}">Seguir con ${cola.colaHoy.length} ${cola.colaHoy.length === 1 ? 'tarjeta más' : 'tarjetas más'}</a>` : ''}
           <a class="btn btn--primario btn--lg" href="index.html">Volver al panel <kbd>Enter</kbd></a>
         </div>

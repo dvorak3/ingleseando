@@ -27,3 +27,10 @@ test("extrae sinónimos de todos los sentidos sin incluir notas aclaratorias", (
   ]);
   assert.equal(coincideRespuestaVocabulario("banco", definicion), true);
 });
+
+test("compara la respuesta con las formas de pasado y participio del deck de verbos", () => {
+  const formasIrregulares = "fell (pasado) / fallen (participio)";
+  assert.equal(coincideRespuestaVocabulario("FALLEN", formasIrregulares), true);
+  assert.equal(coincideRespuestaVocabulario("fell", formasIrregulares), true);
+  assert.equal(coincideRespuestaVocabulario("caer", formasIrregulares), false);
+});

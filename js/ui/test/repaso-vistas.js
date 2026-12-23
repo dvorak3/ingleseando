@@ -33,6 +33,12 @@ export function crearRepasoVistas(deps) {
     obtenerParchePregunta, getSeleccionarOpcion, getCalificar,
     calcularReferencia, previsualizarIntervalosTarjeta
   } = deps;
+  const esMazoVerbosIrregulares = (tarjeta) => (
+    tarjeta?.deckId === 'English_Irregular_verbs'
+  );
+  const obtenerRespuestasEsperadas = (tarjeta) => (
+    esMazoVerbosIrregulares(tarjeta) ? tarjeta.irregularForms : tarjeta.definition
+  );
   let audioActivo = null;
 
   /**
@@ -214,7 +220,7 @@ export function crearRepasoVistas(deps) {
         campoTraduccion.setCustomValidity('');
         const esCorrecta = coincideRespuestaVocabulario(
           campoTraduccion.value,
-          estadoTarjeta.pregActual.definition
+          obtenerRespuestasEsperadas(estadoTarjeta.pregActual)
         );
         getSeleccionarOpcion()(0, esCorrecta);
       });
@@ -301,12 +307,15 @@ export function crearRepasoVistas(deps) {
     if (esMazoVocabulario) {
       const respuesta = el('oxfordRespuesta');
       const campoTraduccion = el('oxfordTraduccion');
+      const esMazoVerbos = esMazoVerbosIrregulares(estadoTarjeta.pregActual);
       const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
       const botonCorregir = el('oxfordCorregir');
       const botonMostrarRespuesta = el('oxfordMostrarRespuesta');
       const feedback = el('oxfordFeedback');
       const checkTraduccion = el('oxfordTraduccionCheck');
-      const respuestasValidas = respuestasDesdeDefinicion(estadoTarjeta.pregActual.definition);
+      const respuestasValidas = respuestasDesdeDefinicion(
+        obtenerRespuestasEsperadas(estadoTarjeta.pregActual)
+      );
       if (respuesta) respuesta.hidden = false;
       if (campoTraduccion) {
         campoTraduccion.readOnly = true;
@@ -314,7 +323,11 @@ export function crearRepasoVistas(deps) {
         campoTraduccion.classList.toggle('oxford-traduccion--incorrecta', !acierto);
         campoTraduccion.setAttribute('aria-invalid', String(!acierto));
       }
-      if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
+      if (etiquetaTraduccion) {
+        etiquetaTraduccion.textContent = esMazoVerbos
+          ? 'Tu forma irregular'
+          : 'Tu respuesta en español';
+      }
       if (botonCorregir) botonCorregir.hidden = true;
       if (botonMostrarRespuesta) botonMostrarRespuesta.hidden = true;
       if (checkTraduccion) {
@@ -327,7 +340,9 @@ export function crearRepasoVistas(deps) {
         feedback.classList.toggle('oxford-feedback--incorrecto', !acierto);
         feedback.textContent = acierto
           ? '¡Correcto!'
-          : `No es correcto. ${respuestasValidas.length > 1 ? 'Respuestas válidas' : 'Respuesta válida'} según la definición: ${respuestasValidas.join(', ')}.`;
+          : esMazoVerbos
+            ? `No es correcto. ${respuestasValidas.length > 1 ? 'Formas válidas' : 'Forma válida'}: ${respuestasValidas.join(', ')}.`
+            : `No es correcto. ${respuestasValidas.length > 1 ? 'Respuestas válidas' : 'Respuesta válida'} según la definición: ${respuestasValidas.join(', ')}.`;
         feedback.hidden = false;
       }
     }
