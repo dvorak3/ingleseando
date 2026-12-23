@@ -36,6 +36,10 @@ import {
   inicializarMazoOxford3000,
   obtenerProgresoDesbloqueoOxford
 } from './servicios/mazo-oxford.js';
+import {
+  IRREGULAR_VERBS_TEST_ID,
+  inicializarMazoVerbosIrregulares
+} from './servicios/mazo-verbos-irregulares.js';
 import { claveTarjeta } from './datos/tarjeta.js';
 import { preguntasDeDatosTest } from './datos/pregunta.js';
 import { hoyISO, sumarDiasISO } from './motor/fechas.js';
@@ -93,7 +97,9 @@ import { crearRepaso } from './ui/test/repaso.js';
   const params = new URLSearchParams(window.location.search);
   const modoParam = params.get('modo');
   const MODO = ['estudio', 'repaso', 'falladas', 'tema'].includes(modoParam) ? modoParam : 'examen';
-  const DECK_ID = params.get('deck') === 'oxford3000' ? 'oxford3000' : null;
+  const DECK_ID = ['oxford3000', 'English_Irregular_verbs'].includes(params.get('deck'))
+    ? params.get('deck')
+    : null;
   const TEMA_ID = params.get('tema');
   const BANDERA_VISIBLE = !DECK_ID && ['repaso', 'falladas', 'tema'].includes(modoParam);
 
@@ -103,7 +109,14 @@ import { crearRepaso } from './ui/test/repaso.js';
   const lblModo = document.getElementById('lblModo');
   if (lblModo) {
     const tema = MODO === 'tema' ? obtenerTemaDGT(TEMA_ID) : null;
-    lblModo.textContent = tema ? `Tema: ${tema.titulo}` : MODO === 'estudio' ? 'Modo estudio' : MODO === 'falladas' ? 'Preguntas falladas' : MODO === 'repaso' ? 'Repaso' : MODO === 'tema' ? 'Modo por tema' : 'Modo examen';
+    lblModo.textContent = tema
+      ? `Tema: ${tema.titulo}`
+      : DECK_ID === 'English_Irregular_verbs'
+        ? 'English Irregular Verbs'
+        : MODO === 'estudio' ? 'Modo estudio'
+          : MODO === 'falladas' ? 'Preguntas falladas'
+            : MODO === 'repaso' ? 'Repaso'
+              : MODO === 'tema' ? 'Modo por tema' : 'Modo examen';
   }
 
   const form = document.getElementById('formTest');
@@ -309,11 +322,13 @@ import { crearRepaso } from './ui/test/repaso.js';
 
   const iniciarRepaso = crearRepaso({
     MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO: ID_TEST_REPASO, OXFORD_TEST_ID,
+    IRREGULAR_VERBS_TEST_ID,
     BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
     sincronizacionInicial, mensajeErrorSincronizacion, modalCorreccion,
     asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki,
-    inicializarMazoOxford3000, obtenerProgresoDesbloqueoOxford,
+    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares,
+    obtenerProgresoDesbloqueoOxford,
     categoriaDePregunta, obtenerParchePregunta, previsualizarIntervalosTarjeta,
     hoyISO, sumarDiasISO, registrarActividadRepasoInteligente,
     getUltimaSincronizacionOk: () => ultimaSincronizacionOk,

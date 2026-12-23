@@ -102,8 +102,9 @@ export function crearRepaso(deps) {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
 
       if (fase === 'pregunta') {
-        const esOxford = estadoTarjeta.pregActual?.deckId === 'oxford3000';
-        if (esOxford && e.key === ' ') {
+        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+          .includes(estadoTarjeta.pregActual?.deckId);
+        if (esMazoVocabulario && e.key === ' ') {
           e.preventDefault();
           const campoTraduccion = el('oxfordTraduccion');
           if (campoTraduccion?.value.trim()) el('oxfordTraduccionForm')?.requestSubmit();
@@ -113,10 +114,11 @@ export function crearRepaso(deps) {
         const i = ['1', '2', '3'].indexOf(e.key);
         if (i >= 0 && i < estadoTarjeta.numOpciones) { e.preventDefault(); flujo.seleccionarOpcion(i); }
       } else if (fase === 'confianza') {
-        const esOxford = estadoTarjeta.pregActual?.deckId === 'oxford3000';
-        const nivel = esOxford ? null : TECLA_A_NIVEL[e.key];
+        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+          .includes(estadoTarjeta.pregActual?.deckId);
+        const nivel = esMazoVocabulario ? null : TECLA_A_NIVEL[e.key];
         if (nivel) { e.preventDefault(); flujo.calificar(nivel); }
-        else if ((esOxford ? e.key === ' ' : e.key === ' ' || e.key === 'Enter') && estadoTarjeta.nivelSugerido) {
+        else if ((esMazoVocabulario ? e.key === ' ' : e.key === ' ' || e.key === 'Enter') && estadoTarjeta.nivelSugerido) {
           e.preventDefault();
           flujo.calificar(estadoTarjeta.nivelSugerido);
         }

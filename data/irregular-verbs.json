@@ -1,0 +1,3059 @@
+{
+  "deckId": "English_Irregular_verbs",
+  "deckName": "English Irregular Verbs",
+  "schemaVersion": 1,
+  "cards": [
+    {
+      "word": "arise",
+      "translation": "Surgió un problema grave durante la reunión de ayer.",
+      "definition": "surgir, presentarse o levantarse",
+      "irregularForms": "arose (pasado) / arisen (participio)",
+      "past": "arose",
+      "participle": "arisen",
+      "sentence": "A serious problem arose during the meeting yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_arise.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_arise.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_arise.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_arise-e03e21c5cfc97258d072ca2d3f3198f8bcda5ab5.mp3"
+        ]
+      }
+    },
+    {
+      "word": "awake",
+      "translation": "Ella se despertó temprano para ver el hermoso amanecer.",
+      "definition": "despertarse o despertar a alguien",
+      "irregularForms": "awoke (pasado) / awoken (participio)",
+      "past": "awoke",
+      "participle": "awoken",
+      "sentence": "She awoke early to see the beautiful sunrise.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_awake.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_awake.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_awake.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_awake-f0c6cfaceb5c76792a03c9658cca56dd56739eba.mp3"
+        ]
+      }
+    },
+    {
+      "word": "be",
+      "translation": "Ellos estaban extremadamente cansados después del largo viaje.",
+      "definition": "ser o estar",
+      "irregularForms": "was/were (pasado) / been (participio)",
+      "past": "was/were",
+      "participle": "been",
+      "sentence": "They were extremely tired after the long journey.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_be.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_be-3fd7c5323dd73ca89ea76e038e8752d6ed4af064.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_be.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_be-e7b4cc8e58646fe40ceaad11aed2618d52a55aa6.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bear",
+      "translation": "Ella soportó la pesada carga sin quejarse.",
+      "definition": "soportar, sostener o llevar",
+      "irregularForms": "bore (pasado) / born(e) (participio)",
+      "past": "bore",
+      "participle": "born(e)",
+      "sentence": "She bore the heavy burden without complaining.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bear.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bear.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_bear-4c9ba3553722b9a8d322bd0c48de996841c48a34.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bear-987b0761408f6dc408da3f4d25ecf2d762d424e8.mp3"
+        ]
+      }
+    },
+    {
+      "word": "beat",
+      "translation": "Nuestro equipo venció a los rivales en el partido final.",
+      "definition": "golpear, batir o vencer",
+      "irregularForms": "beat (pasado) / beaten (participio)",
+      "past": "beat",
+      "participle": "beaten",
+      "sentence": "Our team beat the rivals in the final match.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_beat.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_beat.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_beat.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_beat-ce0a1e7b30644edeb8081cede33d9ccd33a473dd.mp3"
+        ]
+      }
+    },
+    {
+      "word": "become",
+      "translation": "Se convirtió en un músico profesional a una edad temprana.",
+      "definition": "convertirse en o llegar a ser",
+      "irregularForms": "became (pasado) / become (participio)",
+      "past": "became",
+      "participle": "become",
+      "sentence": "He became a professional musician at a young age.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_become.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_become.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_become.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_become-168f9a1cbf2448befec5dfe54a877e62c04ca313.mp3"
+        ]
+      }
+    },
+    {
+      "word": "begin",
+      "translation": "El concierto comenzó exactamente a las ocho.",
+      "definition": "comenzar o empezar",
+      "irregularForms": "began (pasado) / begun (participio)",
+      "past": "began",
+      "participle": "begun",
+      "sentence": "The concert began exactly at eight o'clock.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_begin.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_begin.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_begin.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_begin-1dad59f2097f25e9b88dd1c748d26eee45ce24eb.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bend",
+      "translation": "El fuerte viento dobló las ramas del árbol.",
+      "definition": "doblar, curvar o inclinarse",
+      "irregularForms": "bent (pasado)",
+      "past": "bent",
+      "participle": "",
+      "sentence": "The strong wind bent the branches of the tree.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bend.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bend.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bend-25d2445d5cc8db230e4232180ec93864a89031ee.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bet",
+      "translation": "Apostó diez dólares al caballo ganador.",
+      "definition": "apostar",
+      "irregularForms": "bet (pasado)",
+      "past": "bet",
+      "participle": "",
+      "sentence": "He bet ten dollars on the winning horse.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bet.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bet.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bet-04c279456909adf7228596f1aabcbc8b8f12f9d6.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bind",
+      "translation": "El médico vendó la herida con vendajes limpios.",
+      "definition": "atar, ligar o encuadernar",
+      "irregularForms": "bound (pasado)",
+      "past": "bound",
+      "participle": "",
+      "sentence": "The doctor bound the wound with clean bandages.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bind.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bind.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bind-6d2fef546b28cc47398b371abe75f16285a02aad.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bite",
+      "translation": "Un perro callejero le mordió el tobillo en el parque.",
+      "definition": "morder o picar",
+      "irregularForms": "bit (pasado) / bitten (participio)",
+      "past": "bit",
+      "participle": "bitten",
+      "sentence": "A stray dog bit his ankle in the park.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bite.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bite.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_bite.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bite-995537394bab6514c2604f95056295499a04a401.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bleed",
+      "translation": "Su dedo sangró durante varios minutos después del corte.",
+      "definition": "sangrar",
+      "irregularForms": "bled (pasado)",
+      "past": "bled",
+      "participle": "",
+      "sentence": "His finger bled for several minutes after the cut.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bleed.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bleed.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bleed-423d444d73aef0d4752c439dcc11e6b3c21d9af2.mp3"
+        ]
+      }
+    },
+    {
+      "word": "blow",
+      "translation": "Ella sopló todas las velas de su pastel.",
+      "definition": "soplar",
+      "irregularForms": "blew (pasado) / blown (participio)",
+      "past": "blew",
+      "participle": "blown",
+      "sentence": "She blew out all the candles on her cake.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_blow.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_blow.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_blow.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_blow-77868d7a5e21405401181865d084b577aec791e8.mp3"
+        ]
+      }
+    },
+    {
+      "word": "break",
+      "translation": "Rompió accidentalmente la taza favorita de su hermana.",
+      "definition": "romper o dañar",
+      "irregularForms": "broke (pasado) / broken (participio)",
+      "past": "broke",
+      "participle": "broken",
+      "sentence": "He accidentally broke his sister's favorite mug.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_break.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_break.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_break.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_break-2b768fc5d75772b73bfdf66de85ac34e6c8ea126.mp3"
+        ]
+      }
+    },
+    {
+      "word": "breed",
+      "translation": "Criaron caballos campeones en el rancho de su familia.",
+      "definition": "criar o reproducirse",
+      "irregularForms": "bred (pasado)",
+      "past": "bred",
+      "participle": "",
+      "sentence": "They bred champion horses on their family ranch.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_breed.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_breed.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_breed.mp3"
+        ]
+      }
+    },
+    {
+      "word": "bring",
+      "translation": "Trajeron algo de comida deliciosa al picnic.",
+      "definition": "traer o llevar hacia aquí",
+      "irregularForms": "brought (pasado)",
+      "past": "brought",
+      "participle": "",
+      "sentence": "They brought some delicious food to the picnic.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_bring.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_bring.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_bring-f8a169e65f1c06b5354ec59cfefd87df36ec8eb7.mp3"
+        ]
+      }
+    },
+    {
+      "word": "broadcast",
+      "translation": "El canal de noticias transmitió el discurso en vivo.",
+      "definition": "transmitir o emitir",
+      "irregularForms": "broadcast (pasado)",
+      "past": "broadcast",
+      "participle": "",
+      "sentence": "The news channel broadcast the speech live.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_broadcast.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_broadcast.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_broadcast.mp3"
+        ]
+      }
+    },
+    {
+      "word": "build",
+      "translation": "Construyeron una hermosa cabaña de madera junto al lago.",
+      "definition": "construir",
+      "irregularForms": "built (pasado)",
+      "past": "built",
+      "participle": "",
+      "sentence": "They built a beautiful wooden cabin by the lake.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_build.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_build.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_build-6b3bdaef7083a83d2e0b75f476ca9bfab1398597.mp3"
+        ]
+      }
+    },
+    {
+      "word": "burn",
+      "translation": "Quemó las hojas secas en el patio trasero.",
+      "definition": "quemar o arder",
+      "irregularForms": "burnt/burned (pasado)",
+      "past": "burnt/burned",
+      "participle": "",
+      "sentence": "He burned the dry leaves in the backyard.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_burn.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_burn-94ebe7a0f5fa5605ca0ebc8f6e5803d80fdaed0b.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_burn-535a14a6b48e8745000a917cf9fd1c90a03747db.mp3"
+        ]
+      }
+    },
+    {
+      "word": "burst",
+      "translation": "La tubería de agua reventó e inundó el sótano.",
+      "definition": "reventar, estallar o brotar",
+      "irregularForms": "burst (pasado)",
+      "past": "burst",
+      "participle": "",
+      "sentence": "The water pipe burst and flooded the basement.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_burst.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_burst.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_burst-865ddf5d237d7dc36642a7a04005f1ddd6abd1ff.mp3"
+        ]
+      }
+    },
+    {
+      "word": "buy",
+      "translation": "Compró una computadora portátil nueva para la universidad.",
+      "definition": "comprar",
+      "irregularForms": "bought (pasado)",
+      "past": "bought",
+      "participle": "",
+      "sentence": "She bought a brand new laptop for college.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_buy.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_buy.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_buy-1cb00f1e6dc0bfc3413bfbbeb760b0413de9168e.mp3"
+        ]
+      }
+    },
+    {
+      "word": "can",
+      "translation": "Ella podía correr rápido cuando era joven.",
+      "definition": "poder",
+      "irregularForms": "could (pasado)",
+      "past": "could",
+      "participle": "",
+      "sentence": "She could run fast when she was young.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_can.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_can.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_can.mp3"
+        ]
+      }
+    },
+    {
+      "word": "catch",
+      "translation": "El portero atrapó la pelota fácilmente.",
+      "definition": "atrapar, coger o pescar",
+      "irregularForms": "caught (pasado)",
+      "past": "caught",
+      "participle": "",
+      "sentence": "The goalkeeper caught the ball easily.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_catch.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_catch.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_catch-58c978aa4a2560f38457daefeaa07b125fc9f8d6.mp3"
+        ]
+      }
+    },
+    {
+      "word": "choose",
+      "translation": "Eligió un lugar tranquilo para leer su libro.",
+      "definition": "elegir o escoger",
+      "irregularForms": "chose (pasado) / chosen (participio)",
+      "past": "chose",
+      "participle": "chosen",
+      "sentence": "He chose a quiet place to read his book.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_choose.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_choose.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_choose.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_choose-b8d7210ee4e271137c8d67645bfacdf2eb3319e6.mp3"
+        ]
+      }
+    },
+    {
+      "word": "cling",
+      "translation": "El niño asustado se aferró a la mano de su madre.",
+      "definition": "aferrarse o adherirse",
+      "irregularForms": "clung (pasado)",
+      "past": "clung",
+      "participle": "",
+      "sentence": "The scared child clung to his mother's hand.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_cling.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_cling.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_cling-81a8ab5e865949d00a59f139bfc817cf4606ad94.mp3"
+        ]
+      }
+    },
+    {
+      "word": "come",
+      "translation": "Mis parientes vinieron a visitarnos la semana pasada.",
+      "definition": "venir",
+      "irregularForms": "came (pasado) / come (participio)",
+      "past": "came",
+      "participle": "come",
+      "sentence": "My relatives came to visit us last week.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_come.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_come.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_come.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_come-267bfea5641edcb550f19fb5fadf309832645c0f.mp3"
+        ]
+      }
+    },
+    {
+      "word": "cost",
+      "translation": "Esta guitarra clásica costó una fortuna.",
+      "definition": "costar",
+      "irregularForms": "cost (pasado)",
+      "past": "cost",
+      "participle": "",
+      "sentence": "This vintage guitar cost a fortune.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_cost.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_cost.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_cost-f3234a69399ff99993d6433207fbe9f1dad64096.mp3"
+        ]
+      }
+    },
+    {
+      "word": "creep",
+      "translation": "El ladrón se deslizó a través de la ventana abierta.",
+      "definition": "deslizarse o arrastrarse sigilosamente",
+      "irregularForms": "crept (pasado)",
+      "past": "crept",
+      "participle": "",
+      "sentence": "The thief crept through the open window.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_creep.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_creep.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_creep-f4e488280f1d2fc7097077549685cc0648c8848b.mp3"
+        ]
+      }
+    },
+    {
+      "word": "cut",
+      "translation": "Cortó el pastel en rebanadas iguales.",
+      "definition": "cortar",
+      "irregularForms": "cut (pasado)",
+      "past": "cut",
+      "participle": "",
+      "sentence": "She cut the cake into equal slices.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_cut.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_cut.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_cut-e3cd77cbbc6a484a397c26bd33aece43db6ff11c.mp3"
+        ]
+      }
+    },
+    {
+      "word": "deal",
+      "translation": "El gerente lidió con los problemas con calma.",
+      "definition": "tratar, lidiar o repartir",
+      "irregularForms": "dealt (pasado)",
+      "past": "dealt",
+      "participle": "",
+      "sentence": "The manager dealt with the issues calmly.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_deal.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_deal.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_deal-e4505319021fe8569fd0a3a70d767b078f82b802.mp3"
+        ]
+      }
+    },
+    {
+      "word": "dig",
+      "translation": "Cavaron una zanja para colocar las tuberías.",
+      "definition": "cavar",
+      "irregularForms": "dug (pasado)",
+      "past": "dug",
+      "participle": "",
+      "sentence": "They dug a trench to lay the pipes.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_dig.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_dig.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_dig-9fd60a59a782b0571c552636d1a4c5e8229c92d7.mp3"
+        ]
+      }
+    },
+    {
+      "word": "do",
+      "translation": "Hizo su tarea antes de salir.",
+      "definition": "hacer",
+      "irregularForms": "did (pasado) / done (participio)",
+      "past": "did",
+      "participle": "done",
+      "sentence": "She did her homework before going out.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_do.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_do.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_do.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_do-6f26f7d9044cbd9d3301af08bc4917c746155260.mp3"
+        ]
+      }
+    },
+    {
+      "word": "draw",
+      "translation": "El estudiante dibujó un mapa del continente.",
+      "definition": "dibujar o atraer",
+      "irregularForms": "drew (pasado) / drawn (participio)",
+      "past": "drew",
+      "participle": "drawn",
+      "sentence": "The student drew a map of the continent.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_draw.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_draw.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_draw.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_draw-8091acac63fce578b372d50063c1f6236fd5bd20.mp3"
+        ]
+      }
+    },
+    {
+      "word": "dream",
+      "translation": "Soñó con viajar al espacio exterior.",
+      "definition": "soñar",
+      "irregularForms": "dreamt/dreamed (pasado)",
+      "past": "dreamt/dreamed",
+      "participle": "",
+      "sentence": "He dreamed of traveling to outer space.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_dream.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_dream-09c441e99b8eebe3ef2f86034e26c8bcc56a7f31.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_dream-a5b8fd004eec54be1cd69fd692c8731fbf4b87cc.mp3"
+        ]
+      }
+    },
+    {
+      "word": "drink",
+      "translation": "Bebimos té caliente en la tarde fría.",
+      "definition": "beber",
+      "irregularForms": "drank (pasado) / drunk (participio)",
+      "past": "drank",
+      "participle": "drunk",
+      "sentence": "We drank warm tea on the cold evening.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_drink.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_drink.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_drink.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_drink-47dca70efcde6f6849cbb8c107d2f74fc3952134.mp3"
+        ]
+      }
+    },
+    {
+      "word": "drive",
+      "translation": "Ella condujo a su familia todo el camino hasta la costa.",
+      "definition": "conducir o manejar",
+      "irregularForms": "drove (pasado) / driven (participio)",
+      "past": "drove",
+      "participle": "driven",
+      "sentence": "She drove her family all the way to the coast.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_drive.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_drive.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_drive.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_drive-c90e6a46b17fc6240b1f845ab0ed1abd75df756f.mp3"
+        ]
+      }
+    },
+    {
+      "word": "eat",
+      "translation": "Los niños se comieron todas las galletas del frasco.",
+      "definition": "comer",
+      "irregularForms": "ate (pasado) / eaten (participio)",
+      "past": "ate",
+      "participle": "eaten",
+      "sentence": "The children ate all the cookies in the jar.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_eat.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_eat.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_eat.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_eat-0a107ff65aae8d32cc0c9d1ac2a264a579c99706.mp3"
+        ]
+      }
+    },
+    {
+      "word": "fall",
+      "translation": "Una manzana cayó del árbol sobre su cabeza.",
+      "definition": "caer",
+      "irregularForms": "fell (pasado) / fallen (participio)",
+      "past": "fell",
+      "participle": "fallen",
+      "sentence": "An apple fell from the tree onto his head.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_fall.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_fall.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_fall.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_fall-59cb89703abed85060acb54b0bf5d4ac54861005.mp3"
+        ]
+      }
+    },
+    {
+      "word": "feed",
+      "translation": "Alimentó a su perro mascota dos veces ayer.",
+      "definition": "alimentar",
+      "irregularForms": "fed (pasado)",
+      "past": "fed",
+      "participle": "",
+      "sentence": "He fed his pet dog twice yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_feed.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_feed.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_feed-029235aeaa1fd08b0b1897c792633d3b45447976.mp3"
+        ]
+      }
+    },
+    {
+      "word": "feel",
+      "translation": "Se sintió feliz después de recibir las buenas noticias.",
+      "definition": "sentir",
+      "irregularForms": "felt (pasado)",
+      "past": "felt",
+      "participle": "",
+      "sentence": "She felt happy after receiving the good news.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_feel.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_feel.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_feel-f203aa2315481f3ca41c9f17ad07cbd7d10a8d75.mp3"
+        ]
+      }
+    },
+    {
+      "word": "fight",
+      "translation": "Los boxeadores lucharon intensamente durante doce asaltos.",
+      "definition": "pelear o luchar",
+      "irregularForms": "fought (pasado)",
+      "past": "fought",
+      "participle": "",
+      "sentence": "The boxers fought intensely for twelve rounds.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_fight.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_fight.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_fight-cd79f9c95093bab32ff10360d763fa04edc4335b.mp3"
+        ]
+      }
+    },
+    {
+      "word": "find",
+      "translation": "Encontré mi anillo de plata perdido en el cajón.",
+      "definition": "encontrar",
+      "irregularForms": "found (pasado)",
+      "past": "found",
+      "participle": "",
+      "sentence": "I found my lost silver ring in the drawer.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_find.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_find.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_find-05eb23354ffdbe91532c00d6eb6adbb2a52c8a9e.mp3"
+        ]
+      }
+    },
+    {
+      "word": "fly",
+      "translation": "El avión voló alto por encima de las nubes.",
+      "definition": "volar",
+      "irregularForms": "flew (pasado) / flown (participio)",
+      "past": "flew",
+      "participle": "flown",
+      "sentence": "The airplane flew high above the clouds.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_fly.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_fly.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_fly.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_fly-7b9dd669969a053b40c906fffb2cc6bb76348f8d.mp3"
+        ]
+      }
+    },
+    {
+      "word": "forbid",
+      "translation": "El letrero prohibía a los visitantes tocar los objetos expuestos.",
+      "definition": "prohibir",
+      "irregularForms": "forbade (pasado) / forbidden (participio)",
+      "past": "forbade",
+      "participle": "forbidden",
+      "sentence": "The sign forbade visitors to touch the exhibits.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_forbid.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_forbid.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_forbid.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_forbid-c7aa5e47fbceb51ceae332eb7669e5a452d52b22.mp3"
+        ]
+      }
+    },
+    {
+      "word": "forget",
+      "translation": "Se olvidó de comprar comida de camino a casa.",
+      "definition": "olvidar",
+      "irregularForms": "forgot (pasado) / forgotten (participio)",
+      "past": "forgot",
+      "participle": "forgotten",
+      "sentence": "He forgot to buy groceries on his way home.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_forget.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_forget.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_forget.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_forget-f7afcf9709849e84d207d9690af0a56c6aab9b10.mp3"
+        ]
+      }
+    },
+    {
+      "word": "forgive",
+      "translation": "Ella lo perdonó por perder su libro.",
+      "definition": "perdonar",
+      "irregularForms": "forgave (pasado) / forgiven (participio)",
+      "past": "forgave",
+      "participle": "forgiven",
+      "sentence": "She forgave him for losing her book.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_forgive.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_forgive.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_forgive.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_forgive-7cc446798b854ee8c050efaa64fed5f72bdd9c40.mp3"
+        ]
+      }
+    },
+    {
+      "word": "freeze",
+      "translation": "Las tuberías se congelaron durante la fuerte tormenta de invierno.",
+      "definition": "congelar o helarse",
+      "irregularForms": "froze (pasado) / frozen (participio)",
+      "past": "froze",
+      "participle": "frozen",
+      "sentence": "The pipes froze during the severe winter storm.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_freeze.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_freeze.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_freeze.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_freeze-a5951900752bebb2048cf06b2502aa40c871ee0d.mp3"
+        ]
+      }
+    },
+    {
+      "word": "get",
+      "translation": "Recibí una hermosa tarjeta de cumpleaños de mi amigo.",
+      "definition": "obtener, conseguir o llegar",
+      "irregularForms": "got (pasado)",
+      "past": "got",
+      "participle": "",
+      "sentence": "I got a lovely birthday card from my friend.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_get.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_get.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_get-19386e4235e74d613051a7ab92117ecf0394694e.mp3"
+        ]
+      }
+    },
+    {
+      "word": "give",
+      "translation": "La maestra nos dio instrucciones claras.",
+      "definition": "dar",
+      "irregularForms": "gave (pasado) / given (participio)",
+      "past": "gave",
+      "participle": "given",
+      "sentence": "The teacher gave us clear instructions.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_give.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_give.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_give.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_give-3c8503c9a5f38cf2f9c046321bfaa8e5a1181eaf.mp3"
+        ]
+      }
+    },
+    {
+      "word": "go",
+      "translation": "Fueron al teatro el sábado pasado por la noche.",
+      "definition": "ir",
+      "irregularForms": "went (pasado) / gone (participio)",
+      "past": "went",
+      "participle": "gone",
+      "sentence": "They went to the theater last Saturday night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_go-57a43ff30bd539ffda42f2446399bcbcd75f9da1.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_go-2f91a9370fd6393f4c18ea77d1697be1d430ec7f.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_go.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_go-beb38b554af8f8886b50d6527c3d5b44ddf88356.mp3"
+        ]
+      }
+    },
+    {
+      "word": "grind",
+      "translation": "Molió las especias frescas para hacer curry.",
+      "definition": "moler",
+      "irregularForms": "ground (pasado)",
+      "past": "ground",
+      "participle": "",
+      "sentence": "She ground the fresh spices to make curry.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_grind.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_grind.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_grind.mp3"
+        ]
+      }
+    },
+    {
+      "word": "grow",
+      "translation": "El cachorro creció muy rápido.",
+      "definition": "crecer o cultivar",
+      "irregularForms": "grew (pasado) / grown (participio)",
+      "past": "grew",
+      "participle": "grown",
+      "sentence": "The young puppy grew very fast.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_grow.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_grow.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_grow.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_grow-29135f986d0348ff89b9226818a9a4c2beeca51f.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hang",
+      "translation": "Colgó la pintura en la sala de estar.",
+      "definition": "colgar",
+      "irregularForms": "hung (pasado)",
+      "past": "hung",
+      "participle": "",
+      "sentence": "He hung the painting in the living room.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hang.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hang.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hang-f96d2a881afb1cbbcd13a8956399c4e72c16de19.mp3"
+        ]
+      }
+    },
+    {
+      "word": "have",
+      "translation": "Tuvimos unas vacaciones maravillosas el verano pasado.",
+      "definition": "tener o haber",
+      "irregularForms": "had (pasado)",
+      "past": "had",
+      "participle": "",
+      "sentence": "We had a wonderful vacation last summer.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_have.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_have.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_have.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hear",
+      "translation": "Ella oyó un ruido extraño en el ático.",
+      "definition": "oír",
+      "irregularForms": "heard (pasado)",
+      "past": "heard",
+      "participle": "",
+      "sentence": "She heard a strange noise in the attic.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hear.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hear.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hear-968095e455ef513cbf425ec84228371bd2c0485d.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hide",
+      "translation": "La ardilla escondió las nueces bajo el suelo.",
+      "definition": "esconder",
+      "irregularForms": "hid (pasado) / hidden (participio)",
+      "past": "hid",
+      "participle": "hidden",
+      "sentence": "The squirrel hid the nuts under the soil.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hide.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hide.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_hide.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hide-c5120549b8660f45ac88846b8d1720ae1c05af76.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hit",
+      "translation": "La tormenta azotó la ciudad costera ayer.",
+      "definition": "golpear o pegar",
+      "irregularForms": "hit (pasado)",
+      "past": "hit",
+      "participle": "",
+      "sentence": "The storm hit the coastal town yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hit.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hit.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hit-e323c765046556d7228e7308b7b04d476bebaf2b.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hold",
+      "translation": "Se sostuvo del pasamanos mientras bajaba.",
+      "definition": "sostener o mantener",
+      "irregularForms": "held (pasado)",
+      "past": "held",
+      "participle": "",
+      "sentence": "She held the handrail while walking down.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hold.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hold.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hold-ea98ce90d3162ac69e8875fd5d9e4d328c72851d.mp3"
+        ]
+      }
+    },
+    {
+      "word": "hurt",
+      "translation": "Se lastimó el hombro durante el evento deportivo.",
+      "definition": "herir o doler",
+      "irregularForms": "hurt (pasado)",
+      "past": "hurt",
+      "participle": "",
+      "sentence": "He hurt his shoulder during the sports event.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_hurt.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_hurt.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_hurt-063cc3f0926674e6c52a366dbfbb68b01b658138.mp3"
+        ]
+      }
+    },
+    {
+      "word": "keep",
+      "translation": "Mantuvieron el secreto durante muchos años.",
+      "definition": "mantener o guardar",
+      "irregularForms": "kept (pasado)",
+      "past": "kept",
+      "participle": "",
+      "sentence": "They kept the secret for many years.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_keep.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_keep.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_keep-711999890c0f6a3468c06615edeec3fc43ae6919.mp3"
+        ]
+      }
+    },
+    {
+      "word": "kneel",
+      "translation": "Se arrodilló para atarse los cordones de los zapatos.",
+      "definition": "arrodillarse",
+      "irregularForms": "knelt (pasado)",
+      "past": "knelt",
+      "participle": "",
+      "sentence": "She knelt down to tie her shoelace.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_kneel.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_kneel.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_kneel-b2a73556b6a6d7078e660975ed9d36b7750a7f91.mp3"
+        ]
+      }
+    },
+    {
+      "word": "know",
+      "translation": "Supimos la respuesta correcta de inmediato.",
+      "definition": "saber o conocer",
+      "irregularForms": "knew (pasado) / known (participio)",
+      "past": "knew",
+      "participle": "known",
+      "sentence": "We knew the correct answer immediately.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_know.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_know.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_know.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_know-fefe0aab0562cd7fcc8f2f2c2040d0b028ebf854.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lay",
+      "translation": "Colocó los planos sobre la mesa de conferencias.",
+      "definition": "colocar o poner",
+      "irregularForms": "laid (pasado)",
+      "past": "laid",
+      "participle": "",
+      "sentence": "He laid the plans on the conference table.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lay.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lay.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lay-6cea860dece265a55a3ca4323bc2966c9180e92e.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lead",
+      "translation": "El general guió a los soldados a la victoria.",
+      "definition": "guiar o liderar",
+      "irregularForms": "led (pasado)",
+      "past": "led",
+      "participle": "",
+      "sentence": "The general led the soldiers to victory.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lead.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lead.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lead-1a1a3e501d7c14243dcc910ceae3628f841456fa.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lean",
+      "translation": "Ella se apoyó contra la valla para descansar.",
+      "definition": "apoyarse o inclinarse",
+      "irregularForms": "leant/leaned (pasado)",
+      "past": "leant/leaned",
+      "participle": "",
+      "sentence": "She leaned against the fence to rest.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lean.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lean-b884f3fa1529d8e3485a1f1ccdbe2beb89ddf6f9.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lean-c2a1d5343da0a8e6f0f4b10cef5cc30fab0efd77.mp3"
+        ]
+      }
+    },
+    {
+      "word": "learn",
+      "translation": "Ellos aprendieron muchos verbos irregulares nuevos.",
+      "definition": "aprender",
+      "irregularForms": "learnt/learned (pasado)",
+      "past": "learnt/learned",
+      "participle": "",
+      "sentence": "They learned a lot of new irregular verbs.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_learn.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_learn-bf7ae0011665b4d5f7bf2b2a09f06fe4002753db.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_learn-d65a3dd4b5b1b3c243de7a697e36673632986f8f.mp3"
+        ]
+      }
+    },
+    {
+      "word": "leave",
+      "translation": "Salimos de la oficina tarde ayer por la tarde.",
+      "definition": "irse, salir o dejar",
+      "irregularForms": "left (pasado)",
+      "past": "left",
+      "participle": "",
+      "sentence": "We left the office late yesterday evening.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_leave.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_leave.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_leave-152bf0c4812de9d8ecfd671d172c415597d0f24c.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lend",
+      "translation": "Le prestó su auto a su hermano.",
+      "definition": "prestar",
+      "irregularForms": "lent (pasado)",
+      "past": "lent",
+      "participle": "",
+      "sentence": "He lent his car to his brother.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lend.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lend.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lend-93ae6b5a735aac8be1b64851a43e415dc53cff6c.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lie",
+      "translation": "El perro cansado se acostó en la alfombra.",
+      "definition": "tumbarse, yacer o acostarse",
+      "irregularForms": "lay (pasado) / lain (participio)",
+      "past": "lay",
+      "participle": "lain",
+      "sentence": "The tired dog lay down on the rug.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lie.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lie.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_lie.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lie-27d917ff27e0d763830adb29fd5b5f5a7aad1571.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lie (to not tell the truth)",
+      "translation": "Le mintió a su jefe sobre el error.",
+      "definition": "mentir",
+      "irregularForms": "lied (pasado)",
+      "past": "lied",
+      "participle": "",
+      "sentence": "He lied to his boss about the error.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lie_to_not_tell_the_truth.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lie_to_not_tell_the_truth.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lie_to_not_tell_the_truth.mp3"
+        ]
+      }
+    },
+    {
+      "word": "light",
+      "translation": "Encendieron un fuego acogedor en la chimenea.",
+      "definition": "encender o iluminar",
+      "irregularForms": "lit/lighted (pasado)",
+      "past": "lit/lighted",
+      "participle": "",
+      "sentence": "They lit a cozy fire in the fireplace.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_light.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_light-f9c2f5b5126a4ef32467480d81c3e2b857f505b6.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_light-c18659742e3051a458bde1f8fa517bb82eddd4f2.mp3"
+        ]
+      }
+    },
+    {
+      "word": "lose",
+      "translation": "Perdió sus llaves en la estación de tren.",
+      "definition": "perder",
+      "irregularForms": "lost (pasado)",
+      "past": "lost",
+      "participle": "",
+      "sentence": "He lost his keys at the train station.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_lose.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_lose.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_lose-1dbe71e635ba1e66949e7ebde0619a5ae2fdfc16.mp3"
+        ]
+      }
+    },
+    {
+      "word": "make",
+      "translation": "Ella hizo una cena deliciosa para los invitados.",
+      "definition": "hacer o fabricar",
+      "irregularForms": "made (pasado)",
+      "past": "made",
+      "participle": "",
+      "sentence": "She made a delicious dinner for the guests.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_make.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_make.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_make-4bc55aa9c6366b07f8d5918fd2cea90eaccc1e85.mp3"
+        ]
+      }
+    },
+    {
+      "word": "may",
+      "translation": "Ella pensó que podría llover ayer.",
+      "definition": "poder (probabilidad, permiso)",
+      "irregularForms": "might (pasado)",
+      "past": "might",
+      "participle": "",
+      "sentence": "She thought it might rain yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_may.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_may.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_may.mp3"
+        ]
+      }
+    },
+    {
+      "word": "mean",
+      "translation": "Esa campana significaba que la clase había terminado.",
+      "definition": "significar o querer decir",
+      "irregularForms": "meant (pasado)",
+      "past": "meant",
+      "participle": "",
+      "sentence": "That bell meant that the class was over.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_mean.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_mean.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_mean.mp3"
+        ]
+      }
+    },
+    {
+      "word": "meet",
+      "translation": "Conocimos a unos turistas amigables en el hotel.",
+      "definition": "encontrarse con o conocer",
+      "irregularForms": "met (pasado)",
+      "past": "met",
+      "participle": "",
+      "sentence": "We met some friendly tourists at the hotel.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_meet.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_meet.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_meet.mp3"
+        ]
+      }
+    },
+    {
+      "word": "mow",
+      "translation": "Cortó el césped el sábado por la mañana.",
+      "definition": "segar o cortar el césped",
+      "irregularForms": "mowed (pasado) / mown/mowed (participio)",
+      "past": "mowed",
+      "participle": "mown/mowed",
+      "sentence": "He mowed the lawn on Saturday morning.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_mow.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_mow.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_mow-2ce45aaaac0890efe4dab69a641c6ef984eb919b.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_mow.mp3"
+        ]
+      }
+    },
+    {
+      "word": "must",
+      "translation": "Tuvimos que presentar el informe ayer.",
+      "definition": "deber (obligación)",
+      "irregularForms": "had to (pasado)",
+      "past": "had to",
+      "participle": "",
+      "sentence": "We had to submit the report yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_must.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_must.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_must.mp3"
+        ]
+      }
+    },
+    {
+      "word": "overtake",
+      "translation": "La bicicleta adelantó al corredor en el sendero.",
+      "definition": "adelantar o sobrepasar",
+      "irregularForms": "overtook (pasado) / overtaken (participio)",
+      "past": "overtook",
+      "participle": "overtaken",
+      "sentence": "The bicycle overtook the runner on the path.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_overtake.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_overtake.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_overtake.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_overtake.mp3"
+        ]
+      }
+    },
+    {
+      "word": "pay",
+      "translation": "Ella pagó la cuenta en el restaurante.",
+      "definition": "pagar",
+      "irregularForms": "paid (pasado)",
+      "past": "paid",
+      "participle": "",
+      "sentence": "She paid the bill at the restaurant.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_pay.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_pay.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_pay.mp3"
+        ]
+      }
+    },
+    {
+      "word": "put",
+      "translation": "Puso la leche fresca en el refrigerador.",
+      "definition": "poner o colocar",
+      "irregularForms": "put (pasado)",
+      "past": "put",
+      "participle": "",
+      "sentence": "He put the fresh milk in the fridge.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_put.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_put.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_put.mp3"
+        ]
+      }
+    },
+    {
+      "word": "read",
+      "translation": "Leí el libro interesante la semana pasada.",
+      "definition": "leer",
+      "irregularForms": "read (pasado)",
+      "past": "read",
+      "participle": "",
+      "sentence": "I read the interesting book last week.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_read.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_read.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_read.mp3"
+        ]
+      }
+    },
+    {
+      "word": "ride",
+      "translation": "Montó su caballo a lo largo de la playa.",
+      "definition": "montar o cabalgar",
+      "irregularForms": "rode (pasado) / ridden (participio)",
+      "past": "rode",
+      "participle": "ridden",
+      "sentence": "She rode her horse along the beach.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_ride.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_ride.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_ride.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_ride.mp3"
+        ]
+      }
+    },
+    {
+      "word": "ring",
+      "translation": "El timbre de la puerta sonó tres veces ayer.",
+      "definition": "sonar, tocar timbre o llamar",
+      "irregularForms": "rang (pasado) / rung (participio)",
+      "past": "rang",
+      "participle": "rung",
+      "sentence": "The doorbell rang three times yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_ring.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_ring.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_ring.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_ring.mp3"
+        ]
+      }
+    },
+    {
+      "word": "rise",
+      "translation": "El globo de aire caliente se elevó lentamente en el cielo.",
+      "definition": "subir, elevarse o levantarse",
+      "irregularForms": "rose (pasado) / risen (participio)",
+      "past": "rose",
+      "participle": "risen",
+      "sentence": "The hot air balloon rose slowly in the sky.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_rise.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_rise.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_rise.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_rise.mp3"
+        ]
+      }
+    },
+    {
+      "word": "run",
+      "translation": "Corrieron rápido para tomar el tren de la mañana.",
+      "definition": "correr",
+      "irregularForms": "ran (pasado) / run (participio)",
+      "past": "ran",
+      "participle": "run",
+      "sentence": "They ran fast to catch the morning train.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_run.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_run.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_run.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_run.mp3"
+        ]
+      }
+    },
+    {
+      "word": "saw",
+      "translation": "El trabajador serró la tabla de madera en dos.",
+      "definition": "serrar",
+      "irregularForms": "sawed (pasado) / sawn/sawed (participio)",
+      "past": "sawed",
+      "participle": "sawn/sawed",
+      "sentence": "The worker sawed the wooden board in two.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_saw.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_saw.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_saw-489d42ab547b465430f595ba50a2429d3c1b2388.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_saw.mp3"
+        ]
+      }
+    },
+    {
+      "word": "say",
+      "translation": "Ella dijo que llegaría tarde.",
+      "definition": "decir",
+      "irregularForms": "said (pasado)",
+      "past": "said",
+      "participle": "",
+      "sentence": "She said that she would arrive late.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_say.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_say.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_say.mp3"
+        ]
+      }
+    },
+    {
+      "word": "see",
+      "translation": "Vimos una hermosa estrella fugaz anoche.",
+      "definition": "ver",
+      "irregularForms": "saw (pasado) / seen (participio)",
+      "past": "saw",
+      "participle": "seen",
+      "sentence": "We saw a beautiful shooting star last night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_see.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_see.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_see.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_see.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sell",
+      "translation": "Vendió su cámara a un fotógrafo profesional.",
+      "definition": "vender",
+      "irregularForms": "sold (pasado)",
+      "past": "sold",
+      "participle": "",
+      "sentence": "He sold his camera to a professional photographer.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sell.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sell.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sell.mp3"
+        ]
+      }
+    },
+    {
+      "word": "send",
+      "translation": "Ella envió el paquete por correo aéreo ayer.",
+      "definition": "enviar",
+      "irregularForms": "sent (pasado)",
+      "past": "sent",
+      "participle": "",
+      "sentence": "She sent the package via airmail yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_send.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_send.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_send.mp3"
+        ]
+      }
+    },
+    {
+      "word": "set",
+      "translation": "El temporizador se programó para treinta minutos.",
+      "definition": "establecer, colocar o poner",
+      "irregularForms": "set (pasado)",
+      "past": "set",
+      "participle": "",
+      "sentence": "The timer was set for thirty minutes.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_set.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_set.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_set.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sew",
+      "translation": "Cosió un parche colorido en sus jeans.",
+      "definition": "coser",
+      "irregularForms": "sewed (pasado) / sewn/sewed (participio)",
+      "past": "sewed",
+      "participle": "sewn/sewed",
+      "sentence": "She sewed a colorful patch onto her jeans.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sew.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sew.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_sew-c47f24cf491a71ad24dae4ff5b4ba5354a268ca1.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sew.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shake",
+      "translation": "El suelo tembló levemente durante el terremoto.",
+      "definition": "sacudir, temblar o dar la mano",
+      "irregularForms": "shook (pasado) / shaken (participio)",
+      "past": "shook",
+      "participle": "shaken",
+      "sentence": "The ground shook slightly during the earthquake.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shake.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shake.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_shake.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shake.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shall",
+      "translation": "Debí haberme ido antes anoche.",
+      "definition": "deber (recomendación), condicional",
+      "irregularForms": "should (pasado)",
+      "past": "should",
+      "participle": "",
+      "sentence": "I should have left earlier last night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shall.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shall.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shall.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shed",
+      "translation": "La serpiente mudó su vieja piel en la hierba.",
+      "definition": "derramar, deshacerse de o mudar",
+      "irregularForms": "shed (pasado)",
+      "past": "shed",
+      "participle": "",
+      "sentence": "The snake shed its old skin in the grass.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shed.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shed.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shed.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shine",
+      "translation": "El sol brilló intensamente todo el día de ayer.",
+      "definition": "brillar",
+      "irregularForms": "shone (pasado)",
+      "past": "shone",
+      "participle": "",
+      "sentence": "The sun shone brightly all day yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shine.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shine.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shine.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shoot",
+      "translation": "El equipo de filmación rodó las escenas en Londres.",
+      "definition": "disparar o rodar (film)",
+      "irregularForms": "shot (pasado)",
+      "past": "shot",
+      "participle": "",
+      "sentence": "The camera crew shot the scenes in London.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shoot.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shoot.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shoot.mp3"
+        ]
+      }
+    },
+    {
+      "word": "show",
+      "translation": "Nos mostró su impresionante colección de arte.",
+      "definition": "mostrar o enseñar",
+      "irregularForms": "showed (pasado) / shown (participio)",
+      "past": "showed",
+      "participle": "shown",
+      "sentence": "He showed us his impressive art collection.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_show.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_show.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_show.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_show.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shrink",
+      "translation": "Los calcetines de lana se encogieron después de lavarse.",
+      "definition": "encogerse",
+      "irregularForms": "shrank (pasado) / shrunk (participio)",
+      "past": "shrank",
+      "participle": "shrunk",
+      "sentence": "The wool socks shrank after being washed.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shrink.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shrink.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_shrink.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shrink.mp3"
+        ]
+      }
+    },
+    {
+      "word": "shut",
+      "translation": "Cerró la puerta detrás de ella al salir.",
+      "definition": "cerrar",
+      "irregularForms": "shut (pasado)",
+      "past": "shut",
+      "participle": "",
+      "sentence": "She shut the gate behind her as she left.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_shut.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_shut.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_shut.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sing",
+      "translation": "Cantaron una canción alegre en el festival.",
+      "definition": "cantar",
+      "irregularForms": "sang (pasado) / sung (participio)",
+      "past": "sang",
+      "participle": "sung",
+      "sentence": "They sang a joyful song at the festival.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sing.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sing.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_sing.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sing.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sink",
+      "translation": "El pesado ancla se hundió en el fondo del mar.",
+      "definition": "hundirse",
+      "irregularForms": "sank (pasado) / sunk (participio)",
+      "past": "sank",
+      "participle": "sunk",
+      "sentence": "The heavy anchor sank to the sea floor.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sink.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sink.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_sink.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sink.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sit",
+      "translation": "Nos sentamos junto a la chimenea caliente anoche.",
+      "definition": "sentarse",
+      "irregularForms": "sat (pasado)",
+      "past": "sat",
+      "participle": "",
+      "sentence": "We sat by the warm fireplace last night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sit.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sit.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sit.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sleep",
+      "translation": "Durmió pacíficamente durante toda la noche.",
+      "definition": "dormir",
+      "irregularForms": "slept (pasado)",
+      "past": "slept",
+      "participle": "",
+      "sentence": "He slept peacefully throughout the night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sleep.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sleep.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sleep.mp3"
+        ]
+      }
+    },
+    {
+      "word": "slide",
+      "translation": "La taza se deslizó sobre la mesa resbaladiza.",
+      "definition": "deslizarse",
+      "irregularForms": "slid (pasado)",
+      "past": "slid",
+      "participle": "",
+      "sentence": "The cup slid across the slippery table.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_slide.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_slide.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_slide.mp3"
+        ]
+      }
+    },
+    {
+      "word": "smell",
+      "translation": "La habitación olía a rosas rojas frescas.",
+      "definition": "oler",
+      "irregularForms": "smelt (pasado)",
+      "past": "smelt",
+      "participle": "",
+      "sentence": "The room smelt of fresh red roses.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_smell.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_smell.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_smell.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sow",
+      "translation": "Sembraron semillas en el jardín el mes pasado.",
+      "definition": "sembrar",
+      "irregularForms": "sowed (pasado) / sown/sowed (participio)",
+      "past": "sowed",
+      "participle": "sown/sowed",
+      "sentence": "They sowed seeds in the garden last month.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sow.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sow.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_sow-c47f24cf491a71ad24dae4ff5b4ba5354a268ca1.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sow.mp3"
+        ]
+      }
+    },
+    {
+      "word": "speak",
+      "translation": "Ella habló ante el grupo durante la conferencia.",
+      "definition": "hablar",
+      "irregularForms": "spoke (pasado) / spoken (participio)",
+      "past": "spoke",
+      "participle": "spoken",
+      "sentence": "She spoke to the group during the conference.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_speak-4afa2bccf1461c1adaa0622325b19399e23add4e.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_speak-65d4adde0ea1872cc7008189ce2bbd5d6f41dc61.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_speak.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_speak-34fe49ff7d0e1d592849e8892b8b88250d41f83c.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spell",
+      "translation": "Deletreó correctamente el nombre difícil.",
+      "definition": "deletrear",
+      "irregularForms": "spelt/spelled (pasado)",
+      "past": "spelt/spelled",
+      "participle": "",
+      "sentence": "He spelled the difficult name correctly.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spell.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spell-0607b07ef0dbd40a431d924a36638911938fe64a.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spell.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spend",
+      "translation": "Pasamos toda la tarde en el museo.",
+      "definition": "gastar o pasar",
+      "irregularForms": "spent (pasado)",
+      "past": "spent",
+      "participle": "",
+      "sentence": "We spent the entire afternoon at the museum.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spend.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spend.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spend.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spill",
+      "translation": "Derramó el jugo de naranja sobre el escritorio.",
+      "definition": "derramar o verter",
+      "irregularForms": "spilt/spilled (pasado)",
+      "past": "spilt/spilled",
+      "participle": "",
+      "sentence": "She spilled the orange juice on the desk.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spill.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spill-ccedc97cb38de586406d0b94c055e57ec5fbf4b6.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spill.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spin",
+      "translation": "La rueda giró rápidamente hasta que se detuvo.",
+      "definition": "hilar o girar rápidamente",
+      "irregularForms": "spun (pasado)",
+      "past": "spun",
+      "participle": "",
+      "sentence": "The wheel spun rapidly until it stopped.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spin.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spin.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spin.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spit",
+      "translation": "Escupió su chicle en el bote de basura.",
+      "definition": "escupir",
+      "irregularForms": "spat (pasado)",
+      "past": "spat",
+      "participle": "",
+      "sentence": "He spat his gum into the waste bin.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spit.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spit.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spit.mp3"
+        ]
+      }
+    },
+    {
+      "word": "spread",
+      "translation": "El rumor se difundió por el pueblo muy rápido.",
+      "definition": "esparcir, extender o difundir",
+      "irregularForms": "spread (pasado)",
+      "past": "spread",
+      "participle": "",
+      "sentence": "The rumor spread through the town very fast.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_spread.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_spread.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_spread.mp3"
+        ]
+      }
+    },
+    {
+      "word": "stand",
+      "translation": "Se paró debajo del árbol para evitar la lluvia.",
+      "definition": "estar de pie, pararse o aguantar",
+      "irregularForms": "stood (pasado)",
+      "past": "stood",
+      "participle": "",
+      "sentence": "She stood under the tree to avoid the rain.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_stand.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_stand.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_stand.mp3"
+        ]
+      }
+    },
+    {
+      "word": "steal",
+      "translation": "Un ladrón robó mi bicicleta del porche.",
+      "definition": "robar",
+      "irregularForms": "stole (pasado) / stolen (participio)",
+      "past": "stole",
+      "participle": "stolen",
+      "sentence": "A thief stole my bicycle from the porch.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_steal.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_steal.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_steal.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_steal.mp3"
+        ]
+      }
+    },
+    {
+      "word": "stick",
+      "translation": "La llave se atascó en la vieja cerradura oxidada.",
+      "definition": "pegar, adherirse o atascarse",
+      "irregularForms": "stuck (pasado)",
+      "past": "stuck",
+      "participle": "",
+      "sentence": "The key stuck in the old rusty lock.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_stick.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_stick.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_stick.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sting",
+      "translation": "Una abeja lo picó en su mano izquierda.",
+      "definition": "picar",
+      "irregularForms": "stung (pasado)",
+      "past": "stung",
+      "participle": "",
+      "sentence": "A bee stung him on his left hand.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sting.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sting.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sting.mp3"
+        ]
+      }
+    },
+    {
+      "word": "stink",
+      "translation": "El pescado viejo apestaba y arruinó el aire de la cocina.",
+      "definition": "apestar",
+      "irregularForms": "stank (pasado) / stunk (participio)",
+      "past": "stank",
+      "participle": "stunk",
+      "sentence": "The old fish stank and ruined the kitchen air.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_stink.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_stink.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_stink.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_stink.mp3"
+        ]
+      }
+    },
+    {
+      "word": "strike",
+      "translation": "Un rayo golpeó la chimenea alta de la casa.",
+      "definition": "golpear, sonar o declarar huelga",
+      "irregularForms": "struck (pasado)",
+      "past": "struck",
+      "participle": "",
+      "sentence": "Lightning struck the tall chimney of the house.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_strike.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_strike.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_strike.mp3"
+        ]
+      }
+    },
+    {
+      "word": "swear",
+      "translation": "Juró defender la constitución.",
+      "definition": "jurar o maldecir",
+      "irregularForms": "swore (pasado) / sworn (participio)",
+      "past": "swore",
+      "participle": "sworn",
+      "sentence": "He swore an oath to defend the constitution.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_swear.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_swear.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_swear.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_swear.mp3"
+        ]
+      }
+    },
+    {
+      "word": "sweep",
+      "translation": "Barrió las hojas secas del patio.",
+      "definition": "barrer",
+      "irregularForms": "swept (pasado)",
+      "past": "swept",
+      "participle": "",
+      "sentence": "She swept the dry leaves from the patio.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_sweep.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_sweep.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_sweep.mp3"
+        ]
+      }
+    },
+    {
+      "word": "swell",
+      "translation": "El arroyo se creció después del fuerte aguacero.",
+      "definition": "hincharse o inflamarse",
+      "irregularForms": "swelled (pasado) / swollen/swelled (participio)",
+      "past": "swelled",
+      "participle": "swollen/swelled",
+      "sentence": "The stream swelled after the heavy downpour.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_swell.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_swell.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_swell-3f6b58966e9a1e417710ff572c1e363d0175935b.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_swell.mp3"
+        ]
+      }
+    },
+    {
+      "word": "swim",
+      "translation": "Nadaron en la piscina templada toda la tarde.",
+      "definition": "nadar",
+      "irregularForms": "swam (pasado) / swum (participio)",
+      "past": "swam",
+      "participle": "swum",
+      "sentence": "They swam in the warm pool all afternoon.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_swim.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_swim.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_swim.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_swim.mp3"
+        ]
+      }
+    },
+    {
+      "word": "swing",
+      "translation": "El péndulo se balanceó constantemente de un lado a otro.",
+      "definition": "columpiarse o balancearse",
+      "irregularForms": "swung (pasado)",
+      "past": "swung",
+      "participle": "",
+      "sentence": "The pendulum swung steadily back and forth.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_swing.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_swing.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_swing.mp3"
+        ]
+      }
+    },
+    {
+      "word": "take",
+      "translation": "Se tomó una ducha rápida antes del desayuno.",
+      "definition": "tomar o llevar",
+      "irregularForms": "took (pasado) / taken (participio)",
+      "past": "took",
+      "participle": "taken",
+      "sentence": "He took a quick shower before breakfast.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_take.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_take.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_take.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_take.mp3"
+        ]
+      }
+    },
+    {
+      "word": "teach",
+      "translation": "El experto nos enseñó cómo jugar al ajedrez.",
+      "definition": "enseñar",
+      "irregularForms": "taught (pasado)",
+      "past": "taught",
+      "participle": "",
+      "sentence": "The expert taught us how to play chess.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_teach.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_teach.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_teach.mp3"
+        ]
+      }
+    },
+    {
+      "word": "tear",
+      "translation": "Rompió el documento en pedazos pequeños.",
+      "definition": "rasgar o romper",
+      "irregularForms": "tore (pasado) / torn (participio)",
+      "past": "tore",
+      "participle": "torn",
+      "sentence": "She tore the document into small pieces.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_tear.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_tear.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_tear.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_tear.mp3"
+        ]
+      }
+    },
+    {
+      "word": "tell",
+      "translation": "Nos contaron la emocionante historia sobre su viaje.",
+      "definition": "decir o contar",
+      "irregularForms": "told (pasado)",
+      "past": "told",
+      "participle": "",
+      "sentence": "They told us the exciting story about their trip.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_tell.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_tell.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_tell.mp3"
+        ]
+      }
+    },
+    {
+      "word": "think",
+      "translation": "Pensé que la prueba era el próximo viernes.",
+      "definition": "pensar",
+      "irregularForms": "thought (pasado)",
+      "past": "thought",
+      "participle": "",
+      "sentence": "I thought that the test was next Friday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_think.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_think.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_think.mp3"
+        ]
+      }
+    },
+    {
+      "word": "throw",
+      "translation": "Ella tiró la basura en el contenedor de afuera.",
+      "definition": "lanzar o tirar",
+      "irregularForms": "threw (pasado) / thrown (participio)",
+      "past": "threw",
+      "participle": "thrown",
+      "sentence": "She threw the trash into the bin outside.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_throw.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_throw.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_throw.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_throw.mp3"
+        ]
+      }
+    },
+    {
+      "word": "understand",
+      "translation": "Entendió la compleja fórmula matemática fácilmente.",
+      "definition": "entender o comprender",
+      "irregularForms": "understood (pasado)",
+      "past": "understood",
+      "participle": "",
+      "sentence": "He understood the complex math formula easily.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_understand.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_understand.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_understand.mp3"
+        ]
+      }
+    },
+    {
+      "word": "wake",
+      "translation": "Se despertó cuando entró el sol.",
+      "definition": "despertarse o despertar",
+      "irregularForms": "woke (pasado) / woken (participio)",
+      "past": "woke",
+      "participle": "woken",
+      "sentence": "She woke up when the sun came through.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_wake.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_wake.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_wake.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_wake.mp3"
+        ]
+      }
+    },
+    {
+      "word": "wear",
+      "translation": "Llevó su mejor abrigo de lana en la nieve.",
+      "definition": "llevar puesto o vestir",
+      "irregularForms": "wore (pasado) / worn (participio)",
+      "past": "wore",
+      "participle": "worn",
+      "sentence": "He wore his finest wool coat in the snow.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_wear.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_wear.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_wear.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_wear.mp3"
+        ]
+      }
+    },
+    {
+      "word": "weep",
+      "translation": "Lloró cuando su mascota favorita se escapó.",
+      "definition": "llorar o sollozar",
+      "irregularForms": "wept (pasado)",
+      "past": "wept",
+      "participle": "",
+      "sentence": "She wept when her favorite pet ran away.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_weep.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_weep.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_weep.mp3"
+        ]
+      }
+    },
+    {
+      "word": "will",
+      "translation": "Ella dijo que nos ayudaría ayer.",
+      "definition": "querer, condicional, futuro",
+      "irregularForms": "would (pasado)",
+      "past": "would",
+      "participle": "",
+      "sentence": "She said she would help us yesterday.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_will.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_will.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_will.mp3"
+        ]
+      }
+    },
+    {
+      "word": "win",
+      "translation": "Ganaron el campeonato anoche.",
+      "definition": "ganar",
+      "irregularForms": "won (pasado)",
+      "past": "won",
+      "participle": "",
+      "sentence": "They won the championship last night.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_win.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_win.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_win.mp3"
+        ]
+      }
+    },
+    {
+      "word": "wind",
+      "translation": "El río serpenteaba a través del verde valle.",
+      "definition": "dar cuerda, enrollar o serpentear",
+      "irregularForms": "wound (pasado)",
+      "past": "wound",
+      "participle": "",
+      "sentence": "The river wound through the green valley.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_wind.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_wind.mp3"
+        ],
+        "participle": [],
+        "sentence": [
+          "audio/irregular-verbs/sentence_wind.mp3"
+        ]
+      }
+    },
+    {
+      "word": "write",
+      "translation": "Escribió una hermosa carta a sus abuelos.",
+      "definition": "escribir",
+      "irregularForms": "wrote (pasado) / written (participio)",
+      "past": "wrote",
+      "participle": "written",
+      "sentence": "He wrote a lovely letter to his grandparents.",
+      "audio": {
+        "word": [
+          "audio/irregular-verbs/word_write-d50e9d751430a039babb8926c4b9324a6cc58589.mp3"
+        ],
+        "past": [
+          "audio/irregular-verbs/past_write-47fb296b28c0949b08fd0b71a9391500d4f10537.mp3"
+        ],
+        "participle": [
+          "audio/irregular-verbs/participle_write.mp3"
+        ],
+        "sentence": [
+          "audio/irregular-verbs/sentence_write-5c9b4efb0bad711173599bf10e65029f75ed1d44.mp3"
+        ]
+      }
+    }
+  ]
+}

@@ -9,10 +9,12 @@ import { plantillaFinal, plantillaResumenBloque } from './plantillas.js';
 export function crearRepasoFlujo(deps) {
   const {
     MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO, OXFORD_TEST_ID,
+    IRREGULAR_VERBS_TEST_ID,
     BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
     aplicarParchesLocalesAlTest, asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki, registrarActividadRepasoInteligente,
-    inicializarMazoOxford3000, obtenerProgresoDesbloqueoOxford,
+    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares,
+    obtenerProgresoDesbloqueoOxford,
     getUltimaSincronizacionOk, obtenerColaRepasoHoy,
     obtenerCategoriasDebiles, necesitaInicializarMazo, inicializarMazoAnkiDesdeTests,
     sincronizarTestsSiToca, obtenerColaPorTema, obtenerTemaDGT, calcularMediana, barajarEnSitio,
@@ -24,8 +26,13 @@ export function crearRepasoFlujo(deps) {
     get fase() { return getFase(); }, set fase(valor) { setFase(valor); }
   };
   let mazoOxford = null;
+  const esMazoVocabulario = (pregunta) => (
+    ['oxford3000', 'English_Irregular_verbs'].includes(pregunta?.deckId)
+  );
   function idMazoDeCola() {
-    return DECK_ID === 'oxford3000' ? OXFORD_TEST_ID : TEST_ID_REPASO;
+    if (DECK_ID === 'oxford3000') return OXFORD_TEST_ID;
+    if (DECK_ID === 'English_Irregular_verbs') return IRREGULAR_VERBS_TEST_ID;
+    return TEST_ID_REPASO;
   }
   function categoriasDeCola() {
     return mazoOxford ? mazoOxford.nivelesDesbloqueados : null;
@@ -42,6 +49,19 @@ export function crearRepasoFlujo(deps) {
     if (DECK_ID === 'oxford3000' && Number(t.testId) === OXFORD_TEST_ID) {
       const tarjetaOxford = cacheTests.get(OXFORD_TEST_ID)?.cards?.[t.preguntaIdx];
       return tarjetaOxford ? { ...tarjetaOxford, deckId: 'oxford3000' } : null;
+    }
+    if (
+      DECK_ID === 'English_Irregular_verbs'
+      && Number(t.testId) === IRREGULAR_VERBS_TEST_ID
+    ) {
+      const tarjetaVerbo = cacheTests.get(IRREGULAR_VERBS_TEST_ID)?.cards?.[t.preguntaIdx];
+      return tarjetaVerbo
+        ? {
+          ...tarjetaVerbo,
+          deckId: 'English_Irregular_verbs',
+          deckName: cacheTests.get(IRREGULAR_VERBS_TEST_ID).deckName
+        }
+        : null;
     }
     const preguntas = preguntasDeDatosTest(cacheTests.get(t.testId)), p = preguntas ? preguntas[t.preguntaIdx] : null;
     return p && Array.isArray(p.opciones) && typeof p.correcta === 'number' ? p : null;
@@ -82,7 +102,7 @@ export function crearRepasoFlujo(deps) {
       mostrarTarjeta();
       return;
     }
-    estadoTarjeta.numOpciones = estadoTarjeta.pregActual.deckId === 'oxford3000'
+    estadoTarjeta.numOpciones = esMazoVocabulario(estadoTarjeta.pregActual)
       ? 1
       : estadoTarjeta.pregActual.opciones.length;
     estado.fase = 'pregunta';
@@ -95,7 +115,7 @@ export function crearRepasoFlujo(deps) {
     window.scrollTo(0, 0); iniciarCronometro();
   }
   function generarOrdenVisual() {
-    if (estadoTarjeta.pregActual.deckId === 'oxford3000') {
+    if (esMazoVocabulario(estadoTarjeta.pregActual)) {
       estadoTarjeta.ordenVisual = [0];
       estadoTarjeta.correctaVisual = 0;
       return;
@@ -113,13 +133,13 @@ export function crearRepasoFlujo(deps) {
     estadoTarjeta.bloqueoHasta = Date.now() + 200; estadoTarjeta.seleccionVisual = i;
     const sesion = estado.sesion;
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
-    estadoTarjeta.aciertoActual = estadoTarjeta.pregActual.deckId === 'oxford3000'
+    estadoTarjeta.aciertoActual = esMazoVocabulario(estadoTarjeta.pregActual)
       && typeof aciertoVocabulario === 'boolean'
       ? aciertoVocabulario
       : i === estadoTarjeta.correctaVisual;
     estadoTarjeta.rachaPrevia = sesion.racha; estadoTarjeta.rachaMaxPrevia = sesion.rachaMax;
     estadoTarjeta.tiemposPrevios = tiemposSesion.slice();
-    if (estadoTarjeta.pregActual.deckId !== 'oxford3000') {
+    if (!esMazoVocabulario(estadoTarjeta.pregActual)) {
       aplicarRacha(estadoTarjeta.aciertoActual, true);
     }
     tiemposSesion.push(estadoTarjeta.tiempoActual);
@@ -222,8 +242,8 @@ export function crearRepasoFlujo(deps) {
     const panel = el('repasoConfianza');
     if (panel) panel.classList.add('guardando');
     cont.querySelectorAll('.repaso-btn-confianza').forEach((b) => { b.disabled = true; });
-    const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
-    const acierto = esOxford
+    const esMazoVocabularioActual = esMazoVocabulario(estadoTarjeta.pregActual);
+    const acierto = esMazoVocabularioActual
       ? estadoTarjeta.aciertoActual && nivel !== 'again'
       : estadoTarjeta.aciertoActual;
     try {
@@ -234,7 +254,7 @@ export function crearRepasoFlujo(deps) {
     const sesion = estado.sesion;
     sesion.contadores[nivel]++; sesion.respondidasBloque++;
     if (acierto) sesion.correctasBloque++;
-    if (esOxford) aplicarRacha(acierto, true);
+    if (esMazoVocabularioActual) aplicarRacha(acierto, true);
     sesion.pendientes.shift();
     if (nivel === 'again' && MODO !== 'tema') {
       sesion.pendientes.splice(Math.min(sesion.pendientes.length, PUESTOS_REENCOLAR), 0, estadoTarjeta.claveActual);
@@ -352,6 +372,10 @@ export function crearRepasoFlujo(deps) {
         vistas.pintarCarga('Preparando el mazo Oxford 3000...');
         mazoOxford = await inicializarMazoOxford3000();
         cacheTests.set(OXFORD_TEST_ID, mazoOxford.mazo);
+      } else if (DECK_ID === 'English_Irregular_verbs') {
+        vistas.pintarCarga('Preparando los verbos irregulares...');
+        const mazoVerbosIrregulares = await inicializarMazoVerbosIrregulares();
+        cacheTests.set(IRREGULAR_VERBS_TEST_ID, mazoVerbosIrregulares);
       } else if (MODO === 'tema') {
         if (!obtenerTemaDGT(TEMA_ID)) {
           vistas.pintarAviso('El tema indicado no existe o no está disponible.');

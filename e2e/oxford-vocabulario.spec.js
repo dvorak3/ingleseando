@@ -61,6 +61,7 @@ test('Oxford 3000 pide el significado, reproduce audio y permite calificar en An
   await expect(page.locator('#oxfordTraduccion')).toHaveCSS('border-color', 'rgb(16, 185, 129)');
   await expect(page.locator('#oxfordTraduccion')).toHaveCSS('background-color', 'rgb(236, 253, 245)');
   await expect(page.locator('#oxfordTraduccionCheck')).toBeVisible();
+  await expect(page.locator('#oxfordTraduccionCheck')).toHaveText('✓');
   await expect(page.locator('.repaso-btn-confianza[data-nivel="again"]')).toBeVisible();
   await expect(page.locator('.repaso-btn-confianza[data-nivel="medium"]')).toBeVisible();
   await expect(page.locator('.repaso-confianza-cab .badge')).toContainText('Sugerida: Medium');
@@ -129,7 +130,9 @@ test('Oxford muestra feedback negativo si la traducción no coincide con el JSON
   await expect(page.locator('#oxfordFeedback')).toContainText('No es correcto.');
   await expect(page.locator('#oxfordFeedback')).toBeVisible();
   await expect(page.locator('#oxfordTraduccion')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('#oxfordTraduccionCheck')).toBeHidden();
+  await expect(page.locator('#oxfordTraduccionCheck')).toBeVisible();
+  await expect(page.locator('#oxfordTraduccionCheck')).toHaveText('×');
+  await expect(page.locator('#oxfordTraduccionCheck')).toHaveClass(/oxford-traduccion-check--incorrecta/);
   await expect(page.locator('#oxfordFeedback')).toContainText('según la definición:');
   await expect(page.locator('.repaso-btn-confianza')).toHaveCount(4);
   await expect(page.locator('.repaso-btn-confianza.sugerido')).not.toHaveCSS('box-shadow', 'none');

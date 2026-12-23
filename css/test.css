@@ -708,6 +708,10 @@ html.modo-tema .test-column {
   pointer-events: none;
 }
 
+.oxford-traduccion-check--incorrecta {
+  color: var(--fallo);
+}
+
 .oxford-traduccion-check[hidden] {
   display: none;
 }

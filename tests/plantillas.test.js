@@ -228,6 +228,34 @@ test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el au
   assert.doesNotMatch(html, /<script>/);
 });
 
+test('plantillaTarjetaOxford permite presentar el mazo de verbos irregulares y sus audios', () => {
+  const html = plantillaTarjetaOxford({
+    tarjeta: {
+      word: 'fall',
+      translation: 'Una manzana cayó.',
+      definition: 'caer',
+      irregularForms: 'fell (pasado) / fallen (participio)',
+      sentence: 'An apple fell from the tree.',
+      audio: {
+        word: ['audio/irregular-verbs/word_fall.mp3'],
+        past: ['audio/irregular-verbs/past_fall.mp3'],
+        participle: ['audio/irregular-verbs/participle_fall.mp3'],
+        sentence: ['audio/irregular-verbs/sentence_fall.mp3']
+      }
+    },
+    madurez: 'nueva',
+    repeticion: '',
+    tituloMazo: 'English Irregular Verbs'
+  });
+
+  assert.match(html, /English Irregular Verbs/);
+  assert.doesNotMatch(html, /badge badge--neutro badge--sm/);
+  assert.match(html, /fell \(pasado\) \/ fallen \(participio\)/);
+  assert.match(html, /aria-label="Escuchar pasado"/);
+  assert.match(html, /aria-label="Escuchar participio"/);
+  assert.match(html, /data-oxford-audio="audio\/irregular-verbs\/word_fall\.mp3"/);
+});
+
 test('plantillaResultado mantiene el HTML anterior en ambos casos', () => {
   const casos = [
     { acierto: true, nivelSugerido: 'hard', textoSugerencia: 'Sigue así', botonesHTML: '<button>Hard</button>' },

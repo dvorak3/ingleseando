@@ -31,7 +31,10 @@ function renderizarRastreador() {
   pastillaRacha.setAttribute("aria-label", `Racha actual: ${resumen.dias} ${resumen.dias === 1 ? "día" : "días"}`);
 
   indicadores.forEach((indicador) => {
-    const dia = resumen.semana[Number(indicador.dataset.actividadDia)];
+    const indiceDia = Number(indicador.dataset.actividadDia);
+    const dia = resumen.semana[indiceDia];
+    const indiceHoy = (new Date().getDay() + 6) % 7;
+    indicador.classList.toggle("is-today", indiceDia === indiceHoy);
     indicador.classList.toggle("is-completed", dia.completado);
     indicador.classList.toggle("is-rest-day", dia.descanso);
   });

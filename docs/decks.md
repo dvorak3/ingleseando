@@ -76,3 +76,19 @@ python3 scripts/import_oxford3000.py
 Los audios se escriben en `public/audio/oxford3000/` para que Vite los sirva
 como recursos estáticos. El mazo JSON y esos archivos son los datos de ejecución;
 el APKG y el CSV son solo entradas del importador.
+
+## Mazo English Irregular Verbs
+
+El botón «Verbos» abre `test.html?modo=repaso&deck=English_Irregular_verbs`.
+Este deck Anki incluye 140 verbos, sus formas de pasado y participio, definiciones,
+frases de ejemplo y audios. Antes de calificar, el usuario escribe la definición
+en español; las tarjetas usan el mismo flujo de respuesta y FSRS que Oxford.
+
+Para regenerar los datos y audios desde el APKG de la raíz:
+
+```sh
+python3 scripts/import_irregular_verbs.py
+```
+
+El importador escribe `data/irregular-verbs.json` y copia los audios a
+`public/audio/irregular-verbs/`.

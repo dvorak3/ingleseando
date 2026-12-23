@@ -169,11 +169,12 @@ export function crearRepasoVistas(deps) {
     const categoria = tarjeta.categoria
       || (typeof categoriaDePregunta === 'function' ? categoriaDePregunta(estadoTarjeta.pregActual) : '');
 
-    if (estadoTarjeta.pregActual.deckId === 'oxford3000') {
+    if (['oxford3000', 'English_Irregular_verbs'].includes(estadoTarjeta.pregActual.deckId)) {
       stage.innerHTML = plantillaTarjetaOxford({
         tarjeta: estadoTarjeta.pregActual,
         madurez: tarjeta.madurez,
-        repeticion
+        repeticion,
+        tituloMazo: estadoTarjeta.pregActual.deckName
       });
       const formulario = stage.querySelector('#oxfordTraduccionForm');
       const campoTraduccion = stage.querySelector('#oxfordTraduccion');
@@ -289,14 +290,15 @@ export function crearRepasoVistas(deps) {
     const correcta = estadoTarjeta.correctaVisual;
     const acierto = estadoTarjeta.aciertoActual;
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
-    const esOxford = estadoTarjeta.pregActual.deckId === 'oxford3000';
-    const sug = esOxford
+    const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+      .includes(estadoTarjeta.pregActual.deckId);
+    const sug = esMazoVocabulario
       ? acierto
         ? { nivel: 'medium', texto: 'Elige la dificultad que mejor refleje cuánto recordabas.' }
         : { nivel: 'again', texto: 'Respuesta no recordada · Again sugerida.' }
       : sugerirConfianza(acierto, estadoTarjeta.tiempoActual, estadoTarjeta.tiemposPrevios, tarjetaAntes.tiempoMedioSeg);
     estadoTarjeta.nivelSugerido = sug.nivel;
-    if (esOxford) {
+    if (esMazoVocabulario) {
       const respuesta = el('oxfordRespuesta');
       const campoTraduccion = el('oxfordTraduccion');
       const etiquetaTraduccion = cont.querySelector('label[for="oxfordTraduccion"]');
@@ -315,7 +317,11 @@ export function crearRepasoVistas(deps) {
       if (etiquetaTraduccion) etiquetaTraduccion.textContent = 'Tu respuesta en español';
       if (botonCorregir) botonCorregir.hidden = true;
       if (botonMostrarRespuesta) botonMostrarRespuesta.hidden = true;
-      if (checkTraduccion) checkTraduccion.hidden = !acierto;
+      if (checkTraduccion) {
+        checkTraduccion.hidden = false;
+        checkTraduccion.textContent = acierto ? '✓' : '×';
+        checkTraduccion.classList.toggle('oxford-traduccion-check--incorrecta', !acierto);
+      }
       if (feedback) {
         feedback.classList.toggle('oxford-feedback--sr-only', acierto);
         feedback.classList.toggle('oxford-feedback--incorrecto', !acierto);
@@ -366,7 +372,7 @@ export function crearRepasoVistas(deps) {
       const textoIntervalo = falloPrevisualizacion
         ? 'No disponible'
         : etiquetaIntervalo(n.nivel, dias, vencimiento);
-      return botonHTML(n, textoIntervalo, esOxford ? '' : fecha, sug.nivel, !esOxford);
+      return botonHTML(n, textoIntervalo, esMazoVocabulario ? '' : fecha, sug.nivel, !esMazoVocabulario);
     };
     const botones = NIVELES.filter((n) => n.nivel !== 'again').map(generarBotonHTML).join('')
       + '\n          <span class="repaso-confianza-sep" aria-hidden="true"></span>\n          '
@@ -376,7 +382,7 @@ export function crearRepasoVistas(deps) {
       nivelSugerido: sug.nivel,
       textoSugerencia: sug.texto,
       botonesHTML: botones,
-      esVocabulario: esOxford
+      esVocabulario: esMazoVocabulario
     });
     if (falloPrevisualizacion) {
       const aviso = document.createElement('p');
@@ -393,7 +399,7 @@ export function crearRepasoVistas(deps) {
     const controlNotaAnterior = stage.querySelector('.nota-tarjeta');
     if (controlNotaAnterior) controlNotaAnterior.remove();
     const tarjeta = obtenerTarjetas()[estadoTarjeta.claveActual];
-    if (tarjeta && !esOxford) {
+    if (tarjeta && !esMazoVocabulario) {
       panel.appendChild(crearControlNota({
         tarjeta,
         claveTarjeta: estadoTarjeta.claveActual,
@@ -403,7 +409,7 @@ export function crearRepasoVistas(deps) {
 
     const ayuda = el('repasoAyuda');
     if (ayuda) {
-      ayuda.innerHTML = esOxford
+      ayuda.innerHTML = esMazoVocabulario
         ? '<kbd>Espacio</kbd> continuar'
         : '<kbd>Espacio</kbd>/<kbd>Enter</kbd> acepta la sugerida y pasa a la siguiente';
     }

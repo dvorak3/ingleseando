@@ -73,7 +73,9 @@ export function plantillaTarjeta({
  * @param {Object} datos Datos léxicos de la tarjeta y su estado Anki.
  * @returns {string} Fragmento HTML de la tarjeta.
  */
-export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
+export function plantillaTarjetaOxford({
+  tarjeta, madurez, repeticion, tituloMazo = "Oxford 3000"
+}) {
   const audioPalabra = tarjeta.audio?.word?.[0];
   const audioEjemplo = tarjeta.audio?.sentence?.[0];
   const botonAudio = (ruta, etiqueta, pequeno = false) => ruta
@@ -82,11 +84,14 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
   const detalle = (etiqueta, valor) => valor
     ? `<div class="oxford-detalle"><dt>${etiqueta}</dt><dd>${escaparHTML(valor)}</dd></div>`
     : "";
+  const formasIrregulares = tarjeta.irregularForms
+    ? `<div class="oxford-detalle"><dt>Formas irregulares</dt><dd class="oxford-formas-irregulares"><span>${escaparHTML(tarjeta.irregularForms)}</span>${botonAudio(tarjeta.audio?.past?.[0], "Escuchar pasado")}${botonAudio(tarjeta.audio?.participle?.[0], "Escuchar participio")}</dd></div>`
+    : "";
 
   return `
         <article class="repaso-tarjeta oxford-tarjeta" id="repasoTarjeta">
           <div class="repaso-contexto">
-            <span class="repaso-contexto-izq"><span>Oxford 3000</span><span class="badge badge--neutro badge--sm">${escaparHTML(tarjeta.level)}</span></span>
+            <span class="repaso-contexto-izq"><span>${escaparHTML(tituloMazo)}</span>${tarjeta.level ? `<span class="badge badge--neutro badge--sm">${escaparHTML(tarjeta.level)}</span>` : ""}</span>
             <span class="repaso-contexto-der">
               ${repeticion}
               <span class="badge badge--mayus madurez-${escaparHTML(madurez)} optical-right">${ETIQUETA_MADUREZ[madurez] || escaparHTML(madurez)}</span>
@@ -112,7 +117,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
               <p class="oxford-feedback" id="oxfordFeedback" role="status" hidden></p>
               <dl class="oxford-detalles">
                 ${detalle("Definición", tarjeta.definition)}
-                ${detalle("Formas irregulares", tarjeta.irregularForms)}
+                ${formasIrregulares}
                 ${tarjeta.sentence
                   ? `<div class="oxford-detalle"><dt>Frase de ejemplo en inglés</dt><dd class="oxford-frase-ejemplo"><span>${escaparHTML(tarjeta.sentence)}</span>${botonAudio(audioEjemplo, "Escuchar frase de ejemplo", true)}</dd></div>`
                   : ""}
@@ -226,8 +231,8 @@ export function plantillaFinal({
 }) {
   const bloqueDebiles = markupCategoriasDebiles(debiles);
   const bloqueTiempos = markupTiempos(tiempos);
-  const urlContinuar = deckId === "oxford3000"
-    ? "test.html?modo=repaso&amp;deck=oxford3000"
+  const urlContinuar = ["oxford3000", "English_Irregular_verbs"].includes(deckId)
+    ? `test.html?modo=repaso&amp;deck=${encodeURIComponent(deckId)}`
     : Number.isInteger(testId) && testId > 0
       ? `test.html?id=${testId}&amp;modo=repaso`
       : 'test.html?modo=repaso';
