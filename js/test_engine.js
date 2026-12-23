@@ -40,6 +40,12 @@ import {
   IRREGULAR_VERBS_TEST_ID,
   inicializarMazoVerbosIrregulares
 } from './servicios/mazo-verbos-irregulares.js';
+import {
+  PLANTILLAS_DECK_ID,
+  PLANTILLAS_TEST_ID,
+  inicializarMazoPlantillas,
+  crearInstanciaMazoPlantillas
+} from './servicios/mazo-plantillas.js';
 import { claveTarjeta } from './datos/tarjeta.js';
 import { preguntasDeDatosTest } from './datos/pregunta.js';
 import { hoyISO, sumarDiasISO } from './motor/fechas.js';
@@ -97,7 +103,7 @@ import { crearRepaso } from './ui/test/repaso.js';
   const params = new URLSearchParams(window.location.search);
   const modoParam = params.get('modo');
   const MODO = ['estudio', 'repaso', 'falladas', 'tema'].includes(modoParam) ? modoParam : 'examen';
-  const DECK_ID = ['oxford3000', 'English_Irregular_verbs'].includes(params.get('deck'))
+  const DECK_ID = ['oxford3000', 'English_Irregular_verbs', PLANTILLAS_DECK_ID].includes(params.get('deck'))
     ? params.get('deck')
     : null;
   const TEMA_ID = params.get('tema');
@@ -111,7 +117,9 @@ import { crearRepaso } from './ui/test/repaso.js';
     const tema = MODO === 'tema' ? obtenerTemaDGT(TEMA_ID) : null;
     lblModo.textContent = tema
       ? `Tema: ${tema.titulo}`
-      : DECK_ID === 'English_Irregular_verbs'
+      : DECK_ID === PLANTILLAS_DECK_ID
+        ? 'Present Simple vs Continuous'
+        : DECK_ID === 'English_Irregular_verbs'
         ? 'English Irregular Verbs'
         : MODO === 'estudio' ? 'Modo estudio'
           : MODO === 'falladas' ? 'Preguntas falladas'
@@ -322,12 +330,15 @@ import { crearRepaso } from './ui/test/repaso.js';
 
   const iniciarRepaso = crearRepaso({
     MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO: ID_TEST_REPASO, OXFORD_TEST_ID,
-    IRREGULAR_VERBS_TEST_ID,
+    IRREGULAR_VERBS_TEST_ID, PLANTILLAS_TEST_ID, PLANTILLAS_DECK_ID,
     BANDERA_VISIBLE, form, aplicarParchesLocalesAlTest,
     sincronizacionInicial, mensajeErrorSincronizacion, modalCorreccion,
     asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki,
-    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares,
+    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares, inicializarMazoPlantillas,
+    generarInstanciaMazoPlantillas: (tarjeta, deck) => (
+      crearInstanciaMazoPlantillas(tarjeta, deck, Math.random)
+    ),
     obtenerProgresoDesbloqueoOxford,
     categoriaDePregunta, obtenerParchePregunta, previsualizarIntervalosTarjeta,
     hoyISO, sumarDiasISO, registrarActividadRepasoInteligente,

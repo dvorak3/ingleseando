@@ -303,6 +303,7 @@ test("sin progreso local descarga y guarda el documento remoto", async () => {
   assert.deepEqual(prueba.nube.consultas, ["datos, updated_at"]);
   assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), fila.datos);
   assert.equal(prueba.almacen.getItem(STORAGE_SYNC_KEY), fila.updated_at);
+  assert.equal(prueba.almacen.getItem(STORAGE_OWNER_KEY), USER_ID);
 });
 
 test("un progreso local sin fila remota se sube a la cuenta actual", async () => {
@@ -429,6 +430,23 @@ test("un fallo de red conserva el progreso local y marca la sincronización fall
   assert.equal(prueba.api.ultimaSincronizacionOk, false);
   assert.deepEqual(JSON.parse(prueba.almacen.getItem(STORAGE_KEY)), { valor: "pendiente" });
   assert.equal(prueba.almacen.getItem(STORAGE_PENDING_KEY), "true");
+});
+
+test("al recuperar la conexión reintenta el progreso pendiente", async () => {
+  const prueba = crearPrueba({
+    datosLocales: datosLocales({}),
+    filaNube: { updated_at: "2026-12-02T12:00:00.000Z", datos: {} },
+    erroresSubida: [new Error("sin red")]
+  });
+  await prueba.api.guardarProgreso({ valor: "pendiente" });
+  assert.equal(await prueba.api.esperarGuardadoProgreso(), false);
+  assert.equal(prueba.almacen.getItem(STORAGE_PENDING_KEY), "true");
+
+  prueba.ventana.emitir("online");
+
+  assert.equal(await prueba.ejecutarSincronizacionProgramada(), true);
+  assert.equal(prueba.nube.subidas.length, 2);
+  assert.equal(prueba.almacen.getItem(STORAGE_PENDING_KEY), null);
 });
 
 test("un cambio concurrente al fallar la subida se fusiona y reintenta una vez", async () => {

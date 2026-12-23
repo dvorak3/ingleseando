@@ -12,7 +12,8 @@ import {
   crearMarkupCarga,
   plantillaResultado,
   plantillaTarjeta,
-  plantillaTarjetaOxford
+  plantillaTarjetaOxford,
+  plantillaTarjetaDeckPlantillas
 } from './plantillas.js';
 import { crearControlNota } from './notas.js';
 import { guardarNotaTarjeta } from '../../servicios/notas.js';
@@ -20,6 +21,7 @@ import {
   coincideRespuestaVocabulario,
   respuestasDesdeDefinicion
 } from '../../datos/vocabulario.js';
+import { coincideRespuestaDeck } from '../../datos/instancia-deck.js';
 
 /**
  * Crea las funciones de representación del repaso.
@@ -172,10 +174,53 @@ export function crearRepasoVistas(deps) {
     const refTest = String(tarjeta.testId).padStart(3, '0');
     const refPregunta = String((Number(tarjeta.preguntaIdx) || 0) + 1).padStart(2, '0');
     // Categoría DGT: la guardada en la tarjeta o, si aún no se ha migrado, la calculada al vuelo
-    const categoria = tarjeta.categoria
-      || (typeof categoriaDePregunta === 'function' ? categoriaDePregunta(estadoTarjeta.pregActual) : '');
+    const categoria = estadoTarjeta.pregActual.deckId === 'survival_motores_a1_a2'
+      ? ''
+      : tarjeta.categoria
+        || (typeof categoriaDePregunta === 'function' ? categoriaDePregunta(estadoTarjeta.pregActual) : '');
 
-    if (['oxford3000', 'English_Irregular_verbs'].includes(estadoTarjeta.pregActual.deckId)) {
+    if (estadoTarjeta.pregActual.deckId === 'survival_motores_a1_a2') {
+      stage.innerHTML = plantillaTarjetaDeckPlantillas({
+        tarjeta: estadoTarjeta.pregActual,
+        madurez: tarjeta.madurez,
+        repeticion,
+        tituloMazo: estadoTarjeta.pregActual.deckName
+      });
+      const formulario = stage.querySelector('#grammarForm');
+      const campos = [...stage.querySelectorAll('.grammar-respuesta')];
+      const botonCorregir = stage.querySelector('#grammarCorregir');
+      const mostrarRespuesta = () => getSeleccionarOpcion()(0, false);
+      campos.forEach((campo) => {
+        campo.addEventListener('input', () => {
+          botonCorregir.classList.toggle(
+            'oxford-corregir--vacio',
+            !campos.some((respuesta) => respuesta.value.trim())
+          );
+        });
+        campo.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          event.stopPropagation();
+          formulario.requestSubmit();
+        });
+      });
+      formulario.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!campos.some((campo) => campo.value.trim())) {
+          mostrarRespuesta();
+          return;
+        }
+        getSeleccionarOpcion()(
+          0,
+          coincideRespuestaDeck(
+            campos.map((campo) => campo.value),
+            estadoTarjeta.pregActual.last_instance
+          )
+        );
+      });
+      stage.querySelector('#grammarMostrarRespuesta').addEventListener('click', mostrarRespuesta);
+      campos[0]?.focus();
+    } else if (['oxford3000', 'English_Irregular_verbs'].includes(estadoTarjeta.pregActual.deckId)) {
       stage.innerHTML = plantillaTarjetaOxford({
         tarjeta: estadoTarjeta.pregActual,
         madurez: tarjeta.madurez,
@@ -296,7 +341,8 @@ export function crearRepasoVistas(deps) {
     const correcta = estadoTarjeta.correctaVisual;
     const acierto = estadoTarjeta.aciertoActual;
     const tarjetaAntes = obtenerTarjetas()[estadoTarjeta.claveActual] || {};
-    const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+    const esDeckPlantillas = estadoTarjeta.pregActual.deckId === 'survival_motores_a1_a2';
+    const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs', 'survival_motores_a1_a2']
       .includes(estadoTarjeta.pregActual.deckId);
     const sug = esMazoVocabulario
       ? acierto
@@ -304,7 +350,37 @@ export function crearRepasoVistas(deps) {
         : { nivel: 'again', texto: 'Respuesta no recordada · Again sugerida.' }
       : sugerirConfianza(acierto, estadoTarjeta.tiempoActual, estadoTarjeta.tiemposPrevios, tarjetaAntes.tiempoMedioSeg);
     estadoTarjeta.nivelSugerido = sug.nivel;
-    if (esMazoVocabulario) {
+    if (esDeckPlantillas) {
+      const respuesta = el('grammarRespuesta');
+      const feedback = el('grammarFeedback');
+      const respuestaCorrecta = el('grammarRespuestaCorrecta');
+      const campos = [...cont.querySelectorAll('.grammar-respuesta')];
+      if (respuesta) respuesta.hidden = false;
+      campos.forEach((campo, indice) => {
+        campo.readOnly = true;
+        campo.classList.toggle('oxford-traduccion--correcta', acierto);
+        campo.classList.toggle('oxford-traduccion--incorrecta', !acierto);
+        campo.setAttribute('aria-invalid', String(!acierto));
+        const check = el(`grammarCheck${indice}`);
+        if (check) {
+          check.hidden = false;
+          check.textContent = acierto ? '✓' : '×';
+          check.classList.toggle('oxford-traduccion-check--incorrecta', !acierto);
+        }
+      });
+      el('grammarCorregir').hidden = true;
+      el('grammarMostrarRespuesta').hidden = true;
+      if (feedback) {
+        feedback.classList.toggle('oxford-feedback--sr-only', acierto);
+        feedback.classList.toggle('oxford-feedback--incorrecto', !acierto);
+        feedback.textContent = acierto ? '¡Correcto!' : 'No es correcto.';
+        feedback.hidden = false;
+      }
+      if (respuestaCorrecta) {
+        respuestaCorrecta.textContent = `Respuesta: ${estadoTarjeta.pregActual.last_instance.answer_template}`;
+        respuestaCorrecta.hidden = false;
+      }
+    } else if (esMazoVocabulario) {
       const respuesta = el('oxfordRespuesta');
       const campoTraduccion = el('oxfordTraduccion');
       const esMazoVerbos = esMazoVerbosIrregulares(estadoTarjeta.pregActual);

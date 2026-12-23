@@ -9,7 +9,8 @@ import {
   plantillaResultado,
   plantillaResumenBloque,
   plantillaTarjeta,
-  plantillaTarjetaOxford
+  plantillaTarjetaOxford,
+  plantillaTarjetaDeckPlantillas
 } from '../js/ui/test/plantillas.js';
 
 function salidaAnteriorBoton(n, textoIntervalo, fecha, nivelSugerido) {
@@ -186,6 +187,42 @@ test('plantillaTarjeta mantiene el HTML anterior en ambos casos', () => {
   for (const datos of casos) {
     assert.equal(plantillaTarjeta(datos), salidaAnteriorTarjeta(datos));
   }
+});
+
+test('plantillaTarjetaDeckPlantillas muestra un campo inline por segmento', () => {
+  const html = plantillaTarjetaDeckPlantillas({
+    tarjeta: {
+      skill_tag: 'contrast',
+      last_instance: {
+        prompt: 'Tom usually ______ (play) football, but today ______ (not / play).',
+        answer_template: "plays / isn't playing"
+      }
+    },
+    madurez: 'nueva',
+    repeticion: ''
+  });
+
+  assert.match(html, /Present Simple vs Continuous/);
+  assert.match(html, /id="grammarRespuesta0"[^>]*autofocus/);
+  assert.match(html, /id="grammarRespuesta1"/);
+  assert.match(html, /id="grammarForm"/);
+  assert.equal((html.match(/class="grammar-respuesta"/g) || []).length, 2);
+});
+
+test('plantillaTarjetaDeckPlantillas separa con una barra respuestas múltiples en un solo hueco', () => {
+  const html = plantillaTarjetaDeckPlantillas({
+    tarjeta: {
+      last_instance: {
+        prompt: 'Complete ______.',
+        answer_template: 'plays / is playing'
+      }
+    },
+    madurez: 'nueva',
+    repeticion: ''
+  });
+
+  assert.equal((html.match(/class="grammar-respuesta"/g) || []).length, 2);
+  assert.match(html, /grammar-respuesta-separador/);
 });
 
 test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el audio con la frase', () => {

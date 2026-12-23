@@ -92,3 +92,18 @@ python3 scripts/import_irregular_verbs.py
 
 El importador escribe `data/irregular-verbs.json` y copia los audios a
 `public/audio/irregular-verbs/`.
+
+## Mazo Present Simple vs Continuous
+
+El deck `deck_survival_motores.json` usa plantillas y pools de sujetos, verbos y
+expresiones temporales. Cada regla (`rule_id`) tiene una tarjeta FSRS fija; al
+mostrarla se eligen valores aleatorios y se conserva `last_instance` solo en
+memoria mientras se responde. No se persiste la frase generada, por lo que las
+revisiones evalúan la regla gramatical y no la memorización de una frase.
+
+`template` y `answer_template` pueden incluir referencias como
+`{{subject.en}}` y `{{verb.ing}}`. Los huecos `______` se corresponden con los
+segmentos de respuesta separados por `/`; las alternativas se definen en
+`accepted_alternatives`. La comparación ignora mayúsculas y espacios repetidos.
+El build publica el archivo en la raíz del sitio como
+`deck_survival_motores.json`.

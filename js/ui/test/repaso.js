@@ -102,19 +102,23 @@ export function crearRepaso(deps) {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
 
       if (fase === 'pregunta') {
-        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+        const esDeckPlantillas = estadoTarjeta.pregActual?.deckId === 'survival_motores_a1_a2';
+        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs', 'survival_motores_a1_a2']
           .includes(estadoTarjeta.pregActual?.deckId);
         if (esMazoVocabulario && e.key === ' ') {
           e.preventDefault();
-          const campoTraduccion = el('oxfordTraduccion');
-          if (campoTraduccion?.value.trim()) el('oxfordTraduccionForm')?.requestSubmit();
-          else el('oxfordMostrarRespuesta')?.click();
+          const formulario = esDeckPlantillas ? el('grammarForm') : el('oxfordTraduccionForm');
+          const campos = esDeckPlantillas
+            ? [...document.querySelectorAll('.grammar-respuesta')]
+            : [el('oxfordTraduccion')];
+          if (campos.some((campo) => campo?.value.trim())) formulario?.requestSubmit();
+          else (esDeckPlantillas ? el('grammarMostrarRespuesta') : el('oxfordMostrarRespuesta'))?.click();
           return;
         }
         const i = ['1', '2', '3'].indexOf(e.key);
         if (i >= 0 && i < estadoTarjeta.numOpciones) { e.preventDefault(); flujo.seleccionarOpcion(i); }
       } else if (fase === 'confianza') {
-        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs']
+        const esMazoVocabulario = ['oxford3000', 'English_Irregular_verbs', 'survival_motores_a1_a2']
           .includes(estadoTarjeta.pregActual?.deckId);
         const nivel = esMazoVocabulario ? null : TECLA_A_NIVEL[e.key];
         if (nivel) { e.preventDefault(); flujo.calificar(nivel); }

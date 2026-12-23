@@ -1,0 +1,55 @@
+import { readFile } from 'node:fs/promises';
+import { test, expect } from './fixtures.js';
+import { localDate } from './helpers.js';
+
+const deck = JSON.parse(
+  await readFile(new URL('../deck_survival_motores.json', import.meta.url), 'utf8')
+);
+
+test('Present Simple vs Continuous mantiene dos respuestas inline y las califica por regla', async ({ page, app }) => {
+  const indice = deck.cards.findIndex((card) => card.rule_id === 'contrast_ps_vs_pc');
+  const claveTarjeta = `9400_${String(indice + 1).padStart(2, '0')}`;
+  const hoy = localDate();
+  const tarjetas = Object.fromEntries(deck.cards.map((_, preguntaIdx) => {
+    const seleccionada = preguntaIdx === indice;
+    return [
+      `9400_${String(preguntaIdx + 1).padStart(2, '0')}`,
+      {
+        testId: 9400,
+        preguntaIdx,
+        madurez: seleccionada ? 'nueva' : 'madura',
+        fallos: 0,
+        aciertosSeguidos: 0,
+        intervaloDias: seleccionada ? 0 : 1,
+        proximaRevision: seleccionada ? hoy : '2099-12-31',
+        state: seleccionada ? 'New' : 'Review',
+        stability: seleccionada ? 0 : 2,
+        difficulty: seleccionada ? 0 : 5,
+        scheduled_days: seleccionada ? 0 : 1,
+        reps: seleccionada ? 0 : 1,
+        lapses: 0
+      }
+    ];
+  }));
+  await app.seedProgress({
+    _meta: { fechaExamen: localDate(30) },
+    _tarjetas: tarjetas
+  });
+  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.goto('test.html?modo=repaso&deck=survival_motores_a1_a2');
+
+  await expect(page.locator('.repaso-contexto')).toContainText('Present Simple vs Continuous');
+  await expect(page.locator('.grammar-respuesta')).toHaveCount(2);
+  await page.locator('#grammarRespuesta0').fill(' PLAYS ');
+  await page.locator('#grammarRespuesta1').fill(" ISN'T   PLAYING ");
+  await page.getByRole('button', { name: 'Corregir' }).click();
+
+  await expect(page.locator('#grammarFeedback')).toHaveText('¡Correcto!');
+  await expect(page.locator('.grammar-respuesta').first()).toHaveClass(/oxford-traduccion--correcta/);
+  await expect(page.locator('#grammarRespuestaCorrecta')).toHaveText("Respuesta: plays / isn't playing");
+  await page.locator('.repaso-btn-confianza[data-nivel="medium"]').click();
+  await expect.poll(() => page.evaluate((clave) => {
+    const tarjetasGuardadas = JSON.parse(localStorage.getItem('progreso_tests'))._tarjetas;
+    return tarjetasGuardadas[clave]?.revisiones;
+  }, claveTarjeta)).toBe(1);
+});

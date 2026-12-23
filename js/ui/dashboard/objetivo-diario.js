@@ -4,11 +4,12 @@ import {
   inicializarProgresoMazoVerbosIrregulares,
   IRREGULAR_VERBS_TEST_ID
 } from '../../servicios/mazo-verbos-irregulares.js';
+import { PLANTILLAS_TEST_ID, inicializarMazoPlantillas } from '../../servicios/mazo-plantillas.js';
 import { obtenerColaRepasoHoy, obtenerHoyISO } from '../../servicios/revision.js';
 import { sincronizarDesdeNube } from '../../servicios/parches.js';
 import { calcularObjetivoDiario } from './paneles.js';
 
-const TEST_IDS_DECK_INGLES = [OXFORD_TEST_ID, IRREGULAR_VERBS_TEST_ID];
+const TEST_IDS_DECK_INGLES = [OXFORD_TEST_ID, IRREGULAR_VERBS_TEST_ID, PLANTILLAS_TEST_ID];
 let nivelesOxfordDesbloqueados = null;
 
 export function renderObjetivoDiario() {
@@ -57,6 +58,7 @@ async function inicializarObjetivoDiario() {
     const oxford = await inicializarMazoOxford3000();
     nivelesOxfordDesbloqueados = oxford.nivelesDesbloqueados;
     await inicializarProgresoMazoVerbosIrregulares();
+    await inicializarMazoPlantillas();
     renderObjetivoDiario();
   } catch (error) {
     console.error('No se pudo inicializar el objetivo diario de inglés:', error);

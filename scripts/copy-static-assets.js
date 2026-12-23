@@ -34,6 +34,14 @@ await Promise.all(
     }),
 );
 
+const deckPlantillas = await readFile(resolve(root, 'deck_survival_motores.json'));
+const deckPlantillasOutput = resolve(root, 'dist/deck_survival_motores.json');
+await writeFile(deckPlantillasOutput, deckPlantillas);
+await Promise.all([
+  gzipAsync(deckPlantillas).then((compressed) => writeFile(`${deckPlantillasOutput}.gz`, compressed)),
+  brotliCompressAsync(deckPlantillas).then((compressed) => writeFile(`${deckPlantillasOutput}.br`, compressed)),
+]);
+
 await cp(imagesSource, imagesOutput, {
   recursive: true,
   filter: (source) => !sourceScans.has(basename(source)),

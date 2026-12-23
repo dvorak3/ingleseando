@@ -9,11 +9,12 @@ import { plantillaFinal, plantillaResumenBloque } from './plantillas.js';
 export function crearRepasoFlujo(deps) {
   const {
     MODO, TEMA_ID, DECK_ID, TEST_ID_REPASO, OXFORD_TEST_ID,
-    IRREGULAR_VERBS_TEST_ID,
+    IRREGULAR_VERBS_TEST_ID, PLANTILLAS_TEST_ID, PLANTILLAS_DECK_ID,
     BANDERA_VISIBLE, sincronizacionInicial, modalCorreccion,
     aplicarParchesLocalesAlTest, asegurarCategoriasDGT, calificarTarjetaAnki, cargarDatosTest,
     obtenerTarjetas, preguntasDeDatosTest, obtenerConfigAnki, registrarActividadRepasoInteligente,
-    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares,
+    inicializarMazoOxford3000, inicializarMazoVerbosIrregulares, inicializarMazoPlantillas,
+    generarInstanciaMazoPlantillas,
     obtenerProgresoDesbloqueoOxford,
     getUltimaSincronizacionOk, obtenerColaRepasoHoy,
     obtenerCategoriasDebiles, necesitaInicializarMazo, inicializarMazoAnkiDesdeTests,
@@ -27,11 +28,12 @@ export function crearRepasoFlujo(deps) {
   };
   let mazoOxford = null;
   const esMazoVocabulario = (pregunta) => (
-    ['oxford3000', 'English_Irregular_verbs'].includes(pregunta?.deckId)
+    ['oxford3000', 'English_Irregular_verbs', PLANTILLAS_DECK_ID].includes(pregunta?.deckId)
   );
   function idMazoDeCola() {
     if (DECK_ID === 'oxford3000') return OXFORD_TEST_ID;
     if (DECK_ID === 'English_Irregular_verbs') return IRREGULAR_VERBS_TEST_ID;
+    if (DECK_ID === PLANTILLAS_DECK_ID) return PLANTILLAS_TEST_ID;
     return TEST_ID_REPASO;
   }
   function categoriasDeCola() {
@@ -62,6 +64,12 @@ export function crearRepasoFlujo(deps) {
           deckName: cacheTests.get(IRREGULAR_VERBS_TEST_ID).deckName
         }
         : null;
+    }
+    if (
+      DECK_ID === PLANTILLAS_DECK_ID
+      && Number(t.testId) === PLANTILLAS_TEST_ID
+    ) {
+      return cacheTests.get(PLANTILLAS_TEST_ID)?.cards?.[t.preguntaIdx] || null;
     }
     const preguntas = preguntasDeDatosTest(cacheTests.get(t.testId)), p = preguntas ? preguntas[t.preguntaIdx] : null;
     return p && Array.isArray(p.opciones) && typeof p.correcta === 'number' ? p : null;
@@ -95,7 +103,10 @@ export function crearRepasoFlujo(deps) {
       return;
     }
     estadoTarjeta.claveActual = sesion.pendientes[0];
-    estadoTarjeta.pregActual = preguntaDeClave(estadoTarjeta.claveActual);
+    const pregunta = preguntaDeClave(estadoTarjeta.claveActual);
+    estadoTarjeta.pregActual = DECK_ID === PLANTILLAS_DECK_ID && pregunta
+      ? generarInstanciaMazoPlantillas(pregunta, cacheTests.get(PLANTILLAS_TEST_ID))
+      : pregunta;
     if (!estadoTarjeta.pregActual) {
       sesion.pendientes.shift();
       sesion.total = Math.max(sesion.hechas, sesion.total - 1);
@@ -376,6 +387,10 @@ export function crearRepasoFlujo(deps) {
         vistas.pintarCarga('Preparando los verbos irregulares...');
         const mazoVerbosIrregulares = await inicializarMazoVerbosIrregulares();
         cacheTests.set(IRREGULAR_VERBS_TEST_ID, mazoVerbosIrregulares);
+      } else if (DECK_ID === PLANTILLAS_DECK_ID) {
+        vistas.pintarCarga('Preparando Present Simple vs Continuous...');
+        const mazoPlantillas = await inicializarMazoPlantillas();
+        cacheTests.set(PLANTILLAS_TEST_ID, mazoPlantillas);
       } else if (MODO === 'tema') {
         if (!obtenerTemaDGT(TEMA_ID)) {
           vistas.pintarAviso('El tema indicado no existe o no está disponible.');

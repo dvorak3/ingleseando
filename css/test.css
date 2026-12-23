@@ -721,6 +721,68 @@ html.modo-tema .test-column {
   outline-offset: 2px;
 }
 
+.grammar-form {
+  min-width: 0;
+}
+
+.grammar-enunciado {
+  overflow-wrap: anywhere;
+}
+
+.grammar-respuestas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.grammar-respuesta-separador {
+  display: inline-block;
+  padding: 0 4px;
+  font-weight: var(--weight-semibold);
+}
+
+.grammar-respuesta-wrap {
+  display: inline-flex;
+  width: min(100%, 14ch);
+  min-width: 8ch;
+  flex: 0 1 14ch;
+  vertical-align: baseline;
+}
+
+.grammar-respuesta-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  color: var(--texto-principal);
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radius-xl);
+  font: inherit;
+}
+
+.grammar-respuesta-wrap input.oxford-traduccion--correcta {
+  padding-right: 42px;
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.grammar-respuesta-wrap input.oxford-traduccion--incorrecta {
+  border-color: var(--fallo);
+  background: var(--fallo-fondo);
+}
+
+.grammar-respuesta-wrap input:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.grammar-respuesta-correcta {
+  margin: 10px 0 0;
+  color: var(--texto-principal);
+  font-weight: var(--weight-semibold);
+}
+
 #oxfordCorregir {
   transition: opacity 180ms ease;
 }

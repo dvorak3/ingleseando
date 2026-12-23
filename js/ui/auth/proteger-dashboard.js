@@ -19,13 +19,11 @@ async function iniciarPanelProtegido() {
   const saludo = document.getElementById('objetivoDiarioTitulo');
   if (saludo) saludo.textContent = `Hola ${nombre}`;
 
-  await import('../../servicios/progreso.js');
-  const { sincronizarDesdeNube, esperarGuardadoProgreso } = await import('../../infra/almacen-local.js');
-  await sincronizarDesdeNube();
-  await esperarGuardadoProgreso();
-
   const btnCerrarSesion = document.getElementById('btnCerrarSesion');
   const mensajeSesion = document.getElementById('authSesionMensaje');
+  if (btnCerrarSesion) btnCerrarSesion.disabled = true;
+
+  const { sincronizarDesdeNube, esperarGuardadoProgreso } = await import('../../servicios/progreso.js');
   btnCerrarSesion?.addEventListener('click', async () => {
     btnCerrarSesion.disabled = true;
     try {
@@ -45,11 +43,14 @@ async function iniciarPanelProtegido() {
       btnCerrarSesion.disabled = false;
     }
   });
+  await sincronizarDesdeNube();
+  await esperarGuardadoProgreso();
 
   await import('../dashboard/notificaciones.js');
   await import('../comun/actividad-notificaciones.js');
   await import('../dashboard/objetivo-diario.js');
   await import('../dashboard/configuracion-anki.js');
+  if (btnCerrarSesion) btnCerrarSesion.disabled = false;
 }
 
 void iniciarPanelProtegido();

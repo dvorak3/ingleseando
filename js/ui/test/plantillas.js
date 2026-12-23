@@ -135,6 +135,68 @@ export function plantillaTarjetaOxford({
 }
 
 /**
+ * Construye una tarjeta con respuesta escrita a partir de una instancia aleatoria.
+ * @param {Object} datos Datos de la regla y de la instancia activa.
+ * @returns {string} Marcado de la tarjeta.
+ */
+export function plantillaTarjetaDeckPlantillas({
+  tarjeta, madurez, repeticion, tituloMazo = "Present Simple vs Continuous"
+}) {
+  const instancia = tarjeta.last_instance;
+  const segmentos = instancia.answer_template.split("/");
+  const partesPrompt = instancia.prompt.split(/_{3,}/g);
+  const tieneHuecos = partesPrompt.length > 1;
+  const campo = (indice) => `
+                <span class="oxford-traduccion-input-wrap grammar-respuesta-wrap">
+                  <input class="grammar-respuesta" id="grammarRespuesta${indice}" name="respuesta${indice + 1}" type="text" lang="en" autocomplete="off" aria-label="Respuesta ${indice + 1}" ${indice === 0 ? "autofocus" : ""}>
+                  <span class="oxford-traduccion-check" id="grammarCheck${indice}" aria-hidden="true" hidden>✓</span>
+                </span>`;
+  const enunciado = tieneHuecos
+    ? partesPrompt.map((parte, indice) => {
+      if (indice >= partesPrompt.length - 1) return escaparHTML(parte);
+      const entradas = partesPrompt.length === 2 && segmentos.length > 1
+        ? segmentos.map((_, respuestaIdx) => campo(respuestaIdx))
+          .join('<span class="grammar-respuesta-separador" aria-hidden="true">/</span>')
+        : campo(indice);
+      return `${escaparHTML(parte)}${entradas}`;
+    }).join("")
+    : escaparHTML(instancia.prompt);
+  const camposSueltos = tieneHuecos
+    ? ""
+    : `<div class="grammar-respuestas">${segmentos.map((_, indice) => campo(indice)).join("")}</div>`;
+
+  return `
+        <article class="repaso-tarjeta grammar-tarjeta" id="repasoTarjeta">
+          <div class="repaso-contexto">
+            <span class="repaso-contexto-izq"><span>${escaparHTML(tituloMazo)}</span><span class="badge badge--neutro badge--sm">${escaparHTML(tarjeta.skill_tag || "Gramática")}</span></span>
+            <span class="repaso-contexto-der">
+              ${repeticion}
+              <span class="badge badge--mayus madurez-${escaparHTML(madurez)} optical-right">${ETIQUETA_MADUREZ[madurez] || escaparHTML(madurez)}</span>
+            </span>
+          </div>
+          <div class="repaso-cuerpo">
+            <form class="oxford-traduccion-form grammar-form" id="grammarForm">
+              <label for="grammarRespuesta0">${tieneHuecos ? "Completa la frase" : "Escribe la respuesta en inglés"}</label>
+              <p class="repaso-enunciado grammar-enunciado">${enunciado}</p>
+              ${camposSueltos}
+              <div class="oxford-traduccion-control">
+                <button class="btn btn--primario oxford-corregir--vacio" id="grammarCorregir" type="submit">Corregir</button>
+                <button class="btn btn--secundario" id="grammarMostrarRespuesta" type="button">Mostrar respuesta</button>
+              </div>
+            </form>
+            <section class="oxford-respuesta" id="grammarRespuesta" aria-live="polite" hidden>
+              <p class="oxford-feedback" id="grammarFeedback" role="status" hidden></p>
+              <p class="grammar-respuesta-correcta" id="grammarRespuestaCorrecta" hidden></p>
+            </section>
+          </div>
+        </article>
+        <section class="repaso-confianza" id="repasoConfianza" aria-label="Calificar recuerdo" hidden></section>
+        <p class="repaso-ayuda" id="repasoAyuda"><kbd>Espacio</kbd> comprobar</p>
+        <p class="repaso-aviso-nube" id="repasoAvisoNube" hidden>⚠ No se pudo sincronizar con la nube; el avance está guardado en este dispositivo.</p>
+      `;
+}
+
+/**
  * Construye el panel de resultado y calibración de confianza.
  * @param {Object} datos Datos del resultado y los botones ya generados.
  * @returns {string} Marcado del resultado.
@@ -230,10 +292,11 @@ export function plantillaFinal({
   modo, testId, deckId, progresoOxford, repasadas, temaTitulo, contadores, rachaMax, cola, tiempos, debiles,
   falloSincronizacionProgreso, falloSincronizacionFlags, hayMas
 }) {
-  const esDeckIngles = ["oxford3000", "English_Irregular_verbs"].includes(deckId);
+  const decksIngles = ["oxford3000", "English_Irregular_verbs", "survival_motores_a1_a2"];
+  const esDeckIngles = decksIngles.includes(deckId);
   const bloqueDebiles = markupCategoriasDebiles(esDeckIngles ? [] : debiles);
   const bloqueTiempos = markupTiempos(tiempos, esDeckIngles);
-  const urlContinuar = ["oxford3000", "English_Irregular_verbs"].includes(deckId)
+  const urlContinuar = decksIngles.includes(deckId)
     ? `test.html?modo=repaso&amp;deck=${encodeURIComponent(deckId)}`
     : Number.isInteger(testId) && testId > 0
       ? `test.html?id=${testId}&amp;modo=repaso`

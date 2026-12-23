@@ -36,6 +36,7 @@ import {
   IRREGULAR_VERBS_TEST_ID,
   inicializarMazoVerbosIrregulares
 } from './servicios/mazo-verbos-irregulares.js';
+import { PLANTILLAS_TEST_ID, inicializarMazoPlantillas } from './servicios/mazo-plantillas.js';
 import { sincronizarDesdeNube } from './servicios/parches.js';
 import { TEMAS_DGT } from './motor/categorias.js';
 import { iniciarTransicionEntrada, transicionarSalida } from './ui/comun/transiciones.js';
@@ -49,7 +50,7 @@ import { crearPerfil } from './ui/dashboard/perfil.js';
 import { obtenerResumenPerfil, obtenerUsuario } from './servicios/perfil.js';
 import { hoyISO } from './motor/fechas.js';
 
-const TEST_IDS_DECK_INGLES = [OXFORD_TEST_ID, IRREGULAR_VERBS_TEST_ID];
+const TEST_IDS_DECK_INGLES = [OXFORD_TEST_ID, IRREGULAR_VERBS_TEST_ID, PLANTILLAS_TEST_ID];
 
 /**
  * Renderiza todos los componentes principales del panel.
@@ -186,6 +187,7 @@ copiaSeguridad.sincronizar()
   .then(async () => {
     const oxford = await inicializarMazoOxford3000();
     await inicializarMazoVerbosIrregulares();
+    await inicializarMazoPlantillas();
     paneles.actualizarNivelesOxford(oxford.nivelesDesbloqueados);
     renderDashboard();
   })

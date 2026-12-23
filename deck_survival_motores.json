@@ -1,0 +1,135 @@
+{
+  "deck_id": "survival_motores_a1_a2",
+  "title": "Present Simple vs Continuous",
+  "description": "Automatización de verbos básicos y construcción de frases para quitar el bloqueo al producir.",
+  "fsrs_config": {
+    "strict_grading": true,
+    "hint": "Si falla la -s de 3ª persona, el auxiliar o la ortografía básica del verbo, marcar como Again/Hard."
+  },
+  "pools": {
+    "subjects_3rd": [
+      { "en": "He", "es": "Él", "be": "is", "do": "does" },
+      { "en": "She", "es": "Ella", "be": "is", "do": "does" },
+      { "en": "My brother", "es": "Mi hermano", "be": "is", "do": "does" },
+      { "en": "My sister", "es": "Mi hermana", "be": "is", "do": "does" },
+      { "en": "Tom", "es": "Tom", "be": "is", "do": "does" },
+      { "en": "Emma", "es": "Emma", "be": "is", "do": "does" },
+      { "en": "The dog", "es": "El perro", "be": "is", "do": "does" }
+    ],
+    "subjects_plural_i": [
+      { "en": "I", "es": "Yo", "be": "am", "do": "do" },
+      { "en": "We", "es": "Nosotros", "be": "are", "do": "do" },
+      { "en": "They", "es": "Ellos", "be": "are", "do": "do" },
+      { "en": "My friends", "es": "Mis amigos", "be": "are", "do": "do" }
+    ],
+    "verbs": [
+      { "base": "play", "s": "plays", "ing": "playing", "obj": "football", "es_inf": "jugar al fútbol" },
+      { "base": "eat", "s": "eats", "ing": "eating", "obj": "pizza", "es_inf": "comer pizza" },
+      { "base": "drink", "s": "drinks", "ing": "drinking", "obj": "water", "es_inf": "beber agua" },
+      { "base": "watch", "s": "watches", "ing": "watching", "obj": "TV", "es_inf": "ver la tele" },
+      { "base": "study", "s": "studies", "ing": "studying", "obj": "English", "es_inf": "estudiar inglés" },
+      { "base": "sleep", "s": "sleeps", "ing": "sleeping", "obj": "", "es_inf": "dormir" },
+      { "base": "run", "s": "runs", "ing": "running", "obj": "in the park", "es_inf": "correr en el parque" },
+      { "base": "swim", "s": "swims", "ing": "swimming", "obj": "in the pool", "es_inf": "nadar en la piscina" },
+      { "base": "read", "s": "reads", "ing": "reading", "obj": "a book", "es_inf": "leer un libro" },
+      { "base": "listen", "s": "listens", "ing": "listening", "obj": "to music", "es_inf": "escuchar música" }
+    ],
+    "time_routine": ["every day", "every Saturday", "on Mondays", "usually"],
+    "time_now": ["now", "right now", "at the moment"]
+  },
+  "cards": [
+    {
+      "rule_id": "ps_aff_3rd",
+      "type": "cloze_type_in",
+      "skill_tag": "present-simple",
+      "template": "{{subject.en}} ______ ({{verb.base}}) {{verb.obj}} {{time_routine}}.",
+      "answer_template": "{{verb.s}}",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs", "time_routine": "time_routine" },
+      "explanation": "En Present Simple con he/she/it (3ª persona singular), el verbo lleva -s / -es / -ies."
+    },
+    {
+      "rule_id": "ps_neg_3rd",
+      "type": "cloze_type_in",
+      "skill_tag": "present-simple",
+      "template": "{{subject.en}} ______ (not / {{verb.base}}) {{verb.obj}} {{time_routine}}.",
+      "answer_template": "doesn't {{verb.base}}",
+      "accepted_alternatives": ["does not {{verb.base}}"],
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs", "time_routine": "time_routine" },
+      "explanation": "En negativa con he/she/it usamos doesn't y el verbo vuelve a su forma base (sin -s)."
+    },
+    {
+      "rule_id": "ps_q_3rd",
+      "type": "cloze_type_in",
+      "skill_tag": "present-simple",
+      "template": "______ {{subject.en}} {{verb.base}} {{verb.obj}} {{time_routine}}?",
+      "answer_template": "Does",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs", "time_routine": "time_routine" },
+      "explanation": "Para preguntar con he/she/it empezamos con 'Does' y el verbo principal no lleva -s."
+    },
+    {
+      "rule_id": "pc_aff_3rd",
+      "type": "cloze_type_in",
+      "skill_tag": "present-continuous",
+      "template": "Look! {{subject.en}} ______ ({{verb.base}}) {{verb.obj}} {{time_now}}.",
+      "answer_template": "is {{verb.ing}}",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs", "time_now": "time_now" },
+      "explanation": "Para acciones que ocurren ahora mismo usamos Present Continuous: sujeto + is + verbo-ing."
+    },
+    {
+      "rule_id": "pc_aff_i_plural",
+      "type": "cloze_type_in",
+      "skill_tag": "present-continuous",
+      "template": "{{subject.en}} ______ ({{verb.base}}) {{verb.obj}} {{time_now}}.",
+      "answer_template": "{{subject.be}} {{verb.ing}}",
+      "source_pools": { "subject": "subjects_plural_i", "verb": "verbs", "time_now": "time_now" },
+      "explanation": "Present Continuous: I am / we are / they are + verbo-ing."
+    },
+    {
+      "rule_id": "pc_neg_3rd",
+      "type": "cloze_type_in",
+      "skill_tag": "present-continuous",
+      "template": "{{subject.en}} ______ (not / {{verb.base}}) {{verb.obj}} {{time_now}}.",
+      "answer_template": "isn't {{verb.ing}}",
+      "accepted_alternatives": ["is not {{verb.ing}}"],
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs", "time_now": "time_now" },
+      "explanation": "En negativa de Present Continuous añadimos 'not' al verbo to be (isn't + verbo-ing)."
+    },
+    {
+      "rule_id": "can_aff",
+      "type": "cloze_type_in",
+      "skill_tag": "modals-can",
+      "template": "{{subject.en}} can ______ ({{verb.base}}) {{verb.obj}} very well.",
+      "answer_template": "{{verb.base}}",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs" },
+      "explanation": "Después de 'can' (o 'can't'), el verbo SIEMPRE va en su forma base, sin 'to' ni '-s' ni '-ing'."
+    },
+    {
+      "rule_id": "contrast_ps_vs_pc",
+      "type": "cloze_type_in",
+      "skill_tag": "contrast",
+      "template": "{{subject.en}} usually ______ ({{verb.base}}) {{verb.obj}}, but today ______ (not / {{verb.base}}).",
+      "answer_template": "{{verb.s}} / isn't {{verb.ing}}",
+      "accepted_alternatives": ["{{verb.s}} / is not {{verb.ing}}"],
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs" },
+      "explanation": "Rutina = Present Simple (plays). Hoy/excepción = Present Continuous (isn't playing)."
+    },
+    {
+      "rule_id": "pingpong_es_en_ps",
+      "type": "translation_es_en",
+      "skill_tag": "present-simple",
+      "template": "Traduce: \"{{subject.es}} sabe {{verb.es_inf}} muy bien.\"",
+      "answer_template": "{{subject.en}} can {{verb.base}} {{verb.obj}} very well.",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs" },
+      "explanation": "En inglés no hace falta 'knows how to' para habilidades básicas; usa 'can' + verbo base."
+    },
+    {
+      "rule_id": "pingpong_es_en_pc",
+      "type": "translation_es_en",
+      "skill_tag": "present-continuous",
+      "template": "Traduce: \"{{subject.es}} está intentando {{verb.es_inf}} ahora.\"",
+      "answer_template": "{{subject.en}} is trying to {{verb.base}} {{verb.obj}} now.",
+      "source_pools": { "subject": "subjects_3rd", "verb": "verbs" },
+      "explanation": "Estructura: sujeto + is + trying to + verbo base."
+    }
+  ]
+}

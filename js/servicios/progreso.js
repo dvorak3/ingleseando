@@ -38,7 +38,9 @@ import { conservarParchesLocalesMasRecientes } from "./parches.js";
 import {
   configurarFusionProgreso,
   obtenerProgreso,
-  guardarProgreso
+  guardarProgreso,
+  esperarGuardadoProgreso,
+  sincronizarDesdeNube
 } from "../infra/almacen-local.js";
 import { calcularSiguienteEstadoFsrs } from "../infra/fsrs.js";
 
@@ -338,5 +340,7 @@ export {
   obtenerHistorialTest,
   exportarJSON,
   importarJSON,
-  borrarProgreso
+  borrarProgreso,
+  esperarGuardadoProgreso,
+  sincronizarDesdeNube
 };
