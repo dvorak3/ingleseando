@@ -44,6 +44,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
+        login: resolve(root, 'login.html'),
         test: resolve(root, 'test.html'),
       },
     },

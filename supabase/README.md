@@ -2,14 +2,22 @@
 
 ## Preparación de Supabase
 
-1. En **Authentication → Sign In / Providers**, habilita **Allow anonymous sign-ins**. La aplicación crea o reutiliza una identidad anónima por navegador; su `auth.uid()` identifica tanto el progreso como los flags y permite aplicar RLS. No se requiere colocar una clave de servicio en el cliente.
-2. Ejecuta `supabase/progreso.sql` en **SQL Editor**. Crea `public.progreso`, con una fila por `user_id` y políticas RLS que permiten leer y modificar solo el progreso de la identidad actual.
-3. Ejecuta `supabase/flags_preguntas.sql` en **SQL Editor** cuando quieras habilitar las correcciones enviadas por usuarios. Crea `flags_preguntas`, `flags_sesiones`, sus políticas RLS y un trigger que envía un único dispatch al insertar el marcador de una sesión.
-4. En **Project Settings → Vault** (o **Integrations → Vault**), crea estos secretos:
+1. En **Authentication → Sign In / Providers**, habilita **Allow anonymous sign-ins**. Se usa para conservar el progreso local existente mientras una persona crea su cuenta.
+2. En **Authentication → Sign In / Providers → Email**, habilita el acceso por correo y contraseña y exige la confirmación del correo.
+3. En **Authentication → URL Configuration**, configura como URL de redirección permitida:
+   - `http://localhost:5173/index.html` (desarrollo).
+   - `http://localhost:4173/index.html` (preview de producción).
+   - `https://dvorak3.github.io/ingleseando/index.html` (publicación actual).
+   La página de registro envía el enlace de confirmación a `index.html`; actualiza la URL de producción si cambia el hosting.
+4. Ejecuta `supabase/progreso.sql` en **SQL Editor**. Crea `public.progreso`, con una fila por `user_id` y políticas RLS que permiten leer y modificar solo el progreso de la identidad actual.
+5. Ejecuta `supabase/flags_preguntas.sql` en **SQL Editor** cuando quieras habilitar las correcciones enviadas por usuarios. Crea `flags_preguntas`, `flags_sesiones`, sus políticas RLS y un trigger que envía un único dispatch al insertar el marcador de una sesión.
+6. En **Project Settings → Vault** (o **Integrations → Vault**), crea estos secretos:
    - Nombre `github_dispatch_url`, valor `https://api.github.com/repos/<USUARIO>/<REPO>/dispatches` (sustituye ambos marcadores).
    - Nombre `github_dispatch_pat`, valor de un fine-grained Personal Access Token limitado al repositorio, con permiso **Contents: Read and write**. GitHub requiere este permiso para `repository_dispatch`.
    No incluyas el PAT en el SQL, el frontend, el repositorio ni los logs.
-5. Verifica que la extensión `pg_net` esté habilitada. El SQL la crea si no existe; Supabase Vault debe estar habilitado en el proyecto.
+7. Verifica que la extensión `pg_net` esté habilitada. El SQL la crea si no existe; Supabase Vault debe estar habilitado en el proyecto.
+
+La página `login.html` permite iniciar sesión o crear una cuenta genérica. Tras el registro, el usuario debe confirmar su correo; después podrá iniciar sesión y acceder al panel y a los tests. Si el navegador ya tenía una sesión anónima, el registro la convierte para conservar el mismo `auth.uid()` y el progreso asociado. La aplicación usa solo la clave publishable en el cliente; no requiere una clave `service_role`.
 
 La aplicación obtiene `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` desde `.env.local` en desarrollo. Copia `.env.example` como plantilla; `.env.local` está excluido de Git. La clave publishable es apta para el frontend cuando RLS está habilitado; las claves secretas nunca deben configurarse como variables `VITE_*`.
 

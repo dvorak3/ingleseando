@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ingleseando">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/ingleseando-180.png">
+  <title>Acceso · ingleseando</title>
+  <link rel="stylesheet" href="css/variables.css?v=12">
+  <link rel="stylesheet" href="css/componentes.css?v=21">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="auth-brand" href="./login.html" aria-label="ingleseando, página de acceso">
+      <span class="auth-brand-icon" aria-hidden="true">📖</span>
+      <span>
+        <strong>ingleseando</strong>
+        <small>Mazos para aprender inglés</small>
+      </span>
+    </a>
+
+    <section class="auth-card" aria-labelledby="authTitulo">
+      <header class="auth-heading">
+        <p class="auth-eyebrow">Tu espacio de estudio</p>
+        <h1 id="authTitulo">Accede a tu cuenta</h1>
+        <p>Guarda tu progreso y continúa aprendiendo.</p>
+      </header>
+
+      <div class="auth-tabs" role="tablist" aria-label="Acceso o registro">
+        <button id="tabIniciar" type="button" role="tab" aria-selected="true" aria-controls="panelIniciar">Iniciar sesión</button>
+        <button id="tabRegistro" type="button" role="tab" aria-selected="false" aria-controls="panelRegistro">Crear cuenta</button>
+      </div>
+
+      <p class="auth-message" id="authMensaje" role="status" aria-live="polite" hidden></p>
+
+      <section id="panelIniciar" role="tabpanel" aria-labelledby="tabIniciar">
+        <form id="formIniciar" class="auth-form">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+
+          <button class="btn btn--primario auth-submit" type="submit">Iniciar sesión</button>
+        </form>
+      </section>
+
+      <section id="panelRegistro" role="tabpanel" aria-labelledby="tabRegistro" hidden>
+        <form id="formRegistro" class="auth-form">
+          <label for="registroNombre">Nombre</label>
+          <input id="registroNombre" name="name" type="text" autocomplete="name" maxlength="80" required>
+
+          <label for="registroEmail">Correo electrónico</label>
+          <input id="registroEmail" name="email" type="email" autocomplete="email" required>
+
+          <label for="registroPassword">Crea una contraseña</label>
+          <input id="registroPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+
+          <label for="registroPasswordConfirmacion">Repite la contraseña</label>
+          <input id="registroPasswordConfirmacion" name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" required>
+
+          <p class="auth-hint">Te enviaremos un correo para confirmar tu cuenta.</p>
+          <button class="btn btn--primario auth-submit" type="submit">Crear cuenta</button>
+        </form>
+      </section>
+    </section>
+
+    <p class="auth-footer">Aprende un poco cada día.</p>
+  </main>
+  <script type="module" src="js/ui/auth/pagina-acceso.js"></script>
+</body>
+</html>

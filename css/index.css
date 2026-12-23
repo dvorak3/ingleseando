@@ -199,6 +199,18 @@ html.home-skeleton-atomic-update .app-shell :where(*) {
   flex-wrap: wrap;
 }
 
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-session-message {
+  margin: -10px 0 18px;
+  color: var(--fallo);
+  font-size: var(--text-sm);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

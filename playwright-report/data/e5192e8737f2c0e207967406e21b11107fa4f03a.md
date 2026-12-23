@@ -1,0 +1,69 @@
+# Page snapshot
+
+```yaml
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - link "Salir del repaso" [ref=e6] [cursor=pointer]:
+        - /url: index.html
+        - generic [ref=e7]: ✕
+      - generic [ref=e8]:
+        - progressbar "Progreso del repaso" [ref=e9]
+        - generic [ref=e10]: 1 / 10
+      - generic "Racha de aciertos seguidos" [ref=e12]:
+        - generic [ref=e13]: 🔥
+        - generic [ref=e14]: "0"
+    - main [ref=e15]:
+      - article [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Oxford 3000
+            - generic [ref=e20]: A1
+          - generic [ref=e22]: Nueva
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - heading "memory" [level=2] [ref=e25]
+            - button "Escuchar palabra" [ref=e26] [cursor=pointer]:
+              - img [ref=e27]
+          - generic [ref=e31]:
+            - generic [ref=e32]: Tu respuesta en español
+            - generic [ref=e34]:
+              - textbox "Tu respuesta en español" [active] [ref=e35]:
+                - /placeholder: Escribe la traducción en español...
+              - generic: ×
+          - generic [ref=e36]:
+            - status [ref=e37]: "No es correcto. Respuesta válida según la definición: Memoria."
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - term [ref=e40]: Definición
+                - definition [ref=e41]: 1. (Sustantivo) Memoria.
+              - generic [ref=e42]:
+                - term [ref=e43]: Frase de ejemplo en inglés
+                - definition [ref=e44]:
+                  - generic [ref=e45]: I have a bad memory.
+                  - button "Escuchar frase de ejemplo" [ref=e46] [cursor=pointer]:
+                    - img [ref=e47]
+              - generic [ref=e51]:
+                - term [ref=e52]: Frase de ejemplo en español
+                - definition [ref=e53]: Tengo mala memoria.
+      - region "Calificar recuerdo" [ref=e54]:
+        - generic [ref=e55]:
+          - generic [ref=e56]: Califica cuánto recordabas
+          - generic [ref=e57]: "Sugerida: Again"
+        - generic [ref=e58]:
+          - button "Hard 6 min" [ref=e59] [cursor=pointer]:
+            - generic [ref=e60]: Hard
+            - generic [ref=e61]: 6 min
+          - button "Medium 10 min" [ref=e62] [cursor=pointer]:
+            - generic [ref=e63]: Medium
+            - generic [ref=e64]: 10 min
+          - button "Easy 16 días" [ref=e65] [cursor=pointer]:
+            - generic [ref=e66]: Easy
+            - generic [ref=e67]: 16 días
+          - button "Again 1 min" [ref=e68] [cursor=pointer]:
+            - generic [ref=e69]: Again
+            - generic [ref=e70]: 1 min
+      - paragraph [ref=e71]:
+        - generic [ref=e72]: Espacio
+        - text: continuar
+```

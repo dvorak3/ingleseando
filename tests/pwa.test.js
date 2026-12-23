@@ -31,7 +31,7 @@ test('el manifiesto configura una aplicación instalable con rutas relativas y s
   assert.equal(appleIcon.readUInt32BE(20), 180);
 });
 
-for (const filename of ['index.html', 'test.html']) {
+for (const filename of ['index.html', 'login.html', 'test.html']) {
   test(`${filename} incluye metadatos de instalación móvil`, async () => {
     const html = await readFile(path.join(root, filename), 'utf8');
 

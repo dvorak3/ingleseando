@@ -8,6 +8,7 @@ La arquitectura general está en [`ARQUITECTURA.md`](../ARQUITECTURA.md). La reg
 
 | Servicio | Responsabilidad | Consumidores principales | Pruebas relacionadas |
 | --- | --- | --- | --- |
+| [`autenticacion.js`](../js/servicios/autenticacion.js) | Registra usuarios con confirmación de correo, inicia/cierra sesión y valida sesiones autenticadas. | Página de acceso y guardas del panel y los tests. | [`autenticacion.test.js`](../tests/autenticacion.test.js) |
 | [`flags.js`](../js/servicios/flags.js) | Guarda reportes/correcciones de preguntas en el dispositivo y sincroniza lotes con Supabase. | `test_engine.js`, modal de corrección, flujos de examen y repaso. | [`flags.test.js`](../tests/flags.test.js), [`06-parches.spec.js`](../e2e/06-parches.spec.js) |
 | [`mazo.js`](../js/servicios/mazo.js) | Construye, migra y actualiza las tarjetas Anki a partir de los tests publicados. | Composición del dashboard y del motor de tests. | [`mazo.test.js`](../tests/mazo.test.js), pruebas E2E del dashboard y repaso. |
 | [`mazo-oxford.js`](../js/servicios/mazo-oxford.js) | Carga Oxford 3000, inicializa su progreso Anki y desbloquea niveles CEFR según madurez FSRS. | Composición del motor de tests y flujo de repaso. | [`mazo-oxford.test.js`](../tests/mazo-oxford.test.js), pruebas del importador. |
@@ -17,6 +18,12 @@ La arquitectura general está en [`ARQUITECTURA.md`](../ARQUITECTURA.md). La reg
 | [`revision.js`](../js/servicios/revision.js) | Construye colas de repaso, calcula estadísticas y coordina la calificación FSRS. | `test_engine.js` y la UI de repaso. | [`srs.test.js`](../tests/srs.test.js), [`cola-repaso.test.js`](../tests/cola-repaso.test.js), [`estadisticas.test.js`](../tests/estadisticas.test.js), E2E de repaso. |
 
 > El inventario de servicios de `ARQUITECTURA.md` se actualiza junto con esta guía. `notas.js` es un módulo vigente aunque no forme parte de aquella lista histórica de archivos.
+
+## Servicio de autenticación
+
+`autenticacion.js` usa Supabase Auth con correo y contraseña. El registro guarda el nombre visible en `user_metadata.display_name` y dirige el correo de confirmación al panel. Si hay una sesión anónima previa, actualiza esa identidad con correo y contraseña para preservar el `auth.uid()` y el progreso local asociado. El panel y los tests solo arrancan con una sesión no anónima cuyo correo esté confirmado.
+
+El servicio no gestiona contraseñas ni claves administrativas en código. La página de acceso muestra los errores de Supabase y permite al usuario confirmar el correo antes de iniciar sesión.
 
 ## Datos y persistencia compartidos
 

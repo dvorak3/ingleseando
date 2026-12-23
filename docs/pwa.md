@@ -9,7 +9,7 @@ al continuar su desarrollo.
 La aplicación está preparada para instalarse y abrirse en modo independiente en
 dispositivos compatibles. La PWA se compone de:
 
-- Metadatos de instalación móvil en `index.html` y `test.html`.
+- Metadatos de instalación móvil en `index.html`, `test.html` y `login.html`.
 - El manifiesto de instalación en `public/manifest.webmanifest`.
 - Iconos de aplicación en `public/icons/`.
 - Entradas de build declaradas en `vite.config.js`.
@@ -23,12 +23,12 @@ recuperación de recursos, además de probarlas.
 
 ## Entradas HTML y experiencia instalada
 
-`index.html` es la entrada principal y `test.html` es la entrada para realizar
-tests. Ambas páginas deben mantener los metadatos de PWA: los usuarios pueden
-abrir cualquiera de las dos directamente, y el test no debe perder su
-presentación móvil al navegar desde un acceso instalado.
+`index.html` es la entrada principal, `test.html` permite realizar tests y
+`login.html` gestiona el acceso y el registro. Las tres páginas deben mantener
+los metadatos de PWA: el acceso instalado puede abrir el panel y redirigir a
+login si hace falta una sesión.
 
-Las dos páginas incluyen:
+Las tres páginas incluyen:
 
 - `theme-color` con el color de la interfaz.
 - `manifest` con una ruta relativa (`./manifest.webmanifest`).
@@ -90,7 +90,7 @@ sincronizados es importante cuando se cambien nombres, rutas o iconos.
 - `publicDir: 'public'`, por lo que manifiesto e iconos se copian tal cual a
   `dist/`.
 - `base: '/'`, la raíz de publicación para Cloudflare Workers Static Assets.
-- `index.html` y `test.html` como entradas HTML de producción.
+- `index.html`, `login.html` y `test.html` como entradas HTML de producción.
 
 El workflow `.github/workflows/deploy-cloudflare.yml` instala dependencias con
 `npm ci`, ejecuta `npm run build` y publica `dist/` con
@@ -107,7 +107,7 @@ npm run build
 ```
 
 Después, verificar que `dist/manifest.webmanifest`, `dist/icons/`,
-`dist/index.html` y `dist/test.html` están presentes. Al usar `base: '/'`, Vite
+`dist/index.html`, `dist/login.html` y `dist/test.html` están presentes. Al usar `base: '/'`, Vite
 genera las referencias de recursos desde la raíz del dominio. El directorio
 `dist/` es un artefacto generado, no una fuente que deba editarse.
 
@@ -127,7 +127,7 @@ accesibles con sus rutas correctas.
 1. Los campos importantes del manifiesto, incluidas las rutas relativas,
    `scope`, modo de visualización, colores e iconos.
 2. Las dimensiones PNG de los iconos para Android y Apple.
-3. En `index.html` y `test.html`, los metadatos de viewport, manifiesto,
+3. En `index.html`, `login.html` y `test.html`, los metadatos de viewport, manifiesto,
    capacidad de aplicación móvil, barra de estado y enlace al icono Apple.
 4. Que no se permita el zoom mediante `maximum-scale=1.0` y
    `user-scalable=no` en ambas páginas.

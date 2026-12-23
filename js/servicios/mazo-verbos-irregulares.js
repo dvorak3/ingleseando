@@ -9,6 +9,7 @@ import { obtenerProgreso, guardarProgreso } from "../infra/almacen-local.js";
 import { crearTarjeta } from "./mazo.js";
 
 const IRREGULAR_VERBS_TEST_ID = 9300;
+const IRREGULAR_VERBS_CARD_COUNT = 140;
 
 function validarMazoVerbosIrregulares(mazo) {
   if (
@@ -41,17 +42,17 @@ async function cargarMazoVerbosIrregulares(fetchImpl = globalThis.fetch) {
   return validarMazoVerbosIrregulares(await respuesta.json());
 }
 
-async function inicializarMazoVerbosIrregulares(mazo = null) {
-  const datos = validarMazoVerbosIrregulares(
-    mazo || await cargarMazoVerbosIrregulares()
-  );
+async function inicializarProgresoMazoVerbosIrregulares(cantidad = IRREGULAR_VERBS_CARD_COUNT) {
+  if (!Number.isSafeInteger(cantidad) || cantidad < 1) {
+    throw new Error("La cantidad de tarjetas de verbos irregulares no es válida.");
+  }
   const progreso = obtenerProgreso();
   if (!progreso._tarjetas || typeof progreso._tarjetas !== "object") {
     progreso._tarjetas = {};
   }
 
   let cambio = false;
-  datos.cards.forEach((tarjeta, preguntaIdx) => {
+  for (let preguntaIdx = 0; preguntaIdx < cantidad; preguntaIdx += 1) {
     const clave = claveTarjeta(IRREGULAR_VERBS_TEST_ID, preguntaIdx);
     if (!progreso._tarjetas[clave]) {
       progreso._tarjetas[clave] = crearTarjeta(
@@ -62,14 +63,23 @@ async function inicializarMazoVerbosIrregulares(mazo = null) {
       );
       cambio = true;
     }
-  });
+  }
   if (cambio) await guardarProgreso(progreso);
+}
+
+async function inicializarMazoVerbosIrregulares(mazo = null) {
+  const datos = validarMazoVerbosIrregulares(
+    mazo || await cargarMazoVerbosIrregulares()
+  );
+  await inicializarProgresoMazoVerbosIrregulares(datos.cards.length);
   return datos;
 }
 
 export {
   IRREGULAR_VERBS_TEST_ID,
+  IRREGULAR_VERBS_CARD_COUNT,
   validarMazoVerbosIrregulares,
   cargarMazoVerbosIrregulares,
+  inicializarProgresoMazoVerbosIrregulares,
   inicializarMazoVerbosIrregulares
 };

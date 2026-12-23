@@ -46,6 +46,31 @@ export const test = base.extend({
 
         if (url.pathname.includes('/auth/v1/')) {
           const now = new Date().toISOString();
+          if (url.pathname.endsWith('/signup')) {
+            await route.fulfill({
+              status: 200,
+              contentType: 'application/json',
+              body: JSON.stringify({
+                user: {
+                  id: '00000000-0000-4000-8000-000000000001',
+                  aud: 'authenticated',
+                  role: 'authenticated',
+                  email: request.postDataJSON()?.email || 'e2e@example.com',
+                  email_confirmed_at: null,
+                  app_metadata: { provider: 'email', providers: ['email'] },
+                  user_metadata: { display_name: 'E2E User' },
+                  created_at: now,
+                  is_anonymous: false
+                },
+                session: null
+              })
+            });
+            return;
+          }
+          if (url.pathname.endsWith('/logout')) {
+            await route.fulfill({ status: 204, body: '' });
+            return;
+          }
           const session = {
             access_token: 'e2e-simulated-access-token',
             token_type: 'bearer',
@@ -56,11 +81,12 @@ export const test = base.extend({
               id: '00000000-0000-4000-8000-000000000001',
               aud: 'authenticated',
               role: 'authenticated',
-              email: null,
-              app_metadata: { provider: 'anonymous', providers: ['anonymous'] },
-              user_metadata: {},
+              email: 'e2e@example.com',
+              email_confirmed_at: now,
+              app_metadata: { provider: 'email', providers: ['email'] },
+              user_metadata: { display_name: 'E2E User' },
               created_at: now,
-              is_anonymous: true
+              is_anonymous: false
             }
           };
           await route.fulfill({
@@ -99,6 +125,11 @@ export const test = base.extend({
       );
     };
     await configurePage(page);
+    await page.goto('login.html');
+    await page.locator('#loginEmail').fill('e2e@example.com');
+    await page.locator('#loginPassword').fill('e2e-password');
+    await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+    await expect(page).toHaveURL(/index\.html$/);
 
     await use({
       supabaseRequests,
