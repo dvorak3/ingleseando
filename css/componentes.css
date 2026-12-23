@@ -1801,6 +1801,30 @@ html.transicion-entrada-pendiente .test-column {
   color: var(--fallo);
 }
 
+.repaso-btn-confianza.sugerido.btn-hard {
+  --anillo-recomendado: var(--anillo-hard);
+  box-shadow: var(--anillo-hard);
+}
+
+.repaso-btn-confianza.sugerido.btn-medium {
+  --anillo-recomendado: var(--anillo-medium);
+  box-shadow: var(--anillo-medium);
+}
+
+.repaso-btn-confianza.sugerido.btn-easy {
+  --anillo-recomendado: var(--anillo-easy);
+  box-shadow: var(--anillo-easy);
+}
+
+.repaso-btn-confianza.sugerido.btn-again {
+  --anillo-recomendado: var(--anillo-again);
+  box-shadow: var(--anillo-again);
+}
+
+.repaso-btn-confianza.sugerido:hover:not(:disabled) {
+  box-shadow: var(--anillo-recomendado), var(--sombra-suave);
+}
+
 .repaso-ayuda kbd {
   display: inline-grid;
   place-items: center;

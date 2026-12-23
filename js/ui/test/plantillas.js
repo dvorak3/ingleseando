@@ -18,10 +18,10 @@ export function crearMarkupCarga(texto) {
  * @param {string} nivelSugerido Nivel sugerido.
  * @returns {string} Fragmento HTML del botón.
  */
-export function botonHTML(n, textoIntervalo, fecha, nivelSugerido) {
+export function botonHTML(n, textoIntervalo, fecha, nivelSugerido, mostrarTecla = true) {
   return `
         <button type="button" class="repaso-btn-confianza btn-${n.nivel} ${nivelSugerido === n.nivel ? 'sugerido' : ''}" data-nivel="${n.nivel}">
-          <span class="repaso-btn-linea"><span class="repaso-tecla">${n.tecla}</span> ${n.etiqueta}</span>
+          <span class="repaso-btn-linea">${mostrarTecla ? `<span class="repaso-tecla">${n.tecla}</span> ` : ''}${n.etiqueta}</span>
           <span class="repaso-btn-dias">${textoIntervalo}</span>
           ${fecha ? `<span class="repaso-btn-fecha">${escaparHTML(fecha)}</span>` : ''}
         </button>`;
@@ -104,7 +104,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
                   <input id="oxfordTraduccion" name="traduccion" type="text" lang="es" autocomplete="off" placeholder="Escribe la traducción en español..." autofocus>
                   <span class="oxford-traduccion-check" id="oxfordTraduccionCheck" aria-hidden="true" hidden>✓</span>
                 </span>
-                <button class="btn btn--primario" id="oxfordCorregir" type="submit">Corregir</button>
+                <button class="btn btn--primario oxford-corregir--vacio" id="oxfordCorregir" type="submit">Corregir</button>
                 <button class="btn btn--secundario" id="oxfordMostrarRespuesta" type="button">Mostrar respuesta</button>
               </div>
             </form>
@@ -123,7 +123,7 @@ export function plantillaTarjetaOxford({ tarjeta, madurez, repeticion }) {
           </div>
         </article>
         <section class="repaso-confianza" id="repasoConfianza" aria-label="Calificar recuerdo" hidden></section>
-        <p class="repaso-ayuda" id="repasoAyuda"><kbd>Enter</kbd> comprobar · vacío: mostrar respuesta · botón <kbd>🔊</kbd> + <kbd>Enter</kbd> escuchar</p>
+        <p class="repaso-ayuda" id="repasoAyuda"><kbd>Espacio</kbd> comprobar · <kbd>Enter</kbd> escuchar</p>
         <p class="repaso-aviso-nube" id="repasoAvisoNube" hidden>⚠ No se pudo sincronizar con la nube; el avance está guardado en este dispositivo.</p>
       `;
 }

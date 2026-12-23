@@ -717,6 +717,14 @@ html.modo-tema .test-column {
   outline-offset: 2px;
 }
 
+#oxfordCorregir {
+  transition: opacity 180ms ease;
+}
+
+#oxfordCorregir.oxford-corregir--vacio {
+  opacity: 0.5;
+}
+
 .oxford-detalles {
   display: grid;
   gap: 12px;

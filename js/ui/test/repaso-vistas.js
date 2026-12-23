@@ -177,16 +177,32 @@ export function crearRepasoVistas(deps) {
       });
       const formulario = stage.querySelector('#oxfordTraduccionForm');
       const campoTraduccion = stage.querySelector('#oxfordTraduccion');
+      const botonCorregir = stage.querySelector('#oxfordCorregir');
       const mostrarRespuesta = () => {
         campoTraduccion.setCustomValidity('');
         getSeleccionarOpcion()(0, false);
       };
-      campoTraduccion.addEventListener('input', () => campoTraduccion.setCustomValidity(''));
+      campoTraduccion.addEventListener('input', () => {
+        campoTraduccion.setCustomValidity('');
+        botonCorregir.classList.toggle('oxford-corregir--vacio', !campoTraduccion.value.trim());
+      });
       campoTraduccion.addEventListener('keydown', (event) => {
+        if (event.key === ' ' && !campoTraduccion.value.trim()) {
+          event.preventDefault();
+          event.stopPropagation();
+          mostrarRespuesta();
+          return;
+        }
         if (event.key !== 'Enter') return;
         event.preventDefault();
-        if (campoTraduccion.value.trim()) formulario.requestSubmit();
-        else mostrarRespuesta();
+        event.stopPropagation();
+        if (campoTraduccion.value.trim()) {
+          formulario.requestSubmit();
+          return;
+        }
+        const botonAudio = stage.querySelector('.oxford-audio:not(.oxford-audio--pequeno)')
+          || stage.querySelector('.oxford-audio');
+        if (botonAudio) reproducirAudioOxford(botonAudio);
       });
       formulario.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -350,7 +366,7 @@ export function crearRepasoVistas(deps) {
       const textoIntervalo = falloPrevisualizacion
         ? 'No disponible'
         : etiquetaIntervalo(n.nivel, dias, vencimiento);
-      return botonHTML(n, textoIntervalo, esOxford ? '' : fecha, sug.nivel);
+      return botonHTML(n, textoIntervalo, esOxford ? '' : fecha, sug.nivel, !esOxford);
     };
     const botones = NIVELES.filter((n) => n.nivel !== 'again').map(generarBotonHTML).join('')
       + '\n          <span class="repaso-confianza-sep" aria-hidden="true"></span>\n          '
@@ -388,7 +404,7 @@ export function crearRepasoVistas(deps) {
     const ayuda = el('repasoAyuda');
     if (ayuda) {
       ayuda.innerHTML = esOxford
-        ? '<kbd>Enter</kbd> acepta Again sugerida · pulsa <kbd>1–4</kbd> para elegir otra opción'
+        ? '<kbd>Espacio</kbd> continuar'
         : '<kbd>Espacio</kbd>/<kbd>Enter</kbd> acepta la sugerida y pasa a la siguiente';
     }
 

@@ -212,7 +212,7 @@ test('plantillaTarjetaOxford pide significado, detalla categoría y alinea el au
   assert.match(html, /manzana &amp; pera/);
   assert.match(html, /id="oxfordTraduccion"[^>]*placeholder="Escribe la traducción en español\.\.\."[^>]*autofocus/);
   assert.match(html, /id="oxfordMostrarRespuesta" type="button">Mostrar respuesta/);
-  assert.match(html, /Enter<\/kbd> comprobar · vacío: mostrar respuesta/);
+  assert.match(html, /Espacio<\/kbd> comprobar · <kbd>Enter<\/kbd> escuchar/);
   assert.match(html, /id="oxfordTraduccionCheck"[^>]*aria-hidden="true" hidden>✓<\/span>/);
   assert.match(html, /id="oxfordCorregir" type="submit">Corregir/);
   assert.match(html, /aria-label="Escuchar palabra"/);
